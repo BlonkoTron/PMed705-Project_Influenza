@@ -1,13 +1,14 @@
 {
   "dependencies": {
     "com.github.homuler.mediapipe": {
-      "version": "file:../../uniteye/com.github.homuler.mediapipe",
+      "version": "https://github.com/wgnrto/uniteye.git?path=/com.github.homuler.mediapipe#0cbbc9bfbb0d0b0b95b57deec3095e5d5ac81996",
       "depth": 0,
-      "source": "local",
+      "source": "git",
       "dependencies": {
         "com.unity.ugui": "1.0.0",
         "com.unity.test-framework": "1.0.0"
-      }
+      },
+      "hash": "0cbbc9bfbb0d0b0b95b57deec3095e5d5ac81996"
     },
     "com.unity.2d.animation": {
       "version": "13.0.6",
@@ -387,16 +388,17 @@
       "url": "https://packages.unity.com"
     },
     "de.uniulm.uniteye": {
-      "version": "file:../../uniteye/uniteye",
+      "version": "https://github.com/wgnrto/uniteye.git?path=/uniteye#0cbbc9bfbb0d0b0b95b57deec3095e5d5ac81996",
       "depth": 0,
-      "source": "local",
+      "source": "git",
       "dependencies": {
         "com.unity.ai.inference": "2.6.1",
         "com.unity.inputsystem": "1.19.0",
         "com.unity.nuget.newtonsoft-json": "3.2.1",
         "com.unity.modules.imageconversion": "1.0.0",
         "com.github.homuler.mediapipe": "0.16.3"
-      }
+      },
+      "hash": "0cbbc9bfbb0d0b0b95b57deec3095e5d5ac81996"
     },
     "com.unity.modules.accessibility": {
       "version": "1.0.0",
