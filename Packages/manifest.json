@@ -1,5 +1,7 @@
 {
   "dependencies": {
+    "com.github.homuler.mediapipe": "file:../../uniteye/com.github.homuler.mediapipe",
+    "de.uniulm.uniteye": "file:../../uniteye/uniteye",
     "com.unity.ai.navigation": "2.0.14",
     "com.unity.cinemachine": "3.1.7",
     "com.unity.collab-proxy": "2.13.6",
