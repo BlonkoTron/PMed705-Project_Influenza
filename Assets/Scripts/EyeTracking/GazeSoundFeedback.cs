@@ -1,3 +1,4 @@
+using TMPro;
 using UnityEngine;
 
 /// <summary>
@@ -12,6 +13,7 @@ using UnityEngine;
 [RequireComponent(typeof(AudioSource))]
 public class GazeSoundFeedback : MonoBehaviour
 {
+
     [Header("Sounds (leave empty for generated beeps)")]
     public AudioClip lookAwaySound;
     public AudioClip blinkSound;
@@ -30,11 +32,37 @@ public class GazeSoundFeedback : MonoBehaviour
     AudioSource _audio;
     bool _lookedAway;
 
+    bool eventCalled = false;
+    float lookAwayTime;
+    float lookAwayEventThreshold = 3f;
+
+    private int blinkCount;
+
     void Awake()
     {
         _tracker = GetComponent<ScreenGazeTracker>();
         _audio = GetComponent<AudioSource>();
         _audio.playOnAwake = false;
+    }
+
+    private void FixedUpdate()
+    {
+        if(_lookedAway)
+        {
+            if (lookAwayTime >= lookAwayEventThreshold)
+            {
+                if (!eventCalled)
+                {
+                    eventCalled = true;
+                    Debug.Log("DO THE THING");
+                }
+                
+            }
+            else
+            {
+                lookAwayTime += Time.fixedDeltaTime;
+            }
+        }
     }
 
     void OnEnable()
@@ -71,6 +99,10 @@ public class GazeSoundFeedback : MonoBehaviour
     void OnBlink(float duration)
     {
         Play(blinkSound, $"Blink ({duration:0.00}s)");
+
+        blinkCount++;
+        Debug.Log("Blinks: " + blinkCount);
+
     }
 
     void Play(AudioClip clip, string message)

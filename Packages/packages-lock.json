@@ -7,8 +7,7 @@
       "dependencies": {
         "com.unity.ugui": "1.0.0",
         "com.unity.test-framework": "1.0.0"
-      },
-      "hash": "0cbbc9bfbb0d0b0b95b57deec3095e5d5ac81996"
+      }
     },
     "com.unity.2d.animation": {
       "version": "13.0.6",
@@ -397,8 +396,7 @@
         "com.unity.nuget.newtonsoft-json": "3.2.1",
         "com.unity.modules.imageconversion": "1.0.0",
         "com.github.homuler.mediapipe": "0.16.3"
-      },
-      "hash": "0cbbc9bfbb0d0b0b95b57deec3095e5d5ac81996"
+      }
     },
     "com.unity.modules.accessibility": {
       "version": "1.0.0",
