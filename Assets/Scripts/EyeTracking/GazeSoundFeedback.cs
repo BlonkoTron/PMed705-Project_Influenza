@@ -35,10 +35,6 @@ public class GazeSoundFeedback : MonoBehaviour
         _tracker = GetComponent<ScreenGazeTracker>();
         _audio = GetComponent<AudioSource>();
         _audio.playOnAwake = false;
-
-        if (lookAwaySound == null) lookAwaySound = CreateTone("LookAway", 330f, 0.5f);
-        if (blinkSound == null) blinkSound = CreateTone("Blink", 1200f, 0.06f);
-        if (lookBackSound == null) lookBackSound = CreateTone("LookBack", 660f, 0.3f, 880f);
     }
 
     void OnEnable()
@@ -83,33 +79,4 @@ public class GazeSoundFeedback : MonoBehaviour
         if (logEvents) Debug.Log($"[Gaze] {message}");
     }
 
-    /// <summary>
-    /// Builds a sine beep, optionally sliding to endFrequency, with short fades to avoid clicks.
-    /// </summary>
-    static AudioClip CreateTone(string name, float frequency, float duration, float endFrequency = -1f)
-    {
-        const int sampleRate = 44100;
-        if (endFrequency < 0f) endFrequency = frequency;
-
-        int sampleCount = Mathf.CeilToInt(sampleRate * duration);
-        int fadeSamples = Mathf.Min(sampleCount / 4, sampleRate / 100);
-        var data = new float[sampleCount];
-        float phase = 0f;
-
-        for (int i = 0; i < sampleCount; i++)
-        {
-            float t = (float)i / sampleCount;
-            phase += 2f * Mathf.PI * Mathf.Lerp(frequency, endFrequency, t) / sampleRate;
-
-            float envelope = 1f;
-            if (i < fadeSamples) envelope = (float)i / fadeSamples;
-            else if (i > sampleCount - fadeSamples) envelope = (float)(sampleCount - i) / fadeSamples;
-
-            data[i] = Mathf.Sin(phase) * envelope * 0.5f;
-        }
-
-        var clip = AudioClip.Create(name, sampleCount, 1, sampleRate, false);
-        clip.SetData(data, 0);
-        return clip;
-    }
 }

@@ -471,9 +471,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 08b5d8b03149c9b4c9760df5844f91ed, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GazeSoundFeedback
-  lookAwaySound: {fileID: 8300000, guid: 12c9e1c0236ee024484a0c82a8124fb4, type: 3}
-  blinkSound: {fileID: 8300000, guid: 12c9e1c0236ee024484a0c82a8124fb4, type: 3}
-  lookBackSound: {fileID: 8300000, guid: 12c9e1c0236ee024484a0c82a8124fb4, type: 3}
+  lookAwaySound: {fileID: 8300000, guid: 0686ce63196831047ae301dfd4d494ba, type: 3}
+  blinkSound: {fileID: 8300000, guid: cf0e1b69fbc628744a7ee863cc74c1a6, type: 3}
+  lookBackSound: {fileID: 8300000, guid: 92926b3ae149c534dadabe6aa13669ad, type: 3}
   volume: 0.8
   screenSwitchCountsAsLookAway: 0
   logEvents: 1
@@ -488,7 +488,7 @@ AudioSource:
   serializedVersion: 4
   OutputAudioMixerGroup: {fileID: 0}
   m_audioClip: {fileID: 0}
-  m_Resource: {fileID: 8300000, guid: 12c9e1c0236ee024484a0c82a8124fb4, type: 3}
+  m_Resource: {fileID: 8300000, guid: 0686ce63196831047ae301dfd4d494ba, type: 3}
   m_PlayOnAwake: 1
   m_Volume: 1
   m_Pitch: 1

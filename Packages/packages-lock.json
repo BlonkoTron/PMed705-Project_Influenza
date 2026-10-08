@@ -1,9 +1,9 @@
 {
   "dependencies": {
     "com.github.homuler.mediapipe": {
-      "version": "file:../../uniteye/com.github.homuler.mediapipe",
+      "version": "file:com.github.homuler.mediapipe",
       "depth": 0,
-      "source": "local",
+      "source": "embedded",
       "dependencies": {
         "com.unity.ugui": "1.0.0",
         "com.unity.test-framework": "1.0.0"
@@ -387,9 +387,9 @@
       "url": "https://packages.unity.com"
     },
     "de.uniulm.uniteye": {
-      "version": "file:../../uniteye/uniteye",
+      "version": "file:uniteye",
       "depth": 0,
-      "source": "local",
+      "source": "embedded",
       "dependencies": {
         "com.unity.ai.inference": "2.6.1",
         "com.unity.inputsystem": "1.19.0",
