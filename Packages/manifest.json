@@ -1,7 +1,7 @@
 {
   "dependencies": {
-    "com.github.homuler.mediapipe": "file:../../uniteye/com.github.homuler.mediapipe",
-    "de.uniulm.uniteye": "file:../../uniteye/uniteye",
+    "com.github.homuler.mediapipe": "https://github.com/wgnrto/uniteye.git?path=/com.github.homuler.mediapipe#0cbbc9bfbb0d0b0b95b57deec3095e5d5ac81996",
+    "de.uniulm.uniteye": "https://github.com/wgnrto/uniteye.git?path=/uniteye#0cbbc9bfbb0d0b0b95b57deec3095e5d5ac81996",
     "com.unity.ai.navigation": "2.0.14",
     "com.unity.cinemachine": "3.1.7",
     "com.unity.collab-proxy": "2.13.6",
