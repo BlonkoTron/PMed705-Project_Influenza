@@ -32,9 +32,12 @@ public class GazeSoundFeedback : MonoBehaviour
     AudioSource _audio;
     bool _lookedAway;
 
-    bool eventCalled = false;
+    bool lookEventCalled = false;
     float lookAwayTime;
     float lookAwayEventThreshold = 3f;
+
+    float lookAtTime;
+    float lookAtEventThreshold = 3f;
 
     private int blinkCount;
 
@@ -51,16 +54,34 @@ public class GazeSoundFeedback : MonoBehaviour
         {
             if (lookAwayTime >= lookAwayEventThreshold)
             {
-                if (!eventCalled)
+                if (!lookEventCalled)
                 {
-                    eventCalled = true;
+                    lookEventCalled = true;
                     Debug.Log("DO THE THING");
+                    lookAwayTime = 0f;
                 }
                 
             }
             else
             {
                 lookAwayTime += Time.fixedDeltaTime;
+            }
+        }
+        else if (!_lookedAway)
+        {
+            if (lookAtTime >= lookAtEventThreshold)
+            {
+                if (!lookEventCalled) 
+                {
+                    lookEventCalled = true;
+                    Debug.Log("DO THE THING ALSO");
+                    lookAtTime = 0;
+
+                }
+            }
+            else
+            {
+                lookAtTime += Time.fixedDeltaTime;
             }
         }
     }
