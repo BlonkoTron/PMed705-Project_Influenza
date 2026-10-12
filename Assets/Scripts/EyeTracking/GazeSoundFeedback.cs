@@ -76,7 +76,6 @@ public class GazeSoundFeedback : MonoBehaviour
                     lookEventCalled = true;
                     Debug.Log("DO THE THING ALSO");
                     lookAtTime = 0;
-
                 }
             }
             else
