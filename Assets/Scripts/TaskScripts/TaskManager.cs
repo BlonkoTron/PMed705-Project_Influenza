@@ -59,10 +59,7 @@ public class TaskManager : MonoBehaviour
                 currentTask = null;
 
             }
-            else
-            {
-                AddToLog("There are no current Tasks");
-            }
+
 
             reportedAnswer = null;
 
@@ -78,11 +75,12 @@ public class TaskManager : MonoBehaviour
             answerText.text = "";
 
             Report(reportedAnswer);
-
-            
-
         }
-        
+        else
+        {
+            AddToLog("There are no current Tasks");
+        }
+
     }
 
     private void AddToLog(string message) 
