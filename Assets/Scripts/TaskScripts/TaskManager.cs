@@ -1,6 +1,8 @@
 using System;
+using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
+using System.Net.NetworkInformation;
 using TMPro;
 using UnityEngine;
 
@@ -15,6 +17,10 @@ public class TaskManager : MonoBehaviour
     [SerializeField] private TMP_Text logText;
     [SerializeField] private TMP_InputField answerText;
     private string reportedAnswer;
+
+    private readonly Queue<string> pending = new Queue<string>();
+    private Coroutine typing;
+
 
     private void Start()
     {
@@ -82,12 +88,41 @@ public class TaskManager : MonoBehaviour
             
 
         }
-        
+        else
+        {
+            answerText.text = "";
+            AddToLog("There are no current Tasks - Please Wait");
+        }
+
     }
 
     private void AddToLog(string message) 
     {
-        logText.text += $"\n# {message}";
+        pending.Enqueue(message);
+        if (typing == null)
+        {
+            typing = StartCoroutine(TypeQueue());
+        }
+            
+    }
+
+    private IEnumerator TypeQueue()
+    {
+        var wait = new WaitForSeconds(0.05f);
+
+        while (pending.Count > 0)
+        {
+            string message = pending.Dequeue();
+            logText.text += "\n# ";
+
+            foreach (char c in message)
+            {
+                logText.text += c;
+                yield return wait;
+            }
+        }
+
+        typing = null;
     }
 
 
