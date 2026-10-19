@@ -1,5 +1,6 @@
 using System;
 using System.Collections;
+using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
 
@@ -16,13 +17,18 @@ public class ChatManager : MonoBehaviour
     [SerializeField] private string playerName = "You";
     [SerializeField] private Color playerColor = new Color(0.3f, 1f, 0.4f);
 
-    [Header("NPC lines (in order)")]
+    [Header("NPC conversations (in order plz)")]
+    [SerializeField] private Conversation[] npcConversations;
+    private Conversation currentConvo;
+    private int convoIndex;
     [TextArea(1, 3)]
     [SerializeField] private string[] npcLines;
 
+    private List<string> PlayerAnswers = new List<string>();
+
     private int index;
     private bool busy;
-
+    private bool convoStarted;
     public event Action ChatFinished;
 
     private void OnEnable() => inputField.onSubmit.AddListener(OnSubmit);
@@ -30,8 +36,27 @@ public class ChatManager : MonoBehaviour
 
     private void Start()
     {
+        convoIndex = 0;
+        convoStarted = false;
         logText.text = string.Empty;
-        StartCoroutine(NpcSay());
+        StartNextConvo();
+    }
+
+    private void StartNextConvo() 
+    {
+        if (!convoStarted)
+        {
+            convoStarted = true;
+
+            currentConvo = npcConversations[convoIndex];
+
+            npcLines = currentConvo.npcLines;
+
+            convoIndex++;
+
+            StartCoroutine(NpcSay());
+        }
+       
     }
 
     private void OnSubmit(string text)
@@ -63,6 +88,9 @@ public class ChatManager : MonoBehaviour
         if (index >= npcLines.Length)
         {
             ChatFinished?.Invoke();
+            index = 0;
+            convoStarted = false;
+
             yield break;
         }
 
@@ -82,6 +110,8 @@ public class ChatManager : MonoBehaviour
         if (index >= npcLines.Length)
         {
             ChatFinished?.Invoke();
+            index = 0;
+            convoStarted = false;
             yield break;
         }
 
@@ -108,6 +138,12 @@ public class ChatManager : MonoBehaviour
             yield return wait;
         }
         logText.text += "</color>";
+
+        if (currentConvo.SaveAnswerOnQuestion == index)
+        {
+            Debug.Log($"answer {text} has been added to log");
+            PlayerAnswers.Add(text);
+        }
 
         if (index <= npcLines.Length)
         {
