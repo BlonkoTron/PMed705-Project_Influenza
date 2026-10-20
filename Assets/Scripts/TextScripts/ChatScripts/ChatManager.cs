@@ -1,6 +1,7 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using System.Globalization;
 using System.Linq;
 using TMPro;
 using UnityEngine;
@@ -159,6 +160,7 @@ private static readonly Dictionary<string, Color> colorWords = new Dictionary<st
         if (currentConvo.SaveAnswerOnQuestion == index)
         {
             Debug.Log($"answer {text} has been added to log");
+           
             PlayerAnswers.Add(text);
         }
 
@@ -199,7 +201,9 @@ private static readonly Dictionary<string, Color> colorWords = new Dictionary<st
 
     private void ColorCheck(string text)
     {
-        string cleanAnswer = new string(text.Where(c => !char.IsControl(c) && c != '\r' && c != '\n').ToArray()).Trim();
+        string cleanAnswer = new string(text.Where(c => !char.IsControl(c) && CharUnicodeInfo.GetUnicodeCategory(c) != UnicodeCategory.Format).ToArray()).Trim();
+
+        cleanAnswer.ToLowerInvariant();
 
         if (TryGetColor(cleanAnswer, out string colorName, out Color picked))
         {
