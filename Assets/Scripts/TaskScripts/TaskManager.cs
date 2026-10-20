@@ -18,10 +18,9 @@ public class TaskManager : MonoBehaviour
 
     private void Start()
     {
-        if (tasks.Count > 0) 
-        {
-            UpdateTask();
-        }
+
+        GameManager.instance.StateChange_Task.AddListener(UpdateTask);
+
     }
 
     public void UpdateTask()
@@ -46,13 +45,13 @@ public class TaskManager : MonoBehaviour
 
                 if (string.Equals(cleanAnswer, cleanTarget, StringComparison.OrdinalIgnoreCase))
                 {
-                    AddToLog(answer + " - CORRECT! :)");
+                    AddToLog($"{answer} - CORRECT! :)");
                     tasks.Remove(currentTask);
                 }
                 else
                 {
                     Debug.Log($"Mismatch! User: [{cleanAnswer}] vs Target: [{cleanTarget}]");
-                    AddToLog(answer + " - INCORRECT! >:(");
+                    AddToLog($"{answer} - INCORRECT! >:(");
                     tasks.Remove(currentTask);
                 }
 
