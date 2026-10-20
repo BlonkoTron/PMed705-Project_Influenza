@@ -4,6 +4,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Net.NetworkInformation;
 using TMPro;
+using Unity.VisualScripting;
 using UnityEngine;
 
 public class TaskManager : MonoBehaviour
@@ -20,7 +21,7 @@ public class TaskManager : MonoBehaviour
 
     private readonly Queue<string> pending = new Queue<string>();
     private Coroutine typing;
-
+    private bool hasDone;
 
     private void Start()
     {
@@ -56,10 +57,11 @@ public class TaskManager : MonoBehaviour
                 }
                 else
                 {
-                    Debug.Log($"Mismatch! User: [{cleanAnswer}] vs Target: [{cleanTarget}]");
                     AddToLog($"{answer} - INCORRECT! >:(");
                     tasks.Remove(currentTask);
                 }
+
+                EndTask();
 
                 currentTask = null;
 
@@ -118,5 +120,29 @@ public class TaskManager : MonoBehaviour
         typing = null;
     }
 
+    private void EndTask()
+    {
+        hasDone = false;
+        StartCoroutine(waitToChange());
+    }
+
+    private IEnumerator waitToChange()
+    {
+
+        Debug.Log(hasDone);
+
+        if (hasDone)
+        {
+            hasDone = false;
+            GameManager.instance.ChangeState(GameState.Chat);
+            
+        }
+        else
+        {
+            hasDone = true;
+            yield return new WaitForSeconds(3f);
+        }
+
+    }
 
 }

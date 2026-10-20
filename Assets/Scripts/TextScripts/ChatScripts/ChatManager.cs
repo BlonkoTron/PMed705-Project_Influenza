@@ -29,7 +29,6 @@ public class ChatManager : MonoBehaviour
     private int index;
     private bool busy;
     private bool convoStarted;
-    public event Action ChatFinished;
 
     private void OnEnable() => inputField.onSubmit.AddListener(OnSubmit);
     private void OnDisable() => inputField.onSubmit.RemoveListener(OnSubmit);
@@ -39,7 +38,9 @@ public class ChatManager : MonoBehaviour
         convoIndex = 0;
         convoStarted = false;
         logText.text = string.Empty;
-        StartNextConvo();
+        GameManager.instance.StateChange_Chat.AddListener(StartNextConvo);
+        
+
     }
 
     private void StartNextConvo() 
@@ -87,7 +88,7 @@ public class ChatManager : MonoBehaviour
 
         if (index >= npcLines.Length)
         {
-            ChatFinished?.Invoke();
+            EndChat();
             index = 0;
             convoStarted = false;
 
@@ -109,7 +110,7 @@ public class ChatManager : MonoBehaviour
 
         if (index >= npcLines.Length)
         {
-            ChatFinished?.Invoke();
+            EndChat();
             index = 0;
             convoStarted = false;
             yield break;
@@ -161,4 +162,10 @@ public class ChatManager : MonoBehaviour
             logText.text += "\n";
         logText.text += line;
     }
+
+    private void EndChat()
+    {
+        GameManager.instance.ChangeState(GameState.Task);
+    }
+
 }

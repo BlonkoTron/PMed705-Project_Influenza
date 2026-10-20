@@ -16,6 +16,8 @@ public class GameManager : MonoBehaviour
     public UnityEvent StateChange_Chat;
     public UnityEvent StateChange_Task;
 
+    [SerializeField] private bool Start;
+
 
     private void Awake()
     {
@@ -27,12 +29,17 @@ public class GameManager : MonoBehaviour
         {
             Destroy(this);
         }
-
-        //Test Function Maybe should change
-        ChangeState(GameState.Chat);
-
     }
-    
+
+    private void Update()
+    {
+        if (Start)
+        {
+            Start = false;
+            ChangeState(GameState.Chat);
+        }
+    }
+
     public void ChangeState(GameState state) 
     {
         currentState = state;
@@ -40,12 +47,15 @@ public class GameManager : MonoBehaviour
         switch (state)
         {
             case GameState.Chat:
+                
                 StateChange_Chat.Invoke();
                 break;
             case GameState.Task:
                 StateChange_Task?.Invoke();
                 break;
         }
+
+        Debug.Log($"Changing Gamestate to {state}");
     }
 
 
