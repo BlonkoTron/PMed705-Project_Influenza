@@ -1,8 +1,10 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using System.Linq;
 using TMPro;
 using UnityEngine;
+
 
 public class ChatManager : MonoBehaviour
 {
@@ -32,6 +34,20 @@ public class ChatManager : MonoBehaviour
 
     private void OnEnable() => inputField.onSubmit.AddListener(OnSubmit);
     private void OnDisable() => inputField.onSubmit.RemoveListener(OnSubmit);
+
+private static readonly Dictionary<string, Color> colorWords = new Dictionary<string, Color>(StringComparer.OrdinalIgnoreCase)
+{
+    { "red", Color.red },
+    { "blue", Color.blue },
+    { "green", Color.green },
+    { "yellow", Color.yellow },
+    { "orange", new Color(1f, 0.5f, 0f) },
+    { "purple", new Color(0.6f, 0.2f, 0.8f) },
+    { "white", Color.white },
+    { "black", Color.black },
+    { "grey", Color.grey },
+    { "gray", Color.gray },
+};
 
     private void Start()
     {
@@ -165,7 +181,82 @@ public class ChatManager : MonoBehaviour
 
     private void EndChat()
     {
+        CommitAnswer();
         GameManager.instance.ChangeState(GameState.Task);
     }
+
+    private void CommitAnswer()
+    {
+        switch (currentConvo.answerType)
+        {
+            case AnswerType.Number:
+                break;
+            case AnswerType.Color:
+                ColorCheck(PlayerAnswers[0]);
+                break;
+        }
+    }
+
+    private void ColorCheck(string text)
+    {
+        string cleanAnswer = new string(text.Where(c => !char.IsControl(c) && c != '\r' && c != '\n').ToArray()).Trim();
+
+        if (TryGetColor(cleanAnswer, out string colorName, out Color picked))
+        {
+            playerColor = picked;
+            Debug.Log($"Player chose {colorName} ({picked})");
+
+            switch (colorName)
+            {
+                case "red":
+                    
+                    break;
+                case "green":
+                    
+                    break;
+                case "blue":
+
+                    break;
+                case "yellow":
+
+                    break;
+                case "orange":
+
+                    break;
+                case "purple":
+
+                    break;
+                case "black":
+
+                    break;
+                case "white":
+
+                    break;
+                case "grey":
+
+                    break;
+                case "gray":
+                    break;
+
+            }
+        }
+    }
+
+    private bool TryGetColor(string text, out string colorName, out Color color)
+    {
+        foreach (string word in text.Split(' ', ',', '.', '!', '?'))
+        {
+            if (colorWords.TryGetValue(word, out color))
+            {
+                colorName = word.ToLowerInvariant();   // "RED" -> "red"
+                return true;
+            }
+        }
+
+        colorName = null;
+        color = default;
+        return false;
+    }
+
 
 }

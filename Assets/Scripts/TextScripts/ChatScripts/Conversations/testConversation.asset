@@ -13,7 +13,10 @@ MonoBehaviour:
   m_Name: testConversation
   m_EditorClassIdentifier: Assembly-CSharp::Conversation
   npcLines:
-  - pik og lort
-  - den her gemmer vi lol
-  - lol du sagde noget lort
+  - Er du Klar?
+  - Type the Color Now
+  - tak
+  - var det den rigige du valgte?
+  - lul du grim hehe XD \n left the chat
   SaveAnswerOnQuestion: 2
+  answerType: 1
