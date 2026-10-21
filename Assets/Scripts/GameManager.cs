@@ -1,0 +1,63 @@
+using UnityEngine;
+using UnityEngine.Events;
+
+public enum GameState{
+    None,
+    Task,
+    Chat,
+    }
+
+public class GameManager : MonoBehaviour
+{
+    public static GameManager instance;
+
+    private GameState currentState;
+
+    public UnityEvent StateChange_Chat;
+    public UnityEvent StateChange_Task;
+
+    [SerializeField] private bool Start;
+
+
+    private void Awake()
+    {
+        if (instance == null)
+        {
+            instance = this;
+        }
+        else 
+        {
+            Destroy(this);
+        }
+    }
+
+    private void Update()
+    {
+        if (Start)
+        {
+            Start = false;
+            ChangeState(GameState.Chat);
+        }
+    }
+
+    public void ChangeState(GameState state) 
+    {
+        currentState = state;
+
+        switch (state)
+        {
+            case GameState.Chat:
+                
+                StateChange_Chat.Invoke();
+                break;
+            case GameState.Task:
+                StateChange_Task?.Invoke();
+                break;
+        }
+
+        Debug.Log($"Changing Gamestate to {state}");
+    }
+
+
+
+}

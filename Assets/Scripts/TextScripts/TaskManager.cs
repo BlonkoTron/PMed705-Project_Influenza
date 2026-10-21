@@ -1,7 +1,10 @@
 using System;
+using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
+using System.Net.NetworkInformation;
 using TMPro;
+using Unity.VisualScripting;
 using UnityEngine;
 
 public class TaskManager : MonoBehaviour
@@ -16,12 +19,15 @@ public class TaskManager : MonoBehaviour
     [SerializeField] private TMP_InputField answerText;
     private string reportedAnswer;
 
+    private readonly Queue<string> pending = new Queue<string>();
+    private Coroutine typing;
+    private bool hasDone;
+
     private void Start()
     {
-        if (tasks.Count > 0) 
-        {
-            UpdateTask();
-        }
+
+        GameManager.instance.StateChange_Task.AddListener(UpdateTask);
+
     }
 
     public void UpdateTask()
@@ -46,23 +52,21 @@ public class TaskManager : MonoBehaviour
 
                 if (string.Equals(cleanAnswer, cleanTarget, StringComparison.OrdinalIgnoreCase))
                 {
-                    AddToLog(answer + " - CORRECT! :)");
+                    AddToLog($"{answer} - CORRECT! :)");
                     tasks.Remove(currentTask);
                 }
                 else
                 {
-                    Debug.Log($"Mismatch! User: [{cleanAnswer}] vs Target: [{cleanTarget}]");
-                    AddToLog(answer + " - INCORRECT! >:(");
+                    AddToLog($"{answer} - INCORRECT! >:(");
                     tasks.Remove(currentTask);
                 }
+
+                EndTask();
 
                 currentTask = null;
 
             }
-            else
-            {
-                AddToLog("There are no current Tasks");
-            }
+
 
             reportedAnswer = null;
 
@@ -78,17 +82,67 @@ public class TaskManager : MonoBehaviour
             answerText.text = "";
 
             Report(reportedAnswer);
-
-            
-
         }
-        
+        else
+        {
+            answerText.text = "";
+            AddToLog("There are no current Tasks - Please Wait");
+        }
+
     }
 
     private void AddToLog(string message) 
     {
-        logText.text += $"\n# {message}";
+        pending.Enqueue(message);
+        if (typing == null)
+        {
+            typing = StartCoroutine(TypeQueue());
+        }
+            
     }
 
+    private IEnumerator TypeQueue()
+    {
+        var wait = new WaitForSeconds(0.05f);
+
+        while (pending.Count > 0)
+        {
+            string message = pending.Dequeue();
+            logText.text += "\n# ";
+
+            foreach (char c in message)
+            {
+                logText.text += c;
+                yield return wait;
+            }
+        }
+
+        typing = null;
+    }
+
+    private void EndTask()
+    {
+        hasDone = false;
+        StartCoroutine(waitToChange());
+    }
+
+    private IEnumerator waitToChange()
+    {
+
+        Debug.Log(hasDone);
+
+        if (hasDone)
+        {
+            hasDone = false;
+            GameManager.instance.ChangeState(GameState.Chat);
+            
+        }
+        else
+        {
+            hasDone = true;
+            yield return new WaitForSeconds(3f);
+        }
+
+    }
 
 }
