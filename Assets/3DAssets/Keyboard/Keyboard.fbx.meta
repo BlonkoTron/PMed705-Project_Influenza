@@ -1,9 +1,19 @@
 fileFormatVersion: 2
-guid: 1155c9db5ed3e59459b79b00dc63f6b2
+guid: 47e7c412392c8a24aa6e780f49d9adeb
 ModelImporter:
   serializedVersion: 24300
   internalIDToNameTable: []
-  externalObjects: {}
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Keyboard_Board
+    second: {fileID: 2100000, guid: 8f104ec271f7d3f41a0ae91b4a5e72c0, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Keyboard_Keys
+    second: {fileID: 2100000, guid: 61b6fb1d00b69f840aeb4e0f2f4984cf, type: 2}
   materials:
     materialImportMode: 2
     materialName: 0
@@ -99,7 +109,7 @@ ModelImporter:
     skeletonHasParents: 1
   lastHumanDescriptionAvatarSource: {instanceID: 0}
   autoGenerateAvatarMappingIfUnspecified: 1
-  animationType: 2
+  animationType: 0
   humanoidOversampling: 1
   avatarSetup: 0
   addHumanoidExtraRootOnlyWhenUsingAvatar: 1
