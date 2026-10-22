@@ -4,14 +4,19 @@ using System.Collections.Generic;
 using System.Globalization;
 using System.Linq;
 using TMPro;
+using UnityEditor;
 using UnityEngine;
+using UnityEngine.UI;
 
 
 public class ChatManager : MonoBehaviour
 {
     [Header("UI")]
     [SerializeField] private TMP_Text logText;
+    [SerializeField] private RectTransform content;
+    [SerializeField] private ScrollRect scrollRect;
     [SerializeField] private TMP_InputField inputField;
+    
 
     [Header("Settings")]
     [SerializeField] private float delayTime = 0.05f;
@@ -33,6 +38,8 @@ public class ChatManager : MonoBehaviour
     private bool busy;
     private bool convoStarted;
 
+    private RectTransform viewport;
+
     private void OnEnable() => inputField.onSubmit.AddListener(OnSubmit);
     private void OnDisable() => inputField.onSubmit.RemoveListener(OnSubmit);
 
@@ -50,14 +57,20 @@ private static readonly Dictionary<string, Color> colorWords = new Dictionary<st
     { "gray", Color.gray },
 };
 
+    private void Awake()
+    {
+        viewport = scrollRect.viewport != null ? scrollRect.viewport : (RectTransform)scrollRect.transform;
+        scrollRect.horizontal = false;
+        scrollRect.movementType = ScrollRect.MovementType.Clamped;
+        scrollRect.vertical = false;
+    }
+
     private void Start()
     {
         convoIndex = 0;
         convoStarted = false;
         logText.text = string.Empty;
         GameManager.instance.StateChange_Chat.AddListener(StartNextConvo);
-        
-
     }
 
     private void StartNextConvo() 
@@ -81,6 +94,8 @@ private static readonly Dictionary<string, Color> colorWords = new Dictionary<st
     {
         if (busy) return;
 
+        StartCoroutine(RefreshAndScroll());
+
         text = text.Trim();
         if (text.Length == 0)
         {
@@ -102,6 +117,7 @@ private static readonly Dictionary<string, Color> colorWords = new Dictionary<st
     {
         busy = true;
         inputField.interactable = false;
+
 
         if (index >= npcLines.Length)
         {
@@ -127,12 +143,14 @@ private static readonly Dictionary<string, Color> colorWords = new Dictionary<st
 
         if (index >= npcLines.Length)
         {
+            StartCoroutine(RefreshAndScroll());
             EndChat();
             index = 0;
             convoStarted = false;
             yield break;
         }
 
+        StartCoroutine(RefreshAndScroll());
         busy = false;
         inputField.interactable = true;
         inputField.ActivateInputField();
@@ -166,6 +184,7 @@ private static readonly Dictionary<string, Color> colorWords = new Dictionary<st
 
         if (index <= npcLines.Length)
         {
+            StartCoroutine(RefreshAndScroll());
             StartCoroutine(NpcSay());
             yield break;
         }
@@ -262,5 +281,24 @@ private static readonly Dictionary<string, Color> colorWords = new Dictionary<st
         return false;
     }
 
+
+    private IEnumerator RefreshAndScroll()
+    {
+        // Wait a frame so TextMeshPro can calculate its preferred height.
+        yield return null;
+
+        Canvas.ForceUpdateCanvases();
+        LayoutRebuilder.ForceRebuildLayoutImmediate(content);
+
+        // Only allow scrolling once the text is taller than the box.
+        bool overflowing = content.rect.height > viewport.rect.height + 0.5f;
+        scrollRect.vertical = overflowing;
+
+        // 0 = bottom, 1 = top.
+        if (overflowing)
+        {
+            scrollRect.verticalNormalizedPosition = 0f;
+        }
+    }
 
 }
