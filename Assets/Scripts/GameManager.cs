@@ -1,11 +1,18 @@
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Events;
 
-public enum GameState{
+public enum GameState
+{
     None,
     Task,
     Chat,
-    }
+}
+
+public enum EventType 
+{ 
+    test,
+}
 
 public class GameManager : MonoBehaviour
 {
@@ -13,8 +20,12 @@ public class GameManager : MonoBehaviour
 
     private GameState currentState;
 
+    private List<EventType> eventPool;
+
     public UnityEvent StateChange_Chat;
     public UnityEvent StateChange_Task;
+
+    public List<string> savedPlayerAnswers;
 
     [SerializeField] private bool Start;
 
@@ -58,6 +69,18 @@ public class GameManager : MonoBehaviour
         Debug.Log($"Changing Gamestate to {state}");
     }
 
+    private void PickAnEvent()
+    {
+        EventType randomEvent = eventPool[Random.Range( 0, eventPool.Count )];
 
+        switch (randomEvent) 
+        {
+            case EventType.test:
+                //This shit sucks :D
+                    break;
+                
+        }
+
+    }
 
 }

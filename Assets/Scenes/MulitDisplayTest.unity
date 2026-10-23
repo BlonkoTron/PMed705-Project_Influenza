@@ -1505,6 +1505,18 @@ PrefabInstance:
       propertyPath: scrollRect
       value: 
       objectReference: {fileID: 1265699045}
+    - target: {fileID: 1023876044153376596, guid: 3f1673922771edb428c3e4645d8812a3, type: 3}
+      propertyPath: tasks.Array.size
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 1023876044153376596, guid: 3f1673922771edb428c3e4645d8812a3, type: 3}
+      propertyPath: 'tasks.Array.data[0]'
+      value: 
+      objectReference: {fileID: 11400000, guid: a197113e0f2c5a74892738a8a6a220d6, type: 2}
+    - target: {fileID: 1023876044153376596, guid: 3f1673922771edb428c3e4645d8812a3, type: 3}
+      propertyPath: 'tasks.Array.data[1]'
+      value: 
+      objectReference: {fileID: 11400000, guid: ac81c162bf76b004baa4bf0d44215183, type: 2}
     - target: {fileID: 1329846330698434976, guid: 3f1673922771edb428c3e4645d8812a3, type: 3}
       propertyPath: m_ChildAlignment
       value: 0
@@ -1549,6 +1561,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 1551712968599047239, guid: 3f1673922771edb428c3e4645d8812a3, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: -0.0024414062
+      objectReference: {fileID: 0}
     - target: {fileID: 1945416192940354849, guid: 3f1673922771edb428c3e4645d8812a3, type: 3}
       propertyPath: m_AnchorMax.x
       value: 0
@@ -1581,6 +1597,18 @@ PrefabInstance:
       propertyPath: m_AnchorMax.y
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 2966919501585857137, guid: 3f1673922771edb428c3e4645d8812a3, type: 3}
+      propertyPath: m_AnchorMax.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2966919501585857137, guid: 3f1673922771edb428c3e4645d8812a3, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2966919501585857137, guid: 3f1673922771edb428c3e4645d8812a3, type: 3}
+      propertyPath: m_SizeDelta.x
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 4243214009982105437, guid: 3f1673922771edb428c3e4645d8812a3, type: 3}
       propertyPath: m_SizeDelta.y
       value: 217.4928
@@ -1593,6 +1621,14 @@ PrefabInstance:
       propertyPath: m_Name
       value: Task/ChatManager
       objectReference: {fileID: 0}
+    - target: {fileID: 6131998187729335122, guid: 3f1673922771edb428c3e4645d8812a3, type: 3}
+      propertyPath: m_AnchorMax.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6131998187729335122, guid: 3f1673922771edb428c3e4645d8812a3, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 6253725887292449787, guid: 3f1673922771edb428c3e4645d8812a3, type: 3}
       propertyPath: m_IsActive
       value: 1
@@ -1600,6 +1636,18 @@ PrefabInstance:
     - target: {fileID: 7800154527174707900, guid: 3f1673922771edb428c3e4645d8812a3, type: 3}
       propertyPath: m_IsActive
       value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8058288887941347134, guid: 3f1673922771edb428c3e4645d8812a3, type: 3}
+      propertyPath: npcConversations.Array.size
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 8058288887941347134, guid: 3f1673922771edb428c3e4645d8812a3, type: 3}
+      propertyPath: 'npcConversations.Array.data[1]'
+      value: 
+      objectReference: {fileID: 11400000, guid: 488907f444dc4404095fdbf7d953e2c6, type: 2}
+    - target: {fileID: 9108921801619572278, guid: 3f1673922771edb428c3e4645d8812a3, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 22.415588
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects:

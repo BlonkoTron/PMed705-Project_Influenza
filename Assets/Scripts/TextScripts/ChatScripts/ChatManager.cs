@@ -32,7 +32,7 @@ public class ChatManager : MonoBehaviour
     [TextArea(1, 3)]
     [SerializeField] private string[] npcLines;
 
-    private List<string> PlayerAnswers = new List<string>();
+    
 
     private int index;
     private bool busy;
@@ -143,8 +143,8 @@ private static readonly Dictionary<string, Color> colorWords = new Dictionary<st
 
         if (index >= npcLines.Length)
         {
-            StartCoroutine(RefreshAndScroll());
             EndChat();
+            StartCoroutine(RefreshAndScroll());
             index = 0;
             convoStarted = false;
             yield break;
@@ -179,7 +179,7 @@ private static readonly Dictionary<string, Color> colorWords = new Dictionary<st
         {
             Debug.Log($"answer {text} has been added to log");
            
-            PlayerAnswers.Add(text);
+            GameManager.instance.savedPlayerAnswers.Add(text);
         }
 
         if (index <= npcLines.Length)
@@ -202,6 +202,7 @@ private static readonly Dictionary<string, Color> colorWords = new Dictionary<st
 
     private void EndChat()
     {
+        logText.text += $"\n {npcName} left";
         CommitAnswer();
         GameManager.instance.ChangeState(GameState.Task);
     }
@@ -213,7 +214,7 @@ private static readonly Dictionary<string, Color> colorWords = new Dictionary<st
             case AnswerType.Number:
                 break;
             case AnswerType.Color:
-                ColorCheck(PlayerAnswers[0]);
+                ColorCheck(GameManager.instance.savedPlayerAnswers[0]);
                 break;
         }
     }
