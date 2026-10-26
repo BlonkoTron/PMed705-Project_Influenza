@@ -3,7 +3,22 @@ guid: b5a49d70a1ddfbd45a6d9018f7b48dca
 ModelImporter:
   serializedVersion: 24300
   internalIDToNameTable: []
-  externalObjects: {}
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Fountain_Decorations
+    second: {fileID: 2100000, guid: 6bb9be487053d334195751a2e4455da8, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Fountain_Middle
+    second: {fileID: 2100000, guid: adf47f2d06d6a1247aae60bae8dfb32e, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Fountain_Ring
+    second: {fileID: 2100000, guid: a24952f3011309d44a2f9c866f12b19c, type: 2}
   materials:
     materialImportMode: 2
     materialName: 0
