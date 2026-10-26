@@ -16,7 +16,8 @@ public class ChatManager : MonoBehaviour
     [SerializeField] private RectTransform content;
     [SerializeField] private ScrollRect scrollRect;
     [SerializeField] private TMP_InputField inputField;
-    
+    [SerializeField] private GameObject chatWindow;
+    [SerializeField] private GameObject notificationObject;
 
     [Header("Settings")]
     [SerializeField] private float delayTime = 0.05f;
@@ -31,7 +32,6 @@ public class ChatManager : MonoBehaviour
     private int convoIndex;
     [TextArea(1, 3)]
     [SerializeField] private string[] npcLines;
-
     
 
     private int index;
@@ -117,7 +117,7 @@ private static readonly Dictionary<string, Color> colorWords = new Dictionary<st
     {
         busy = true;
         inputField.interactable = false;
-
+        CreateNotification();
 
         if (index >= npcLines.Length)
         {
@@ -191,7 +191,6 @@ private static readonly Dictionary<string, Color> colorWords = new Dictionary<st
 
         busy = false;
     }
-
 
     private void AppendLine(string line)
     {
@@ -299,6 +298,22 @@ private static readonly Dictionary<string, Color> colorWords = new Dictionary<st
         if (overflowing)
         {
             scrollRect.verticalNormalizedPosition = 0f;
+        }
+    }
+
+    private void CreateNotification()
+    {
+        if (!notificationObject.activeInHierarchy && !chatWindow.activeInHierarchy)
+        {
+            notificationObject.SetActive(true);
+        }
+    }
+
+    public void RemoveNotification()
+    {
+        if (notificationObject.activeInHierarchy) 
+        {
+            notificationObject.SetActive(false);
         }
     }
 
