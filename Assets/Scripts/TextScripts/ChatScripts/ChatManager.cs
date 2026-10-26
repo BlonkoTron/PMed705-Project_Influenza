@@ -16,7 +16,8 @@ public class ChatManager : MonoBehaviour
     [SerializeField] private RectTransform content;
     [SerializeField] private ScrollRect scrollRect;
     [SerializeField] private TMP_InputField inputField;
-    
+    [SerializeField] private GameObject chatWindow;
+    [SerializeField] private GameObject notificationObject;
 
     [Header("Settings")]
     [SerializeField] private float delayTime = 0.05f;
@@ -31,8 +32,7 @@ public class ChatManager : MonoBehaviour
     private int convoIndex;
     [TextArea(1, 3)]
     [SerializeField] private string[] npcLines;
-
-    private List<string> PlayerAnswers = new List<string>();
+    
 
     private int index;
     private bool busy;
@@ -117,7 +117,7 @@ private static readonly Dictionary<string, Color> colorWords = new Dictionary<st
     {
         busy = true;
         inputField.interactable = false;
-
+        CreateNotification();
 
         if (index >= npcLines.Length)
         {
@@ -143,8 +143,8 @@ private static readonly Dictionary<string, Color> colorWords = new Dictionary<st
 
         if (index >= npcLines.Length)
         {
-            StartCoroutine(RefreshAndScroll());
             EndChat();
+            StartCoroutine(RefreshAndScroll());
             index = 0;
             convoStarted = false;
             yield break;
@@ -179,7 +179,7 @@ private static readonly Dictionary<string, Color> colorWords = new Dictionary<st
         {
             Debug.Log($"answer {text} has been added to log");
            
-            PlayerAnswers.Add(text);
+            GameManager.instance.savedPlayerAnswers.Add(text);
         }
 
         if (index <= npcLines.Length)
@@ -192,7 +192,6 @@ private static readonly Dictionary<string, Color> colorWords = new Dictionary<st
         busy = false;
     }
 
-
     private void AppendLine(string line)
     {
         if (logText.text.Length > 0)
@@ -202,6 +201,7 @@ private static readonly Dictionary<string, Color> colorWords = new Dictionary<st
 
     private void EndChat()
     {
+        logText.text += $"\n {npcName} left";
         CommitAnswer();
         GameManager.instance.ChangeState(GameState.Task);
     }
@@ -213,7 +213,7 @@ private static readonly Dictionary<string, Color> colorWords = new Dictionary<st
             case AnswerType.Number:
                 break;
             case AnswerType.Color:
-                ColorCheck(PlayerAnswers[0]);
+                ColorCheck(GameManager.instance.savedPlayerAnswers[0]);
                 break;
         }
     }
@@ -298,6 +298,22 @@ private static readonly Dictionary<string, Color> colorWords = new Dictionary<st
         if (overflowing)
         {
             scrollRect.verticalNormalizedPosition = 0f;
+        }
+    }
+
+    private void CreateNotification()
+    {
+        if (!notificationObject.activeInHierarchy && !chatWindow.activeInHierarchy)
+        {
+            notificationObject.SetActive(true);
+        }
+    }
+
+    public void RemoveNotification()
+    {
+        if (notificationObject.activeInHierarchy) 
+        {
+            notificationObject.SetActive(false);
         }
     }
 
