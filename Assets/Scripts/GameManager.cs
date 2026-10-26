@@ -22,8 +22,10 @@ public class GameManager : MonoBehaviour
 
     private List<EventType> eventPool;
 
+    public UnityEvent OnGameStart;
     public UnityEvent StateChange_Chat;
     public UnityEvent StateChange_Task;
+    
 
     public List<string> savedPlayerAnswers;
 
@@ -47,8 +49,14 @@ public class GameManager : MonoBehaviour
         if (Start)
         {
             Start = false;
-            ChangeState(GameState.Chat);
+            StartGame();
         }
+    }
+
+    public void StartGame()
+    {
+        OnGameStart.Invoke();
+        ChangeState(GameState.Chat);
     }
 
     public void ChangeState(GameState state) 
