@@ -33,7 +33,6 @@ public class ChatManager : MonoBehaviour
     [TextArea(1, 3)]
     [SerializeField] private string[] npcLines;
     
-
     private int index;
     private bool busy;
     private bool convoStarted;

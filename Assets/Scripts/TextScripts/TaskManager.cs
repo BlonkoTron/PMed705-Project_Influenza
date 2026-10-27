@@ -4,7 +4,6 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Net.NetworkInformation;
 using TMPro;
-using Unity.VisualScripting;
 using UnityEditor;
 using UnityEngine;
 using UnityEngine.UI;
@@ -22,12 +21,16 @@ public class TaskManager : MonoBehaviour
     [SerializeField] private RectTransform content;
     [SerializeField] private ScrollRect scrollRect;
 
+    private Color baseTextColor;
+
     private string reportedAnswer;
     private RectTransform viewport;
 
     private readonly Queue<string> pending = new Queue<string>();
     private Coroutine typing;
     private bool hasDone;
+
+    private Animator animator;
 
     private void OnEnable() => answerText.onSubmit.AddListener(SubmitAnswer);
     private void OnDisable() => answerText.onSubmit.RemoveListener(SubmitAnswer);
@@ -43,7 +46,11 @@ public class TaskManager : MonoBehaviour
     private void Start()
     {
 
+        animator = GetComponent<Animator>();
+
         GameManager.instance.StateChange_Task.AddListener(UpdateTask);
+
+        baseTextColor = logText.color;
 
         taskText.text = "No Current Tasks";
 
@@ -71,13 +78,20 @@ public class TaskManager : MonoBehaviour
 
                 if (string.Equals(cleanAnswer, cleanTarget, StringComparison.OrdinalIgnoreCase))
                 {
+                    string hex = ColorUtility.ToHtmlStringRGB(Color.green);
+                    AppendLine($"<color=#{hex}># ");
+
                     AddToLog($"{answer} - CORRECT! :)");
                     tasks.Remove(currentTask);
+                    animator.SetTrigger("Correct");
                 }
                 else
                 {
+                    string hex = ColorUtility.ToHtmlStringRGB(Color.red);
+                    AppendLine($"<color=#{hex}># ");
                     AddToLog($"{answer} - INCORRECT! >:(");
                     tasks.Remove(currentTask);
+                    animator.SetTrigger("Wrong");
                 }
 
                 EndTask();
@@ -90,6 +104,12 @@ public class TaskManager : MonoBehaviour
             reportedAnswer = null;
 
         }
+    }
+
+    private void AppendLine(string line)
+    {
+        if (logText.text.Length > 0)
+        logText.text += line;
     }
 
     public void SubmitAnswer()
@@ -105,6 +125,10 @@ public class TaskManager : MonoBehaviour
         else
         {
             answerText.text = "";
+
+            string hex = ColorUtility.ToHtmlStringRGB(baseTextColor);
+            AppendLine($"<color=#{hex}># ");
+
             AddToLog("There are no current Tasks - Please Wait");
         }
 
@@ -122,6 +146,8 @@ public class TaskManager : MonoBehaviour
         }
         else
         {
+            string hex = ColorUtility.ToHtmlStringRGB(baseTextColor);
+            AppendLine($"<color=#{hex}># ");
             answerText.text = "";
             AddToLog("There are no current Tasks - Please Wait");
         }
