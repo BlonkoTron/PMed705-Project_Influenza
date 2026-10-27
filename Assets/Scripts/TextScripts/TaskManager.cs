@@ -5,7 +5,9 @@ using System.Linq;
 using System.Net.NetworkInformation;
 using TMPro;
 using Unity.VisualScripting;
+using UnityEditor;
 using UnityEngine;
+using UnityEngine.UI;
 
 public class TaskManager : MonoBehaviour
 {
@@ -17,16 +19,33 @@ public class TaskManager : MonoBehaviour
     [SerializeField] private TMP_Text taskText;
     [SerializeField] private TMP_Text logText;
     [SerializeField] private TMP_InputField answerText;
+    [SerializeField] private RectTransform content;
+    [SerializeField] private ScrollRect scrollRect;
+
     private string reportedAnswer;
+    private RectTransform viewport;
 
     private readonly Queue<string> pending = new Queue<string>();
     private Coroutine typing;
     private bool hasDone;
 
+    private void OnEnable() => answerText.onSubmit.AddListener(SubmitAnswer);
+    private void OnDisable() => answerText.onSubmit.RemoveListener(SubmitAnswer);
+
+    private void Awake()
+    {
+        viewport = scrollRect.viewport != null ? scrollRect.viewport : (RectTransform)scrollRect.transform;
+        scrollRect.horizontal = false;
+        scrollRect.movementType = ScrollRect.MovementType.Clamped;
+        scrollRect.vertical = false;
+    }
+
     private void Start()
     {
 
         GameManager.instance.StateChange_Task.AddListener(UpdateTask);
+
+        taskText.text = "No Current Tasks";
 
     }
 
@@ -91,6 +110,24 @@ public class TaskManager : MonoBehaviour
 
     }
 
+    public void SubmitAnswer(string text)
+    {
+        if (currentTask != null)
+        {
+            reportedAnswer = answerText.text;
+
+            answerText.text = "";
+
+            Report(reportedAnswer);
+        }
+        else
+        {
+            answerText.text = "";
+            AddToLog("There are no current Tasks - Please Wait");
+        }
+
+    }
+
     private void AddToLog(string message) 
     {
         pending.Enqueue(message);
@@ -98,7 +135,9 @@ public class TaskManager : MonoBehaviour
         {
             typing = StartCoroutine(TypeQueue());
         }
-            
+
+        StartCoroutine(RefreshAndScroll());
+
     }
 
     private IEnumerator TypeQueue()
@@ -122,8 +161,11 @@ public class TaskManager : MonoBehaviour
 
     private void EndTask()
     {
+        taskText.text = "No Current Tasks";
         hasDone = false;
         StartCoroutine(waitToChange());
+
+
     }
 
     private IEnumerator waitToChange()
@@ -144,5 +186,22 @@ public class TaskManager : MonoBehaviour
         }
 
     }
+    private IEnumerator RefreshAndScroll()
+    {
+        // Wait a frame so TextMeshPro can calculate its preferred height.
+        yield return null;
 
+        Canvas.ForceUpdateCanvases();
+        LayoutRebuilder.ForceRebuildLayoutImmediate(content);
+
+        // Only allow scrolling once the text is taller than the box.
+        bool overflowing = content.rect.height > viewport.rect.height + 0.5f;
+        scrollRect.vertical = overflowing;
+
+        // 0 = bottom, 1 = top.
+        if (overflowing)
+        {
+            scrollRect.verticalNormalizedPosition = 0f;
+        }
+    }
 }

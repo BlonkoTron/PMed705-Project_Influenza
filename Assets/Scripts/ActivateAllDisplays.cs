@@ -1,7 +1,14 @@
+using Unity.VisualScripting;
 using UnityEngine;
+using UnityEngine.UI;
 
 public class ActivateAllDisplays : MonoBehaviour
 {
+    private void OnEnable() => GameManager.instance.OnGameStart.AddListener(EnableCams);
+    private void OnDisable() => GameManager.instance.OnGameStart.RemoveListener(EnableCams);
+
+    [SerializeField] private GameObject surveillanceCams_obj;
+
     void Start()
     {
         Screen.fullScreenMode = FullScreenMode.FullScreenWindow;
@@ -13,5 +20,10 @@ public class ActivateAllDisplays : MonoBehaviour
         {
             Display.displays[i].Activate();
         }
+    }
+
+    void EnableCams()
+    {
+        surveillanceCams_obj.SetActive(true);
     }
 }
