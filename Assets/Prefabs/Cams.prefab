@@ -120,7 +120,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!4 &4104464254808559988
 Transform:
   m_ObjectHideFlags: 0
@@ -163,7 +163,7 @@ Camera:
   m_LensShift: {x: 0, y: 0}
   m_NormalizedViewPortRect:
     serializedVersion: 2
-    x: 0.16
+    x: 0.162
     y: 0
     width: 0.33
     height: 0.33333334
@@ -257,7 +257,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!4 &2735129547462044022
 Transform:
   m_ObjectHideFlags: 0
@@ -300,7 +300,7 @@ Camera:
   m_LensShift: {x: 0, y: 0}
   m_NormalizedViewPortRect:
     serializedVersion: 2
-    x: 0.16
+    x: 0.162
     y: 0.3333333
     width: 0.33
     height: 0.33333334
@@ -523,14 +523,14 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1262249116966451149}
-  - component: {fileID: 6472212622134785863}
+  - component: {fileID: 3288602923679096286}
   m_Layer: 0
   m_Name: SurveillanceCams
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!4 &1262249116966451149
 Transform:
   m_ObjectHideFlags: 0
@@ -552,7 +552,7 @@ Transform:
   - {fileID: 8438499627416853133}
   m_Father: {fileID: 5615163985283896808}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!95 &6472212622134785863
+--- !u!95 &3288602923679096286
 Animator:
   serializedVersion: 7
   m_ObjectHideFlags: 0
@@ -592,7 +592,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!4 &9162000581609450344
 Transform:
   m_ObjectHideFlags: 0
@@ -914,7 +914,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!4 &8438499627416853133
 Transform:
   m_ObjectHideFlags: 0
@@ -1126,7 +1126,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!4 &1703980009606554366
 Transform:
   m_ObjectHideFlags: 0
@@ -1169,7 +1169,7 @@ Camera:
   m_LensShift: {x: 0, y: 0}
   m_NormalizedViewPortRect:
     serializedVersion: 2
-    x: 0.16
+    x: 0.162
     y: 0.6666667
     width: 0.33
     height: 0.33333334
@@ -1263,7 +1263,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!4 &1952648216190033003
 Transform:
   m_ObjectHideFlags: 0

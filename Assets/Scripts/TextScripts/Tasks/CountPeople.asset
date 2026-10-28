@@ -12,5 +12,5 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d1acd0a28b53e2646a2d15ccd57c68f5, type: 3}
   m_Name: CountPeople
   m_EditorClassIdentifier: Assembly-CSharp::TaskData
-  taskName: Amount of People in the park
+  taskName: How Many people are in the Park?
   taskAnswer: 7
