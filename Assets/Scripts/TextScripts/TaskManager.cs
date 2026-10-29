@@ -79,7 +79,7 @@ public class TaskManager : MonoBehaviour
                 if (string.Equals(cleanAnswer, cleanTarget, StringComparison.OrdinalIgnoreCase))
                 {
                     string hex = ColorUtility.ToHtmlStringRGB(Color.green);
-                    AppendLine($"<color=#{hex}># ");
+                    AppendLine($"<color=#{hex}>");
 
                     AddToLog($"{answer} - CORRECT! :)");
                     tasks.Remove(currentTask);
@@ -88,7 +88,7 @@ public class TaskManager : MonoBehaviour
                 else
                 {
                     string hex = ColorUtility.ToHtmlStringRGB(Color.red);
-                    AppendLine($"<color=#{hex}># ");
+                    AppendLine($"<color=#{hex}>");
                     AddToLog($"{answer} - INCORRECT! >:(");
                     tasks.Remove(currentTask);
                     animator.SetTrigger("Wrong");
@@ -108,7 +108,6 @@ public class TaskManager : MonoBehaviour
 
     private void AppendLine(string line)
     {
-        if (logText.text.Length > 0)
         logText.text += line;
     }
 
@@ -124,12 +123,15 @@ public class TaskManager : MonoBehaviour
         }
         else
         {
-            answerText.text = "";
+            if (answerText.text.Length > 0)
+            {
+                answerText.text = "";
+                string hex = ColorUtility.ToHtmlStringRGB(baseTextColor);
+                AppendLine($"<color=#{hex}>");
 
-            string hex = ColorUtility.ToHtmlStringRGB(baseTextColor);
-            AppendLine($"<color=#{hex}># ");
+                AddToLog("There are no current Tasks - Please Wait");
+            }
 
-            AddToLog("There are no current Tasks - Please Wait");
         }
 
     }
@@ -146,10 +148,16 @@ public class TaskManager : MonoBehaviour
         }
         else
         {
-            string hex = ColorUtility.ToHtmlStringRGB(baseTextColor);
-            AppendLine($"<color=#{hex}># ");
-            answerText.text = "";
-            AddToLog("There are no current Tasks - Please Wait");
+            
+            if (answerText.text.Length > 0)
+            {
+                answerText.text = "";
+                string hex = ColorUtility.ToHtmlStringRGB(baseTextColor);
+                AppendLine($"<color=#{hex}>");
+
+                AddToLog("There are no current Tasks - Please Wait");
+            }
+
         }
 
     }
@@ -190,8 +198,6 @@ public class TaskManager : MonoBehaviour
         taskText.text = "No Current Tasks";
         hasDone = false;
         StartCoroutine(waitToChange());
-
-
     }
 
     private IEnumerator waitToChange()
