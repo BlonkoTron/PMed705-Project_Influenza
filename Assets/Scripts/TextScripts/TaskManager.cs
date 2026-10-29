@@ -21,6 +21,9 @@ public class TaskManager : MonoBehaviour
     [SerializeField] private RectTransform content;
     [SerializeField] private ScrollRect scrollRect;
 
+    private int taskTime;
+    private int lastTaskTime;
+
     private Color baseTextColor;
 
     private string reportedAnswer;
@@ -47,20 +50,21 @@ public class TaskManager : MonoBehaviour
     {
 
         animator = GetComponent<Animator>();
-
         GameManager.instance.StateChange_Task.AddListener(UpdateTask);
 
         baseTextColor = logText.color;
-
         taskText.text = "No Current Tasks";
 
     }
 
     public void UpdateTask()
     {
+        taskTime = 0;
         currentTask = tasks[0];
-
         taskText.text = currentTask.taskName;
+
+        StartCoroutine(TaskTimer());
+
     }
 
 
@@ -95,8 +99,6 @@ public class TaskManager : MonoBehaviour
                 }
 
                 EndTask();
-
-                currentTask = null;
 
             }
 
@@ -195,6 +197,8 @@ public class TaskManager : MonoBehaviour
 
     private void EndTask()
     {
+        currentTask = null;
+        StopTimer();
         taskText.text = "No Current Tasks";
         hasDone = false;
         StartCoroutine(waitToChange());
@@ -202,20 +206,16 @@ public class TaskManager : MonoBehaviour
 
     private IEnumerator waitToChange()
     {
-
-        Debug.Log(hasDone);
-
-        if (hasDone)
-        {
-            hasDone = false;
-            GameManager.instance.ChangeState(GameState.Chat);
-            
-        }
-        else
+        while (!hasDone) 
         {
             hasDone = true;
             yield return new WaitForSeconds(3f);
         }
+        
+        hasDone = false;
+        GameManager.instance.ChangeState(GameState.Chat);
+        Debug.Log("the game is now done");
+
 
     }
     private IEnumerator RefreshAndScroll()
@@ -236,4 +236,21 @@ public class TaskManager : MonoBehaviour
             scrollRect.verticalNormalizedPosition = 0f;
         }
     }
+
+    private void StopTimer()
+    {
+        StopCoroutine(TaskTimer());
+        lastTaskTime = taskTime;
+    }
+
+    private IEnumerator TaskTimer()
+    {
+        while (currentTask != null)
+        {
+            taskTime++;
+            Debug.Log(taskTime);
+            yield return new WaitForSeconds(1f);
+        }
+    }
+
 }
