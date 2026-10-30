@@ -718,6 +718,10 @@ PrefabInstance:
       propertyPath: m_IsActive
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 1686032212107173005, guid: aaeb73a79d550d045a6f03bcefaac7b2, type: 3}
+      propertyPath: m_VertexColorAlwaysGammaSpace
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 1703980009606554366, guid: aaeb73a79d550d045a6f03bcefaac7b2, type: 3}
       propertyPath: m_LocalPosition.x
       value: 1.9
@@ -978,6 +982,18 @@ PrefabInstance:
       propertyPath: m_Sprite
       value: 
       objectReference: {fileID: 6609314218763860257, guid: 1d8511308a67ddb478d468d043706eaf, type: 3}
+    - target: {fileID: 6151858156738953748, guid: aaeb73a79d550d045a6f03bcefaac7b2, type: 3}
+      propertyPath: m_UiScaleMode
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6151858156738953748, guid: aaeb73a79d550d045a6f03bcefaac7b2, type: 3}
+      propertyPath: m_ReferenceResolution.x
+      value: 1920
+      objectReference: {fileID: 0}
+    - target: {fileID: 6151858156738953748, guid: aaeb73a79d550d045a6f03bcefaac7b2, type: 3}
+      propertyPath: m_ReferenceResolution.y
+      value: 1080
+      objectReference: {fileID: 0}
     - target: {fileID: 6213046991072406826, guid: aaeb73a79d550d045a6f03bcefaac7b2, type: 3}
       propertyPath: field of view
       value: 85
@@ -1697,6 +1713,10 @@ PrefabInstance:
       propertyPath: m_SizeDelta.x
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 4311504643931494035, guid: 3f1673922771edb428c3e4645d8812a3, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: -331.41003
+      objectReference: {fileID: 0}
     - target: {fileID: 4681283154424252869, guid: 3f1673922771edb428c3e4645d8812a3, type: 3}
       propertyPath: m_AnchorMax.x
       value: 0
@@ -1744,6 +1764,18 @@ PrefabInstance:
     - target: {fileID: 7800154527174707900, guid: 3f1673922771edb428c3e4645d8812a3, type: 3}
       propertyPath: m_IsActive
       value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8058288887941347134, guid: 3f1673922771edb428c3e4645d8812a3, type: 3}
+      propertyPath: npcName
+      value: Coworker
+      objectReference: {fileID: 0}
+    - target: {fileID: 8058288887941347134, guid: 3f1673922771edb428c3e4645d8812a3, type: 3}
+      propertyPath: delayTime
+      value: 0.025
+      objectReference: {fileID: 0}
+    - target: {fileID: 8058288887941347134, guid: 3f1673922771edb428c3e4645d8812a3, type: 3}
+      propertyPath: playerName
+      value: '[Employee 427]'
       objectReference: {fileID: 0}
     - target: {fileID: 9108921801619572278, guid: 3f1673922771edb428c3e4645d8812a3, type: 3}
       propertyPath: m_AnchoredPosition.x

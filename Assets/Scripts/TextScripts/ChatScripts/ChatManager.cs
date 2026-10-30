@@ -21,6 +21,7 @@ public class ChatManager : MonoBehaviour
 
     [Header("Settings")]
     [SerializeField] private float delayTime = 0.05f;
+    [SerializeField] private float waitTime = 1f;
     [SerializeField] private string npcName = "CoWorker - Kyle";
     [SerializeField] private Color npcColor = new Color(0.3f, 1f, 0.4f);
     [SerializeField] private string playerName = "You";
@@ -158,8 +159,6 @@ private static readonly Dictionary<string, Color> colorWords = new Dictionary<st
             yield break;
         }
 
-        
-
         StartCoroutine(RefreshAndScroll());
         busy = false;
         inputField.interactable = true;
@@ -180,7 +179,13 @@ private static readonly Dictionary<string, Color> colorWords = new Dictionary<st
         AppendLine($"<color=#{hex}># ");
         foreach (char c in line)
         {
+            if (c.ToString() == "|")
+            {
+                logText.text += "\n";
+                yield return new WaitForSeconds(waitTime);
+            }
             logText.text += c;
+            StartCoroutine(RefreshAndScroll());
             yield return wait;
         }
         logText.text += "</color>";
@@ -313,7 +318,7 @@ private static readonly Dictionary<string, Color> colorWords = new Dictionary<st
 
     private void CreateNotification()
     {
-        if (!notificationObject.activeInHierarchy && !chatWindow.activeInHierarchy)
+        if (!notificationObject.activeInHierarchy)
         {
             notificationObject.SetActive(true);
         }
