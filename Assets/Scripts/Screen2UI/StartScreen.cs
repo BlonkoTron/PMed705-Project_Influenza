@@ -55,6 +55,7 @@ public class StartScreenController : MonoBehaviour
             {
                 rulesScreen.SetActive(false);
                 desktopScreen.SetActive(true);
+                GameManager.instance.StartGame();
             }
         }
     }

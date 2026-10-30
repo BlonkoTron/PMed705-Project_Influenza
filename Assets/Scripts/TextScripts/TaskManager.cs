@@ -84,8 +84,7 @@ public class TaskManager : MonoBehaviour
                 {
                     string hex = ColorUtility.ToHtmlStringRGB(Color.green);
                     AppendLine($"<color=#{hex}>");
-
-                    AddToLog($"{answer} - CORRECT! :)");
+                    AddToLog($"{answer} - Data logged, thank you for your co-operation.");
                     tasks.Remove(currentTask);
                     animator.SetTrigger("Correct");
                 }
@@ -93,7 +92,7 @@ public class TaskManager : MonoBehaviour
                 {
                     string hex = ColorUtility.ToHtmlStringRGB(Color.red);
                     AppendLine($"<color=#{hex}>");
-                    AddToLog($"{answer} - INCORRECT! >:(");
+                    AddToLog($"{answer} - Data logged, thank you for your co-operation.");
                     tasks.Remove(currentTask);
                     animator.SetTrigger("Wrong");
                 }
