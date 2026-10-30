@@ -116,7 +116,6 @@ private static readonly Dictionary<string, Color> colorWords = new Dictionary<st
     {
         busy = true;
         inputField.interactable = false;
-        CreateNotification();
 
         if (index >= npcLines.Length)
         {
@@ -126,6 +125,8 @@ private static readonly Dictionary<string, Color> colorWords = new Dictionary<st
 
             yield break;
         }
+
+        
 
         string line = $"{npcName}: " + npcLines[index++];
 
@@ -137,15 +138,16 @@ private static readonly Dictionary<string, Color> colorWords = new Dictionary<st
 
         AppendLine($"<color=#{hex}># ");
 
-        StartCoroutine(RefreshAndScroll());
-
         foreach (char c in line)
         {
+            StartCoroutine(RefreshAndScroll());
             logText.text += c;
             yield return wait;
             
         }
         logText.text += "</color>";
+
+        CreateNotification();
 
         if (index >= npcLines.Length)
         {
@@ -155,6 +157,8 @@ private static readonly Dictionary<string, Color> colorWords = new Dictionary<st
             convoStarted = false;
             yield break;
         }
+
+        
 
         StartCoroutine(RefreshAndScroll());
         busy = false;
