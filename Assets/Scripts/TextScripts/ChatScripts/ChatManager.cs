@@ -127,16 +127,23 @@ private static readonly Dictionary<string, Color> colorWords = new Dictionary<st
             yield break;
         }
 
-        string line = $"{npcName}: " +npcLines[index++];
-        var wait = new WaitForSeconds(0.05f);
+        string line = $"{npcName}: " + npcLines[index++];
+
+        line = line.Replace("{playerName}", playerName);
+
+        var wait = new WaitForSeconds(delayTime);
 
         string hex = ColorUtility.ToHtmlStringRGB(npcColor);
 
         AppendLine($"<color=#{hex}># ");
+
+        StartCoroutine(RefreshAndScroll());
+
         foreach (char c in line)
         {
             logText.text += c;
             yield return wait;
+            
         }
         logText.text += "</color>";
 

@@ -21,6 +21,9 @@ public class TaskManager : MonoBehaviour
     [SerializeField] private RectTransform content;
     [SerializeField] private ScrollRect scrollRect;
 
+    private int taskTime;
+    private int lastTaskTime;
+
     private Color baseTextColor;
 
     private string reportedAnswer;
@@ -47,20 +50,21 @@ public class TaskManager : MonoBehaviour
     {
 
         animator = GetComponent<Animator>();
-
         GameManager.instance.StateChange_Task.AddListener(UpdateTask);
 
         baseTextColor = logText.color;
-
         taskText.text = "No Current Tasks";
 
     }
 
     public void UpdateTask()
     {
+        taskTime = 0;
         currentTask = tasks[0];
-
         taskText.text = currentTask.taskName;
+
+        StartCoroutine(TaskTimer());
+
     }
 
 
@@ -79,7 +83,7 @@ public class TaskManager : MonoBehaviour
                 if (string.Equals(cleanAnswer, cleanTarget, StringComparison.OrdinalIgnoreCase))
                 {
                     string hex = ColorUtility.ToHtmlStringRGB(Color.green);
-                    AppendLine($"<color=#{hex}># ");
+                    AppendLine($"<color=#{hex}>");
 
                     AddToLog($"{answer} - CORRECT! :)");
                     tasks.Remove(currentTask);
@@ -88,15 +92,13 @@ public class TaskManager : MonoBehaviour
                 else
                 {
                     string hex = ColorUtility.ToHtmlStringRGB(Color.red);
-                    AppendLine($"<color=#{hex}># ");
+                    AppendLine($"<color=#{hex}>");
                     AddToLog($"{answer} - INCORRECT! >:(");
                     tasks.Remove(currentTask);
                     animator.SetTrigger("Wrong");
                 }
 
                 EndTask();
-
-                currentTask = null;
 
             }
 
@@ -108,7 +110,6 @@ public class TaskManager : MonoBehaviour
 
     private void AppendLine(string line)
     {
-        if (logText.text.Length > 0)
         logText.text += line;
     }
 
@@ -124,12 +125,15 @@ public class TaskManager : MonoBehaviour
         }
         else
         {
-            answerText.text = "";
+            if (answerText.text.Length > 0)
+            {
+                answerText.text = "";
+                string hex = ColorUtility.ToHtmlStringRGB(baseTextColor);
+                AppendLine($"<color=#{hex}>");
 
-            string hex = ColorUtility.ToHtmlStringRGB(baseTextColor);
-            AppendLine($"<color=#{hex}># ");
+                AddToLog("There are no current Tasks - Please Wait");
+            }
 
-            AddToLog("There are no current Tasks - Please Wait");
         }
 
     }
@@ -146,10 +150,16 @@ public class TaskManager : MonoBehaviour
         }
         else
         {
-            string hex = ColorUtility.ToHtmlStringRGB(baseTextColor);
-            AppendLine($"<color=#{hex}># ");
-            answerText.text = "";
-            AddToLog("There are no current Tasks - Please Wait");
+            
+            if (answerText.text.Length > 0)
+            {
+                answerText.text = "";
+                string hex = ColorUtility.ToHtmlStringRGB(baseTextColor);
+                AppendLine($"<color=#{hex}>");
+
+                AddToLog("There are no current Tasks - Please Wait");
+            }
+
         }
 
     }
@@ -187,29 +197,25 @@ public class TaskManager : MonoBehaviour
 
     private void EndTask()
     {
+        currentTask = null;
+        StopTimer();
         taskText.text = "No Current Tasks";
         hasDone = false;
         StartCoroutine(waitToChange());
-
-
     }
 
     private IEnumerator waitToChange()
     {
-
-        Debug.Log(hasDone);
-
-        if (hasDone)
-        {
-            hasDone = false;
-            GameManager.instance.ChangeState(GameState.Chat);
-            
-        }
-        else
+        while (!hasDone) 
         {
             hasDone = true;
             yield return new WaitForSeconds(3f);
         }
+        
+        hasDone = false;
+        GameManager.instance.ChangeState(GameState.Chat);
+        Debug.Log("the game is now done");
+
 
     }
     private IEnumerator RefreshAndScroll()
@@ -230,4 +236,21 @@ public class TaskManager : MonoBehaviour
             scrollRect.verticalNormalizedPosition = 0f;
         }
     }
+
+    private void StopTimer()
+    {
+        StopCoroutine(TaskTimer());
+        lastTaskTime = taskTime;
+    }
+
+    private IEnumerator TaskTimer()
+    {
+        while (currentTask != null)
+        {
+            taskTime++;
+            Debug.Log(taskTime);
+            yield return new WaitForSeconds(1f);
+        }
+    }
+
 }
