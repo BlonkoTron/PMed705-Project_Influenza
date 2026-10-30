@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: FirstConvo
   m_EditorClassIdentifier: Assembly-CSharp::Conversation
   npcLines:
-  - Hi {PlayerName} right?
+  - Hi {playerName} right?
   - "Great! I just saw you were assigned. Did you get through the on-boarding? It's
     kind of slog haha\u2026"
   - "Also you really shouldn't pay any attention the intro they give everyone. It
