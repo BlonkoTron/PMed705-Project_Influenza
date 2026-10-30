@@ -842,6 +842,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Cams
       objectReference: {fileID: 0}
+    - target: {fileID: 5261209222820327609, guid: aaeb73a79d550d045a6f03bcefaac7b2, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 5336929824602667067, guid: aaeb73a79d550d045a6f03bcefaac7b2, type: 3}
       propertyPath: field of view
       value: 85
@@ -1970,7 +1974,7 @@ NavMeshAgent:
   m_AutoRepath: 1
   m_Height: 1.4
   m_BaseOffset: 0
-  m_WalkableMask: 4294967295
+  m_WalkableMask: 1
   m_ObstacleAvoidanceType: 4
 --- !u!114 &278322926
 MonoBehaviour:
@@ -1988,7 +1992,7 @@ MonoBehaviour:
   startWaypoint: {fileID: 0}
   moveSpeed: 0.8
   turnSpeed: 8
-  arriveDistance: 0.5
+  arriveDistance: 0.75
   finalMinWaitTime: 8
   finalMaxWaitTime: 12
   minHopsToTarget: 2
@@ -2001,10 +2005,10 @@ CapsuleCollider:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 278322924}
-  m_Material: {fileID: 0}
+  m_Material: {fileID: 13400000, guid: 4f470fca7bec62f4fae429cc6f55eda8, type: 2}
   m_IncludeLayers:
     serializedVersion: 2
-    m_Bits: 0
+    m_Bits: 1
   m_ExcludeLayers:
     serializedVersion: 2
     m_Bits: 0
@@ -2119,10 +2123,10 @@ CapsuleCollider:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 291285012}
-  m_Material: {fileID: 0}
+  m_Material: {fileID: 13400000, guid: 4f470fca7bec62f4fae429cc6f55eda8, type: 2}
   m_IncludeLayers:
     serializedVersion: 2
-    m_Bits: 0
+    m_Bits: 1
   m_ExcludeLayers:
     serializedVersion: 2
     m_Bits: 0
@@ -2155,7 +2159,7 @@ NavMeshAgent:
   m_AutoRepath: 1
   m_Height: 1.4
   m_BaseOffset: 0
-  m_WalkableMask: 4294967295
+  m_WalkableMask: 1
   m_ObstacleAvoidanceType: 4
 --- !u!114 &291285015
 MonoBehaviour:
@@ -2173,7 +2177,7 @@ MonoBehaviour:
   startWaypoint: {fileID: 841249466}
   moveSpeed: 1
   turnSpeed: 8
-  arriveDistance: 0.5
+  arriveDistance: 0.75
   finalMinWaitTime: 8
   finalMaxWaitTime: 12
   minHopsToTarget: 2
@@ -2298,7 +2302,7 @@ NavMeshAgent:
   m_AutoRepath: 1
   m_Height: 1.4
   m_BaseOffset: 0
-  m_WalkableMask: 4294967295
+  m_WalkableMask: 1
   m_ObstacleAvoidanceType: 4
 --- !u!114 &304281507
 MonoBehaviour:
@@ -2316,7 +2320,7 @@ MonoBehaviour:
   startWaypoint: {fileID: 0}
   moveSpeed: 1
   turnSpeed: 8
-  arriveDistance: 0.5
+  arriveDistance: 0.75
   finalMinWaitTime: 8
   finalMaxWaitTime: 12
   minHopsToTarget: 2
@@ -2329,10 +2333,10 @@ CapsuleCollider:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 304281505}
-  m_Material: {fileID: 0}
+  m_Material: {fileID: 13400000, guid: 4f470fca7bec62f4fae429cc6f55eda8, type: 2}
   m_IncludeLayers:
     serializedVersion: 2
-    m_Bits: 0
+    m_Bits: 1
   m_ExcludeLayers:
     serializedVersion: 2
     m_Bits: 0
@@ -4213,7 +4217,7 @@ NavMeshAgent:
   m_AutoRepath: 1
   m_Height: 1.4
   m_BaseOffset: 0
-  m_WalkableMask: 4294967295
+  m_WalkableMask: 1
   m_ObstacleAvoidanceType: 4
 --- !u!114 &527814237
 MonoBehaviour:
@@ -4231,7 +4235,7 @@ MonoBehaviour:
   startWaypoint: {fileID: 0}
   moveSpeed: 0.8
   turnSpeed: 8
-  arriveDistance: 0.5
+  arriveDistance: 0.75
   finalMinWaitTime: 8
   finalMaxWaitTime: 12
   minHopsToTarget: 2
@@ -4244,10 +4248,10 @@ CapsuleCollider:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 527814235}
-  m_Material: {fileID: 0}
+  m_Material: {fileID: 13400000, guid: 4f470fca7bec62f4fae429cc6f55eda8, type: 2}
   m_IncludeLayers:
     serializedVersion: 2
-    m_Bits: 0
+    m_Bits: 1
   m_ExcludeLayers:
     serializedVersion: 2
     m_Bits: 0
@@ -5313,7 +5317,7 @@ NavMeshAgent:
   m_AutoRepath: 1
   m_Height: 1.4
   m_BaseOffset: 0
-  m_WalkableMask: 4294967295
+  m_WalkableMask: 1
   m_ObstacleAvoidanceType: 4
 --- !u!114 &696664221
 MonoBehaviour:
@@ -5331,7 +5335,7 @@ MonoBehaviour:
   startWaypoint: {fileID: 0}
   moveSpeed: 1.1
   turnSpeed: 8
-  arriveDistance: 0.5
+  arriveDistance: 0.75
   finalMinWaitTime: 8
   finalMaxWaitTime: 12
   minHopsToTarget: 2
@@ -5344,10 +5348,10 @@ CapsuleCollider:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 696664219}
-  m_Material: {fileID: 0}
+  m_Material: {fileID: 13400000, guid: 4f470fca7bec62f4fae429cc6f55eda8, type: 2}
   m_IncludeLayers:
     serializedVersion: 2
-    m_Bits: 0
+    m_Bits: 1
   m_ExcludeLayers:
     serializedVersion: 2
     m_Bits: 0
@@ -11612,7 +11616,7 @@ NavMeshAgent:
   m_AutoRepath: 1
   m_Height: 1.4
   m_BaseOffset: 0
-  m_WalkableMask: 4294967295
+  m_WalkableMask: 1
   m_ObstacleAvoidanceType: 4
 --- !u!114 &1566023785
 MonoBehaviour:
@@ -11630,7 +11634,7 @@ MonoBehaviour:
   startWaypoint: {fileID: 0}
   moveSpeed: 0.8
   turnSpeed: 8
-  arriveDistance: 0.5
+  arriveDistance: 0.75
   finalMinWaitTime: 8
   finalMaxWaitTime: 12
   minHopsToTarget: 2
@@ -11643,10 +11647,10 @@ CapsuleCollider:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1566023783}
-  m_Material: {fileID: 0}
+  m_Material: {fileID: 13400000, guid: 4f470fca7bec62f4fae429cc6f55eda8, type: 2}
   m_IncludeLayers:
     serializedVersion: 2
-    m_Bits: 0
+    m_Bits: 1
   m_ExcludeLayers:
     serializedVersion: 2
     m_Bits: 0
@@ -13139,7 +13143,7 @@ NavMeshAgent:
   m_AutoRepath: 1
   m_Height: 1.4
   m_BaseOffset: 0
-  m_WalkableMask: 4294967295
+  m_WalkableMask: 1
   m_ObstacleAvoidanceType: 4
 --- !u!114 &1832385933
 MonoBehaviour:
@@ -13157,7 +13161,7 @@ MonoBehaviour:
   startWaypoint: {fileID: 0}
   moveSpeed: 0.8
   turnSpeed: 8
-  arriveDistance: 0.5
+  arriveDistance: 0.75
   finalMinWaitTime: 8
   finalMaxWaitTime: 12
   minHopsToTarget: 2
@@ -13170,10 +13174,10 @@ CapsuleCollider:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1832385931}
-  m_Material: {fileID: 0}
+  m_Material: {fileID: 13400000, guid: 4f470fca7bec62f4fae429cc6f55eda8, type: 2}
   m_IncludeLayers:
     serializedVersion: 2
-    m_Bits: 0
+    m_Bits: 1
   m_ExcludeLayers:
     serializedVersion: 2
     m_Bits: 0
@@ -15442,6 +15446,7 @@ Transform:
 SceneRoots:
   m_ObjectHideFlags: 0
   m_Roots:
+  - {fileID: 857824834}
   - {fileID: 1330085576}
   - {fileID: 862408916}
   - {fileID: 523540784}
@@ -15461,6 +15466,5 @@ SceneRoots:
   - {fileID: 1566023782}
   - {fileID: 1832385930}
   - {fileID: 233630879}
-  - {fileID: 857824834}
   - {fileID: 1547222840}
   - {fileID: 1040628265}

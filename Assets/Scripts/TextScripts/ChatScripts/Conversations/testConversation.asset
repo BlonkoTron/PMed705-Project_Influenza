@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: testConversation
   m_EditorClassIdentifier: Assembly-CSharp::Conversation
   npcLines:
-  - Er du Klar?
+  - '{playerName} Er du Klar?'
   - Type the Color Now
   - tak
   SaveAnswerOnQuestion: 2
