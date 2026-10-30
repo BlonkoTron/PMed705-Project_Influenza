@@ -51,9 +51,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::StartScreenController
   startScreen: {fileID: 2045851071875974401}
-  rulesScreen: {fileID: 0}
-  desktopCanvas: {fileID: 0}
-  rulesText: {fileID: 0}
+  rulesScreen: {fileID: 8373797722197570353}
+  desktopScreen: {fileID: 0}
+  rulesText: {fileID: 521709395638140893}
   typingSpeed: 0.04
 --- !u!1 &1635698535914347718
 GameObject:
@@ -555,8 +555,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -6.9395, y: 12.3208}
-  m_SizeDelta: {x: 707.9542, y: 153.2594}
+  m_AnchoredPosition: {x: -6.9395, y: 55.715878}
+  m_SizeDelta: {x: 707.9542, y: 293.698}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &3538938956870347126
 CanvasRenderer:
@@ -586,20 +586,32 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: 'WELCOME, NEW EMPLOYEE.
+  m_text: 'Welcome, new hire.
+
+    Welcome, to EyeSpy.
 
 
-    Your employment at Eye Spy begins now.
+    Since the birth of civilization,
+    it has been within human nature to desire safety. But it''s denizens
+
+    elicit
+    chaos through the misconception of free will.
 
 
-    1.
-    Follow all company procedures.
+    The frontier of surveillance
+    technology, allows us the opportunity to control this chaos.
 
-    2. Keep all information confidential.
+    We serve as
+    a guiding hand. We keep
+
+    them safe.
 
 
-    Press
-    ENTER to continue'
+    We are EyeSpy.
+
+
+    Press ENTER
+    to continue.'
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 06a38677d8f8e47eda2fda3f45dba63d, type: 2}
   m_sharedMaterial: {fileID: 5416516270397672885, guid: 06a38677d8f8e47eda2fda3f45dba63d, type: 2}
