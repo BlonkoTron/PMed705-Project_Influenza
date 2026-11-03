@@ -1,0 +1,99 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &3404441570111345941
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 8543515522923300194}
+  - component: {fileID: 1406723961468090213}
+  - component: {fileID: 1722135991484980228}
+  - component: {fileID: 7324025978370463708}
+  m_Layer: 0
+  m_Name: FaceTracker
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &8543515522923300194
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3404441570111345941}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -0.12408, y: 0, z: -2.6216}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1406723961468090213
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3404441570111345941}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c3dff2bce253b6a4eb6a6f7d95bda791, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UniUlm.UnitEye.MediapipeVendored::Mediapipe.Unity.FaceMesh.FaceMeshSolution
+  _webCamSource: {fileID: 1722135991484980228}
+  _annotate: 1
+  maxNumFaces: 1
+  _useMatrixHeadPose: 1
+  _flipHorizontally: 0
+  _flipVertically: 1
+  _smoothGazeLandmarks: 1
+  _drawPreview: 0
+  _previewFlipVertically: 0
+  _previewMirror: 0
+  _overlayFlipVertically: 0
+  _overlayColor: {r: 0, g: 1, b: 0, a: 0.85}
+  _overlayDotSize: 3
+  _previewGuiDepth: 5
+--- !u!114 &1722135991484980228
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3404441570111345941}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6afc91cef9c41a642abfb28517d4f828, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _preferableDefaultWidth: 1920
+  _name: Integrated Camera
+  _requestedFps: 60
+--- !u!114 &7324025978370463708
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3404441570111345941}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e418af4b0f89aaf49a5e2e3884eba3ff, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LookAwayDetector
+  faceMesh: {fileID: 1406723961468090213}
+  yawThresholdDeg: 35
+  detectPitch: 0
+  pitchThresholdDeg: 30
+  lookAwayDelay: 0.3
+  lookBackDelay: 0.2
+  noFaceCountsAsAway: 1
+  smoothing: 0.4
+  autoCalibrate: 1
+  calibrationDuration: 1.5
