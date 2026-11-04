@@ -144,6 +144,7 @@ public class LookAwayDetector : MonoBehaviour
             {
                 IsLookingAway = true;
                 GameManager.instance.LookAtCam?.Invoke();
+                GameManager.instance.numberOfSwitchingScreens++;
                 Debug.Log("IsLookingAway = " + IsLookingAway);
             }
         }
@@ -155,6 +156,7 @@ public class LookAwayDetector : MonoBehaviour
             {
                 IsLookingAway = false;
                 GameManager.instance.LookAtTerminal?.Invoke();
+                GameManager.instance.numberOfSwitchingScreens++;
                 Debug.Log("IsLookingAway = " + IsLookingAway);
             }
         }
