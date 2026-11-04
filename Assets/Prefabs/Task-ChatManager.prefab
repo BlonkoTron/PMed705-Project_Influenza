@@ -339,7 +339,7 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 6799526392271903573}
   m_HandleRect: {fileID: 4681283154424252869}
   m_Direction: 2
-  m_Value: 0
+  m_Value: 1
   m_Size: 1
   m_NumberOfSteps: 0
   m_OnValueChanged:
@@ -1390,6 +1390,7 @@ MonoBehaviour:
   chatWindow: {fileID: 6253725887292449787}
   notificationObject: {fileID: 1630205916936695884}
   delayTime: 0.05
+  waitTime: 1
   npcName: CoWorker - Kyle
   npcColor: {r: 0.7137255, g: 0.6666667, b: 0.28235295, a: 1}
   playerName: You
@@ -1519,7 +1520,7 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 3167584119330851446}
   m_HandleRect: {fileID: 6131998187729335122}
   m_Direction: 2
-  m_Value: 0
+  m_Value: 1
   m_Size: 1
   m_NumberOfSteps: 0
   m_OnValueChanged:
@@ -2177,6 +2178,10 @@ PrefabInstance:
     - target: {fileID: 3287219983566036090, guid: d705459a098d98f479be30b3696e503f, type: 3}
       propertyPath: m_AnchoredPosition.y
       value: 3.3908
+      objectReference: {fileID: 0}
+    - target: {fileID: 4231045543014225493, guid: d705459a098d98f479be30b3696e503f, type: 3}
+      propertyPath: m_text
+      value: Awaiting Report...
       objectReference: {fileID: 0}
     - target: {fileID: 4287878140627943848, guid: d705459a098d98f479be30b3696e503f, type: 3}
       propertyPath: m_AnchoredPosition.x
