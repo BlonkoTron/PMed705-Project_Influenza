@@ -19,6 +19,9 @@ public class Waypoint : MonoBehaviour
     //this is for the interacting with benches and shit
     public Transform lookTarget;
 
+    [Tooltip("Optional bench near this waypoint. When the NPC interacts here, it sits on a free seat.")]
+    public Bench bench;
+
     void OnValidate()
     {
         neighbors.RemoveAll(n => n == this);

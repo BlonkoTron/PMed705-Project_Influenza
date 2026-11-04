@@ -34,10 +34,33 @@ public class NPCBehaviour : MonoBehaviour
     public Animator animator;
     public string walkingBoolParam = "IsWalking";
 
+    [Header("Bench Sitting")]
+    public float minSitTime = 5f;
+    public float maxSitTime = 15f;
+    [Tooltip("Seconds to slide/turn from the approach point into the seat.")]
+    public float alignTime = 0.4f;
+    [Tooltip("Seconds the sit animation plays before the NPC starts sliding into the seat.")]
+    public float sitSlideDelay = 0.5f;
+    [Tooltip("How close the NPC walks to a seat's approach point before sitting. Smaller = less sliding.")]
+    public float seatArriveDistance = 0.1f;
+    [Tooltip("Animator state with the sit clip, Speed = 1.")]
+    public string sitDownState = "SitDown";
+    [Tooltip("Animator state with the SAME sit clip, Speed = -1 (plays it in reverse).")]
+    public string standUpState = "StandUp";
+    [Tooltip("Float parameter used as the StandUp state's Motion Time. The script runs it from 1 to 0 to play the clip backwards. If the Animator has no such parameter, the StandUp state's Speed -1 is used instead.")]
+    public string standUpTimeParam = "StandUpTime";
+    [Tooltip("Looping idle states played while seated. One is picked at random each cycle.")]
+    public string[] sitIdleStates = { "SitIdle1", "SitIdle2" };
+    [Tooltip("State to return to after standing up.")]
+    public string idleState = "Idle";
+    public float sitCrossFade = 0.15f;
+
     public Waypoint CurrentWaypoint { get; private set; }
     public Waypoint TargetWaypoint { get; private set; }
 
     NavMeshAgent agent;
+    Bench currentBench;
+    Bench.Seat currentSeat;
 
     void Awake()
     {
@@ -68,12 +91,16 @@ public class NPCBehaviour : MonoBehaviour
     {
         // Walk to the starting waypoint first if we're not on it.
         yield return MoveTo(CurrentWaypoint.transform.position);
+        yield return HandleWaypoint(CurrentWaypoint, false);
 
         while (true)
         {
             TargetWaypoint = PickNewTarget();
             if (TargetWaypoint == null)
             {
+                // Nowhere else to go: walk back to the waypoint we're on (e.g. after sitting) and use it again.
+                yield return MoveTo(CurrentWaypoint.transform.position);
+                yield return HandleWaypoint(CurrentWaypoint, true);
                 yield return new WaitForSeconds(1f);
                 continue;
             }
@@ -107,7 +134,19 @@ public class NPCBehaviour : MonoBehaviour
         if (Random.value <= wp.interactChance)
         {
             Debug.Log("IM GONNA INTERACT");
-            if (wp.lookTarget != null) 
+
+            // Sit on the waypoint's bench if it has a free seat.
+            if (wp.bench != null)
+            {
+                Bench.Seat seat = wp.bench.ReserveSeat(this);
+                if (seat != null)
+                {
+                    yield return SitOnBench(wp.bench, seat);
+                    yield break;
+                }
+            }
+
+            if (wp.lookTarget != null)
             { yield return FaceTarget(wp.lookTarget); }
             yield break;
         }
@@ -128,25 +167,212 @@ public class NPCBehaviour : MonoBehaviour
         }
     }
 
-    IEnumerator MoveTo(Vector3 destination)
+    IEnumerator SitOnBench(Bench bench, Bench.Seat seat)
+    {
+        currentBench = bench;
+        currentSeat = seat;
+
+        // 1. Walk to the spot in front of the seat.
+        yield return MoveTo(seat.approachPoint.position, seatArriveDistance);
+
+        // Safety check: if the seat is somehow no longer ours, don't sit; just carry on walking.
+        if (!bench.IsHeldBy(seat, this))
+        {
+            currentBench = null;
+            currentSeat = null;
+            yield break;
+        }
+
+        // 2. Turn the agent off so it doesn't pull us back onto the NavMesh.
+        bool usedAgent = agent != null && agent.enabled;
+        if (usedAgent) agent.enabled = false;
+
+        // 3. Turn to face away from the bench, start sitting, and after a short delay slide into the seat.
+        yield return Align(seat.approachPoint.position, seat.sitPoint.rotation, alignTime);
+        if (animator != null) animator.CrossFadeInFixedTime(sitDownState, sitCrossFade);
+        yield return new WaitForSeconds(sitSlideDelay);
+        yield return Align(seat.sitPoint.position, seat.sitPoint.rotation, alignTime);
+
+        float sitLength = 0f;
+        if (animator != null)
+        {
+            yield return WaitForStateEnd(sitDownState, false);
+            sitLength = lastStateLength;
+        }
+
+        // 4. Sit for a random time, cycling between the sitting idles.
+        yield return SitIdle(Random.Range(minSitTime, maxSitTime));
+
+        // 5. Stand up: the sit clip from its last frame back to its first, sliding back out
+        //    at the same point in the animation where we slid in, so it mirrors sitting down.
+        bool driveByParam = animator != null && HasFloatParam(standUpTimeParam);
+        if (animator != null)
+        {
+            if (driveByParam)
+            {
+                animator.SetFloat(standUpTimeParam, 1f);
+                animator.CrossFadeInFixedTime(standUpState, sitCrossFade);
+            }
+            else
+            {
+                // Fallback: StandUp state with Speed -1. Start just before the end so it doesn't wrap to frame 0.
+                animator.CrossFadeInFixedTime(standUpState, sitCrossFade, 0, Mathf.Max(0f, sitLength - 0.02f));
+            }
+        }
+
+        float slideOutAt = Mathf.Max(0f, sitLength - sitSlideDelay - alignTime);
+        Coroutine slideOut = null;
+        for (float t = 0f; t < sitLength; t += Time.deltaTime)
+        {
+            if (driveByParam) animator.SetFloat(standUpTimeParam, 1f - t / sitLength);
+            if (slideOut == null && t >= slideOutAt)
+                slideOut = StartCoroutine(Align(seat.approachPoint.position, seat.sitPoint.rotation, alignTime));
+            yield return null;
+        }
+        if (driveByParam) animator.SetFloat(standUpTimeParam, 0f);
+
+        if (slideOut != null) yield return slideOut;
+        else yield return Align(seat.approachPoint.position, seat.sitPoint.rotation, alignTime);
+
+        if (animator != null) animator.CrossFadeInFixedTime(idleState, sitCrossFade);
+
+        // 6. Hand control back to the agent, right at the approach point.
+        transform.position = seat.approachPoint.position;
+        if (usedAgent)
+        {
+            agent.enabled = true;
+            agent.Warp(seat.approachPoint.position);
+        }
+
+        bench.ReleaseSeat(seat, this);
+        currentBench = null;
+        currentSeat = null;
+    }
+
+    // Plays a random sitting idle for one full cycle, then picks again, until the time is up.
+    IEnumerator SitIdle(float duration)
+    {
+        float end = Time.time + duration;
+        if (animator == null || sitIdleStates == null || sitIdleStates.Length == 0)
+        {
+            yield return new WaitForSeconds(duration);
+            yield break;
+        }
+
+        while (Time.time < end)
+        {
+            string state = sitIdleStates[Random.Range(0, sitIdleStates.Length)];
+            int hash = Animator.StringToHash(state);
+            if (!animator.HasState(0, hash))
+            {
+                Debug.LogWarning($"{name}: Animator has no state called '{state}' on the base layer.", this);
+                yield return new WaitForSeconds(end - Time.time);
+                yield break;
+            }
+
+            animator.CrossFadeInFixedTime(state, sitCrossFade);
+
+            // Wait until it's actually playing so we can read its length.
+            while (Time.time < end && animator.GetCurrentAnimatorStateInfo(0).shortNameHash != hash)
+                yield return null;
+
+            float cycle = animator.GetCurrentAnimatorStateInfo(0).length;
+            float wait = Mathf.Min(cycle - sitCrossFade, end - Time.time);
+            if (wait > 0f) yield return new WaitForSeconds(wait);
+        }
+    }
+
+    IEnumerator Align(Vector3 position, Quaternion rotation, float duration)
+    {
+        Vector3 startPos = transform.position;
+        Quaternion startRot = transform.rotation;
+        for (float t = 0f; t < duration; t += Time.deltaTime)
+        {
+            float k = Mathf.SmoothStep(0f, 1f, t / duration);
+            transform.SetPositionAndRotation(Vector3.Lerp(startPos, position, k), Quaternion.Slerp(startRot, rotation, k));
+            yield return null;
+        }
+        transform.SetPositionAndRotation(position, rotation);
+    }
+
+    // Waits until the animator is in the given state and it has played to the end (or the start, when reversed).
+    // Length in seconds of the last state WaitForStateEnd waited on (1 if it couldn't be read).
+    float lastStateLength = 1f;
+
+    IEnumerator WaitForStateEnd(string state, bool reversed)
+    {
+        lastStateLength = 1f;
+        int hash = Animator.StringToHash(state);
+        if (!animator.HasState(0, hash))
+        {
+            Debug.LogWarning($"{name}: Animator has no state called '{state}' on the base layer.", this);
+            yield break;
+        }
+
+        float timeout = 15f;
+        while (timeout > 0f && animator.GetCurrentAnimatorStateInfo(0).shortNameHash != hash)
+        {
+            timeout -= Time.deltaTime;
+            yield return null;
+        }
+        if (timeout <= 0f)
+        {
+            Debug.LogWarning($"{name}: Animator never entered state '{state}'. Check for transitions out of it.", this);
+            yield break;
+        }
+
+        float length = animator.GetCurrentAnimatorStateInfo(0).length;
+        if (length > 0.01f) lastStateLength = length;
+
+        while (timeout > 0f)
+        {
+            float t = animator.GetCurrentAnimatorStateInfo(0).normalizedTime;
+            if (reversed ? t <= 0f : t >= 1f) break;
+            timeout -= Time.deltaTime;
+            yield return null;
+        }
+    }
+
+    bool HasFloatParam(string param)
+    {
+        if (animator == null || string.IsNullOrEmpty(param)) return false;
+        foreach (var p in animator.parameters)
+            if (p.type == AnimatorControllerParameterType.Float && p.name == param) return true;
+        return false;
+    }
+
+    void OnDisable()
+    {
+        if (currentBench != null) currentBench.ReleaseSeat(currentSeat, this);
+        currentBench = null;
+        currentSeat = null;
+    }
+
+    // customArrive < 0 uses the normal arriveDistance; otherwise walks that close, ignoring the agent's stopping distance.
+    IEnumerator MoveTo(Vector3 destination, float customArrive = -1f)
     {
         SetWalking(true);
+        float arrive = customArrive >= 0f ? customArrive : arriveDistance;
 
         if (agent != null && agent.isOnNavMesh)
         {
+            float oldStopping = agent.stoppingDistance;
+            if (customArrive >= 0f) agent.stoppingDistance = 0f;
+
             agent.isStopped = false;
             agent.SetDestination(destination);
 
             // Wait for the path to be calculated, then for arrival.
             while (agent.pathPending) yield return null;
-            while (agent.remainingDistance > Mathf.Max(arriveDistance, agent.stoppingDistance))
+            while (agent.remainingDistance > Mathf.Max(arrive, agent.stoppingDistance))
                 yield return null;
 
             agent.isStopped = true;
+            agent.stoppingDistance = oldStopping;
         }
         else
         {
-            while (FlatDistance(transform.position, destination) > arriveDistance)
+            while (FlatDistance(transform.position, destination) > arrive)
             {
                 Vector3 pos = transform.position;
                 Vector3 flatTarget = new Vector3(destination.x, pos.y, destination.z);
