@@ -55,18 +55,82 @@ public class NPCBehaviour : MonoBehaviour
     public string idleState = "Idle";
     public float sitCrossFade = 0.15f;
 
+    [Header("Talking To Other NPCs")]
+    [Tooltip("Chance per check that this NPC starts a conversation when another free NPC is nearby.")]
+    [Range(0f, 1f)] public float talkChance = 0.3f;
+    [Tooltip("Seconds between checks for someone to talk to while walking.")]
+    public float talkCheckInterval = 1f;
+    [Tooltip("How close another NPC must be to start talking.")]
+    public float talkRadius = 2f;
+    [Tooltip("How much in front the other NPC must be. -1 = anywhere, 0 = in front half, 0.7 = straight ahead only.")]
+    [Range(-1f, 1f)] public float talkFrontDot = 0f;
+    public float minTalkTime = 4f;
+    public float maxTalkTime = 10f;
+    [Tooltip("Seconds after a conversation before this NPC can talk again.")]
+    public float talkCooldown = 20f;
+    [Tooltip("Looping talk states. One is picked at random each cycle.")]
+    public string[] talkStates = { "Talk1", "Talk2" };
+    [Tooltip("Each talk animation plays at a random speed between these two values.")]
+    public float minTalkSpeed = 0.7f;
+    public float maxTalkSpeed = 1.5f;
+
+    [Header("Phone")]
+    [Tooltip("The phone model parented under the phone bone. Hidden except while the NPC uses its phone.")]
+    public GameObject phoneObject;
+    [Tooltip("Chance per check that the NPC stops to look at its phone while walking.")]
+    [Range(0f, 1f)] public float phoneChance = 0.1f;
+    [Tooltip("Seconds between phone checks while walking.")]
+    public float phoneCheckInterval = 2f;
+    public float minPhoneTime = 5f;
+    public float maxPhoneTime = 12f;
+    [Tooltip("Seconds after using the phone before the NPC can do it again.")]
+    public float phoneCooldown = 30f;
+    [Tooltip("How far through the equip animation the phone appears (0.5 = halfway).")]
+    [Range(0f, 1f)] public float phoneShowAt = 0.5f;
+    [Tooltip("How far through putting the phone away it disappears (0 = right away, 1 = at the very end). Raise it if the phone vanishes before it reaches the pocket.")]
+    [Range(0f, 1f)] public float phoneHideAt = 0.5f;
+    [Tooltip("Playback speed of putting the phone away. Below 1 = slower. Needs the PhoneUnequipTime parameter.")]
+    public float phoneUnequipSpeed = 1f;
+    [Tooltip("Print phone animation timings to the Console, for troubleshooting.")]
+    public bool debugPhone = false;
+    [Tooltip("Animator state with the phone equip clip, Speed = 1.")]
+    public string phoneEquipState = "PhoneEquip";
+    [Tooltip("Animator state with the SAME equip clip, played backwards to put the phone away.")]
+    public string phoneUnequipState = "PhoneUnequip";
+    [Tooltip("Float parameter used as the PhoneUnequip state's Motion Time (like StandUpTime).")]
+    public string phoneUnequipTimeParam = "PhoneUnequipTime";
+    [Tooltip("Looping phone idle states. One is picked at random each cycle.")]
+    public string[] phoneIdleStates = { "PhoneIdle1", "PhoneIdle2" };
+
     public Waypoint CurrentWaypoint { get; private set; }
     public Waypoint TargetWaypoint { get; private set; }
+
+    static readonly List<NPCBehaviour> allNPCs = new List<NPCBehaviour>();
 
     NavMeshAgent agent;
     Bench currentBench;
     Bench.Seat currentSeat;
+
+    // Talking state
+    bool availableToTalk;          // true only while walking between waypoints
+    NPCBehaviour talkPartner;
+    float talkEndTime;
+    float nextTalkAllowed;
+    float nextTalkCheck;
+
+    // Phone state
+    float nextPhoneAllowed;
+    float nextPhoneCheck;
 
     void Awake()
     {
         agent = GetComponent<NavMeshAgent>();
         if (agent != null) agent.speed = moveSpeed;
         if (animator == null) animator = GetComponentInChildren<Animator>();
+        if (phoneObject != null) phoneObject.SetActive(false);
+
+        // Spread out the first phone checks so NPCs don't all pull out their phones at once.
+        nextPhoneAllowed = Time.time + Random.Range(0f, phoneCooldown);
     }
 
     void Start()
@@ -173,7 +237,7 @@ public class NPCBehaviour : MonoBehaviour
         currentSeat = seat;
 
         // 1. Walk to the spot in front of the seat.
-        yield return MoveTo(seat.approachPoint.position, seatArriveDistance);
+        yield return MoveTo(seat.approachPoint.position, seatArriveDistance, false);
 
         // Safety check: if the seat is somehow no longer ours, don't sit; just carry on walking.
         if (!bench.IsHeldBy(seat, this))
@@ -189,7 +253,7 @@ public class NPCBehaviour : MonoBehaviour
 
         // 3. Turn to face away from the bench, start sitting, and after a short delay slide into the seat.
         yield return Align(seat.approachPoint.position, seat.sitPoint.rotation, alignTime);
-        if (animator != null) animator.CrossFadeInFixedTime(sitDownState, sitCrossFade);
+        CrossFadeTo(sitDownState);
         yield return new WaitForSeconds(sitSlideDelay);
         yield return Align(seat.sitPoint.position, seat.sitPoint.rotation, alignTime);
 
@@ -201,40 +265,19 @@ public class NPCBehaviour : MonoBehaviour
         }
 
         // 4. Sit for a random time, cycling between the sitting idles.
-        yield return SitIdle(Random.Range(minSitTime, maxSitTime));
+        yield return CycleStates(sitIdleStates, Random.Range(minSitTime, maxSitTime));
 
         // 5. Stand up: the sit clip from its last frame back to its first, sliding back out
         //    at the same point in the animation where we slid in, so it mirrors sitting down.
-        bool driveByParam = animator != null && HasFloatParam(standUpTimeParam);
-        if (animator != null)
-        {
-            if (driveByParam)
-            {
-                animator.SetFloat(standUpTimeParam, 1f);
-                animator.CrossFadeInFixedTime(standUpState, sitCrossFade);
-            }
-            else
-            {
-                // Fallback: StandUp state with Speed -1. Start just before the end so it doesn't wrap to frame 0.
-                animator.CrossFadeInFixedTime(standUpState, sitCrossFade, 0, Mathf.Max(0f, sitLength - 0.02f));
-            }
-        }
-
         float slideOutAt = Mathf.Max(0f, sitLength - sitSlideDelay - alignTime);
         Coroutine slideOut = null;
-        for (float t = 0f; t < sitLength; t += Time.deltaTime)
-        {
-            if (driveByParam) animator.SetFloat(standUpTimeParam, 1f - t / sitLength);
-            if (slideOut == null && t >= slideOutAt)
-                slideOut = StartCoroutine(Align(seat.approachPoint.position, seat.sitPoint.rotation, alignTime));
-            yield return null;
-        }
-        if (driveByParam) animator.SetFloat(standUpTimeParam, 0f);
+        yield return PlayReversed(standUpState, standUpTimeParam, sitLength, slideOutAt,
+            () => slideOut = StartCoroutine(Align(seat.approachPoint.position, seat.sitPoint.rotation, alignTime)));
 
         if (slideOut != null) yield return slideOut;
         else yield return Align(seat.approachPoint.position, seat.sitPoint.rotation, alignTime);
 
-        if (animator != null) animator.CrossFadeInFixedTime(idleState, sitCrossFade);
+        CrossFadeTo(idleState);
 
         // 6. Hand control back to the agent, right at the approach point.
         transform.position = seat.approachPoint.position;
@@ -249,36 +292,232 @@ public class NPCBehaviour : MonoBehaviour
         currentSeat = null;
     }
 
-    // Plays a random sitting idle for one full cycle, then picks again, until the time is up.
-    IEnumerator SitIdle(float duration)
+    // Plays a state's clip from its last frame back to its first over `length` seconds.
+    // Uses the float parameter as the state's Motion Time when the Animator has it; otherwise relies on the state's Speed -1.
+    // `onTime` runs once, `actionAt` seconds in (used to slide out of the seat / hide the phone).
+    IEnumerator PlayReversed(string state, string timeParam, float length, float actionAt = -1f, System.Action onTime = null)
+    {
+        bool byParam = animator != null && HasFloatParam(timeParam);
+        if (animator != null)
+        {
+            if (byParam)
+            {
+                animator.SetFloat(timeParam, 1f);
+                CrossFadeTo(state);
+            }
+            else
+            {
+                Debug.LogWarning($"{name}: Animator has no float parameter '{timeParam}', so '{state}' falls back to Speed -1, " +
+                                 $"which can mistime the animation. Add the parameter and set it as the state's Motion Time.", this);
+                // Start just before the end so it doesn't wrap to frame 0.
+                CrossFadeTo(state, Mathf.Max(0f, length - 0.02f));
+            }
+        }
+
+        bool fired = onTime == null;
+        for (float t = 0f; t < length; t += Time.deltaTime)
+        {
+            if (byParam) animator.SetFloat(timeParam, 1f - t / length);
+            if (!fired && t >= actionAt) { fired = true; onTime(); }
+            yield return null;
+        }
+        if (byParam) animator.SetFloat(timeParam, 0f);
+        if (!fired) onTime();
+    }
+
+    // Plays a random state from the list for one full cycle, then picks again, until the time is up
+    // (or keepGoing returns false). Used for the sitting idles and the talk animations.
+    // minSpeed/maxSpeed > 0: each cycle plays at a random speed in that range.
+    IEnumerator CycleStates(string[] states, float duration, System.Func<bool> keepGoing = null,
+                            float minSpeed = 0f, float maxSpeed = 0f)
     {
         float end = Time.time + duration;
-        if (animator == null || sitIdleStates == null || sitIdleStates.Length == 0)
+        bool Running() => Time.time < end && (keepGoing == null || keepGoing());
+
+        if (animator == null || states == null || states.Length == 0)
         {
-            yield return new WaitForSeconds(duration);
+            while (Running()) yield return null;
             yield break;
         }
 
-        while (Time.time < end)
+        while (Running())
         {
-            string state = sitIdleStates[Random.Range(0, sitIdleStates.Length)];
+            string state = states[Random.Range(0, states.Length)];
             int hash = Animator.StringToHash(state);
             if (!animator.HasState(0, hash))
             {
                 Debug.LogWarning($"{name}: Animator has no state called '{state}' on the base layer.", this);
-                yield return new WaitForSeconds(end - Time.time);
+                while (Running()) yield return null;
                 yield break;
+            }
+
+            float speed = 1f;
+            if (minSpeed > 0f && maxSpeed > 0f)
+            {
+                speed = Random.Range(minSpeed, maxSpeed);
+                animator.speed = speed;
             }
 
             animator.CrossFadeInFixedTime(state, sitCrossFade);
 
             // Wait until it's actually playing so we can read its length.
-            while (Time.time < end && animator.GetCurrentAnimatorStateInfo(0).shortNameHash != hash)
+            while (Running() && animator.GetCurrentAnimatorStateInfo(0).shortNameHash != hash)
                 yield return null;
 
-            float cycle = animator.GetCurrentAnimatorStateInfo(0).length;
-            float wait = Mathf.Min(cycle - sitCrossFade, end - Time.time);
-            if (wait > 0f) yield return new WaitForSeconds(wait);
+            // A faster animation finishes its cycle sooner (and a slower one later).
+            float cycle = animator.GetCurrentAnimatorStateInfo(0).length / speed;
+            float cycleEnd = Time.time + cycle - sitCrossFade;
+            while (Running() && Time.time < cycleEnd) yield return null;
+        }
+
+        animator.speed = 1f;
+    }
+
+    // ---------- Talking to other NPCs ----------
+
+    void OnEnable() => allNPCs.Add(this);
+
+    // Returns true when this NPC should stop and talk now: either another NPC picked it,
+    // or it rolled the chance and found someone nearby.
+    bool ShouldTalk()
+    {
+        if (talkPartner != null) return true;
+        if (!availableToTalk || Time.time < nextTalkAllowed || Time.time < nextTalkCheck) return false;
+
+        nextTalkCheck = Time.time + talkCheckInterval;
+        if (Random.value > talkChance) return false;
+
+        NPCBehaviour best = null;
+        float bestDist = talkRadius * talkRadius;
+        foreach (var other in allNPCs)
+        {
+            if (other == this || !other.availableToTalk || other.talkPartner != null || Time.time < other.nextTalkAllowed)
+                continue;
+
+            Vector3 toOther = other.transform.position - transform.position;
+            toOther.y = 0f;
+            float d = toOther.sqrMagnitude;
+            if (d > bestDist || d < 0.0001f) continue;
+            if (Vector3.Dot(transform.forward, toOther.normalized) < talkFrontDot) continue;
+
+            best = other;
+            bestDist = d;
+        }
+        if (best == null) return false;
+
+        // Pair up. The other NPC notices on its next frame and joins in.
+        float end = Time.time + Random.Range(minTalkTime, maxTalkTime);
+        talkPartner = best;
+        best.talkPartner = this;
+        talkEndTime = end;
+        best.talkEndTime = end;
+        return true;
+    }
+
+    IEnumerator Talk()
+    {
+        NPCBehaviour partner = talkPartner;
+        availableToTalk = false;
+
+        if (agent != null && agent.isOnNavMesh)
+        {
+            agent.isStopped = true;
+            agent.velocity = Vector3.zero;
+        }
+        SetWalking(false);
+
+        bool StillTalking() =>
+            talkPartner == partner && partner != null && partner.isActiveAndEnabled &&
+            partner.talkPartner == this && Time.time < talkEndTime;
+
+        StartCoroutine(KeepFacing(partner, StillTalking));
+        yield return CycleStates(talkStates, talkEndTime - Time.time, StillTalking, minTalkSpeed, maxTalkSpeed);
+
+        if (talkPartner == partner) talkPartner = null;
+        nextTalkAllowed = Time.time + talkCooldown;
+        CrossFadeTo(idleState);
+    }
+
+    // ---------- Looking at the phone ----------
+
+    bool ShouldUsePhone()
+    {
+        if (Time.time < nextPhoneAllowed || Time.time < nextPhoneCheck) return false;
+        nextPhoneCheck = Time.time + phoneCheckInterval;
+        return Random.value <= phoneChance;
+    }
+
+    IEnumerator UsePhone()
+    {
+        availableToTalk = false;   // nobody starts a conversation with someone on their phone
+        if (agent != null && agent.isOnNavMesh)
+        {
+            agent.isStopped = true;
+            agent.velocity = Vector3.zero;
+        }
+        SetWalking(false);
+
+        // 1. Take the phone out; it appears in the hand partway through the equip animation.
+        float equipLength = 1f;
+        if (animator != null)
+        {
+            CrossFadeTo(phoneEquipState);
+            int hash = Animator.StringToHash(phoneEquipState);
+            if (!animator.HasState(0, hash))
+                Debug.LogWarning($"{name}: Animator has no state called '{phoneEquipState}' on the base layer.", this);
+
+            // Play the equip animation to the end, showing the phone once it passes phoneShowAt.
+            float timeout = animator.HasState(0, hash) ? 15f : 0f;
+            while (timeout > 0f)
+            {
+                var info = animator.GetCurrentAnimatorStateInfo(0);
+                if (info.shortNameHash == hash)
+                {
+                    if (info.length > 0.01f) equipLength = info.length;
+                    if (info.normalizedTime >= phoneShowAt) SetPhoneVisible(true);
+                    if (info.normalizedTime >= 1f) break;
+                }
+                timeout -= Time.deltaTime;
+                yield return null;
+            }
+        }
+        SetPhoneVisible(true);
+
+        // 2. Look at it for a while, cycling between the phone idles.
+        yield return CycleStates(phoneIdleStates, Random.Range(minPhoneTime, maxPhoneTime));
+
+        // 3. Put it away: the equip clip backwards, hiding the phone at the mirrored moment.
+        float unequipLength = equipLength / Mathf.Max(0.05f, phoneUnequipSpeed);
+        float hideAt = unequipLength * phoneHideAt;
+        float unequipStart = Time.time;
+        if (debugPhone)
+            Debug.Log($"[Phone] {name}: equip length {equipLength:F2}s, putting away over {unequipLength:F2}s, " +
+                      $"hiding after {hideAt:F2}s. Time param '{phoneUnequipTimeParam}' found: {HasFloatParam(phoneUnequipTimeParam)}", this);
+
+        yield return PlayReversed(phoneUnequipState, phoneUnequipTimeParam, unequipLength, hideAt, () =>
+        {
+            SetPhoneVisible(false);
+            if (debugPhone) Debug.Log($"[Phone] {name}: phone hidden {Time.time - unequipStart:F2}s into putting it away.", this);
+        });
+
+        CrossFadeTo(idleState);
+        nextPhoneAllowed = Time.time + phoneCooldown;
+    }
+
+    void SetPhoneVisible(bool visible)
+    {
+        if (phoneObject != null) phoneObject.SetActive(visible);
+    }
+
+    IEnumerator KeepFacing(NPCBehaviour other, System.Func<bool> whileTrue)
+    {
+        while (other != null && whileTrue())
+        {
+            Vector3 dir = other.transform.position - transform.position;
+            dir.y = 0f;
+            if (dir.sqrMagnitude > 0.0001f)
+                transform.rotation = Quaternion.Slerp(transform.rotation, Quaternion.LookRotation(dir), turnSpeed * Time.deltaTime);
+            yield return null;
         }
     }
 
@@ -333,6 +572,20 @@ public class NPCBehaviour : MonoBehaviour
         }
     }
 
+    // Blends to a base-layer state by name, warning (with the name) if the Animator doesn't have it.
+    bool CrossFadeTo(string state, float timeOffset = 0f)
+    {
+        if (animator == null) return false;
+        if (string.IsNullOrEmpty(state) || !animator.HasState(0, Animator.StringToHash(state)))
+        {
+            Debug.LogWarning($"{name}: Animator has no state called '{state}' on the base layer. " +
+                             "Check the state's name in the Animator matches the field on NPCBehaviour exactly.", this);
+            return false;
+        }
+        animator.CrossFadeInFixedTime(state, sitCrossFade, 0, timeOffset);
+        return true;
+    }
+
     bool HasFloatParam(string param)
     {
         if (animator == null || string.IsNullOrEmpty(param)) return false;
@@ -343,16 +596,24 @@ public class NPCBehaviour : MonoBehaviour
 
     void OnDisable()
     {
+        allNPCs.Remove(this);
+        availableToTalk = false;
+        talkPartner = null;
+        if (animator != null) animator.speed = 1f;
+        SetPhoneVisible(false);
+
         if (currentBench != null) currentBench.ReleaseSeat(currentSeat, this);
         currentBench = null;
         currentSeat = null;
     }
 
     // customArrive < 0 uses the normal arriveDistance; otherwise walks that close, ignoring the agent's stopping distance.
-    IEnumerator MoveTo(Vector3 destination, float customArrive = -1f)
+    // allowTalk: whether other NPCs may stop this one for a chat along the way.
+    IEnumerator MoveTo(Vector3 destination, float customArrive = -1f, bool allowTalk = true)
     {
         SetWalking(true);
         float arrive = customArrive >= 0f ? customArrive : arriveDistance;
+        availableToTalk = allowTalk;
 
         if (agent != null && agent.isOnNavMesh)
         {
@@ -365,7 +626,23 @@ public class NPCBehaviour : MonoBehaviour
             // Wait for the path to be calculated, then for arrival.
             while (agent.pathPending) yield return null;
             while (agent.remainingDistance > Mathf.Max(arrive, agent.stoppingDistance))
+            {
+                bool talk = allowTalk && ShouldTalk();
+                if (talk || (allowTalk && ShouldUsePhone()))
+                {
+                    if (talk) yield return Talk();
+                    else yield return UsePhone();
+
+                    // Carry on to where we were going.
+                    availableToTalk = true;
+                    agent.isStopped = false;
+                    agent.SetDestination(destination);
+                    SetWalking(true);
+                    while (agent.pathPending) yield return null;
+                    continue;
+                }
                 yield return null;
+            }
 
             agent.isStopped = true;
             agent.stoppingDistance = oldStopping;
@@ -374,6 +651,16 @@ public class NPCBehaviour : MonoBehaviour
         {
             while (FlatDistance(transform.position, destination) > arrive)
             {
+                bool talk = allowTalk && ShouldTalk();
+                if (talk || (allowTalk && ShouldUsePhone()))
+                {
+                    if (talk) yield return Talk();
+                    else yield return UsePhone();
+                    availableToTalk = true;
+                    SetWalking(true);
+                    continue;
+                }
+
                 Vector3 pos = transform.position;
                 Vector3 flatTarget = new Vector3(destination.x, pos.y, destination.z);
                 transform.position = Vector3.MoveTowards(pos, flatTarget, moveSpeed * Time.deltaTime);
@@ -386,6 +673,15 @@ public class NPCBehaviour : MonoBehaviour
                 }
                 yield return null;
             }
+        }
+
+        availableToTalk = false;
+
+        // Someone may have picked us on the very frame we arrived: talk before moving on.
+        if (allowTalk && talkPartner != null)
+        {
+            if (agent != null && agent.isOnNavMesh) agent.isStopped = true;
+            yield return Talk();
         }
 
         SetWalking(false);
@@ -508,6 +804,9 @@ public class NPCBehaviour : MonoBehaviour
 
     void OnDrawGizmosSelected()
     {
+        Gizmos.color = new Color(1f, 0.6f, 0f);
+        Gizmos.DrawWireSphere(transform.position, talkRadius);
+
         if (TargetWaypoint == null) return;
         Gizmos.color = Color.green;
         Gizmos.DrawWireSphere(TargetWaypoint.transform.position, 0.5f);
