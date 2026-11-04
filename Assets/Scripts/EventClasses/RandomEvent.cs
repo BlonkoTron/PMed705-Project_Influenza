@@ -154,6 +154,20 @@ public class RandomEvent : MonoBehaviour
 
     }
 
+    protected void ActivateAllCamsFlimmer()
+    {
+        var cams = Camera.allCameras;
+
+        foreach (var cam in cams)
+        {
+            if (cam.gameObject.gameObject.GetComponent<CamFlimmer>() != null) 
+            {
+                cam.gameObject.gameObject.GetComponent<CamFlimmer>().StartFlimmer();
+            }
+            
+
+        }
+    }
 
     private void OnEnable() 
     {
@@ -184,12 +198,12 @@ public class RandomEvent : MonoBehaviour
 
     }
 
-    private void RemoveEvent()
+    protected void RemoveEvent()
     {
         StartCoroutine(DisappearAfterTime());
     }
-    
-    private IEnumerator DisappearAfterTime()
+
+    protected IEnumerator DisappearAfterTime()
     {
         Debug.Log("Event is now Closing");
         yield return new WaitForSeconds(eventDuration);
