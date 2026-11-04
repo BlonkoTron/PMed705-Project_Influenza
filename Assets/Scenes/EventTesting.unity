@@ -10982,6 +10982,10 @@ MonoBehaviour:
   eventDuration: 1
   camerasToTrack: []
   targetRenderer: {fileID: 0}
+  occluderMask:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  sampleBoundsCorners: 1
 --- !u!4 &1534089246
 Transform:
   m_ObjectHideFlags: 0
