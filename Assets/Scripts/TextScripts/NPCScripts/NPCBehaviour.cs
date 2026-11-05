@@ -64,6 +64,10 @@ public class NPCBehaviour : MonoBehaviour
     public float talkRadius = 2f;
     [Tooltip("How much in front the other NPC must be. -1 = anywhere, 0 = in front half, 0.7 = straight ahead only.")]
     [Range(-1f, 1f)] public float talkFrontDot = 0f;
+    [Tooltip("How far apart two NPCs stand while talking. If they start closer, each steps back half the difference.")]
+    public float talkStandDistance = 1.2f;
+    [Tooltip("Seconds the step back takes.")]
+    public float talkStepTime = 0.4f;
     public float minTalkTime = 4f;
     public float maxTalkTime = 10f;
     [Tooltip("Seconds after a conversation before this NPC can talk again.")]
@@ -431,6 +435,7 @@ public class NPCBehaviour : MonoBehaviour
             partner.talkPartner == this && Time.time < talkEndTime;
 
         StartCoroutine(KeepFacing(partner, StillTalking));
+        StartCoroutine(StepBackFrom(partner));
         yield return CycleStates(talkStates, talkEndTime - Time.time, StillTalking, minTalkSpeed, maxTalkSpeed);
 
         if (talkPartner == partner) talkPartner = null;
@@ -507,6 +512,36 @@ public class NPCBehaviour : MonoBehaviour
     void SetPhoneVisible(bool visible)
     {
         if (phoneObject != null) phoneObject.SetActive(visible);
+    }
+
+    // If we're closer to the other NPC than talkStandDistance, step straight back by half the gap.
+    // The other NPC does the same, so together they end up talkStandDistance apart.
+    IEnumerator StepBackFrom(NPCBehaviour other)
+    {
+        if (other == null) yield break;
+
+        Vector3 away = transform.position - other.transform.position;
+        away.y = 0f;
+        float dist = away.magnitude;
+        float gap = talkStandDistance - dist;
+        if (gap <= 0.01f) yield break;
+
+        Vector3 dir = dist > 0.001f ? away / dist : -transform.forward;
+        Vector3 total = dir * (gap * 0.5f);
+
+        float duration = Mathf.Max(0.01f, talkStepTime);
+        float done = 0f;
+        while (done < 1f)
+        {
+            float k = Mathf.Min(1f - done, Time.deltaTime / duration);
+            done += k;
+            Vector3 step = total * k;
+
+            // agent.Move keeps the NPC on the NavMesh (it won't step through walls or off edges).
+            if (agent != null && agent.enabled && agent.isOnNavMesh) agent.Move(step);
+            else transform.position += step;
+            yield return null;
+        }
     }
 
     IEnumerator KeepFacing(NPCBehaviour other, System.Func<bool> whileTrue)
