@@ -4,9 +4,10 @@ public class RandomEventManager : MonoBehaviour
 {
     public static RandomEventManager instance;
 
-    [HideInInspector] public bool eventsEnabled;
+    public bool eventsEnabled;
 
     [SerializeField] private float timeBetweenEvents = 60;
+    [SerializeField] private float eventCooldownReduction = 10;
     private float eventTimer;
     private bool canEvent;
 
@@ -17,7 +18,7 @@ public class RandomEventManager : MonoBehaviour
     private void Start()
     {
         canEvent = false;
-        GameManager.instance.LookAtTerminal.AddListener(TryCamEvent);
+        if (GameManager.instance != null) GameManager.instance.LookAtTerminal.AddListener(TryCamEvent);
     }
 
     private void FixedUpdate()
@@ -28,6 +29,15 @@ public class RandomEventManager : MonoBehaviour
             {
                 if (timeBetweenEvents <= eventTimer)
                 {
+                    if (activeEvent != null)
+                    {
+                        if (activeEvent.gameObject.activeInHierarchy) 
+                        {
+                            eventTimer = timeBetweenEvents * 0.5f;
+                            return;
+                        } 
+                    }
+
                     canEvent = true;
                     QueueEvent();
                 }
@@ -40,7 +50,53 @@ public class RandomEventManager : MonoBehaviour
         }
     }
 
-    private void TryTerminalEvent()
+    private void TryCamEvent()
+    {
+        if (LookAwayDetector.Instance.IsLookingAway) return;
+
+        if (canEvent)
+        {
+            if (nextEvent != null) 
+            {
+                Debug.Log("Do the event");
+
+                activeEvent = nextEvent;
+                activeEvent.gameObject.SetActive(true);
+
+                nextEvent = null;
+
+                //timeBetweenEvents -= eventCooldownReduction;
+
+                canEvent = false;
+                eventTimer = 0;
+            }
+        }
+        else
+        {
+            Debug.Log("Can't event Yet");
+        }
+    }
+
+    private void QueueEvent()
+    {
+        nextEvent = camEvents[Random.Range(0,camEvents.Length)];
+
+        Debug.Log($"{nextEvent} has been queued");
+
+        if (!LookAwayDetector.Instance.IsLookingAway)
+        {
+            TryCamEvent();
+        }
+    }
+
+    private void OnDisable()
+    {
+        if (GameManager.instance != null) GameManager.instance.LookAtTerminal.RemoveListener(TryCamEvent);
+    }
+
+
+    /*
+        private void TryTerminalEvent()
     {
         if (activeEvent != null) 
         {
@@ -57,31 +113,7 @@ public class RandomEventManager : MonoBehaviour
             Debug.Log("Can't event Yet");
         }
     }
-
-    private void TryCamEvent()
-    {
-        if (activeEvent != null)
-        {
-            activeEvent.gameObject.SetActive(false);
-            activeEvent = null;
-        }
-
-        if (canEvent)
-        {
-            nextEvent.gameObject.SetActive(true);
-        }
-        else
-        {
-            Debug.Log("Can't event Yet");
-        }
-    }
-
-    private void QueueEvent()
-    {
-        nextEvent = camEvents[Random.Range(0,camEvents.Length)];
-
-    }
-
+          */
 
 
 }

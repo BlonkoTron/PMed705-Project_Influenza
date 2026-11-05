@@ -1664,6 +1664,17 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 254267432}
   m_CullTransparentMesh: 1
+--- !u!114 &267260087 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 5825275218502626768, guid: f3777512430844540a2d416293d6079f, type: 3}
+  m_PrefabInstance: {fileID: 8122714603899390397}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e663275508738eb40888de6e21a3dd29, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::BigEye_RandomEvent
 --- !u!1001 &278322923
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -4672,6 +4683,17 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 625304321}
   m_Mesh: {fileID: 10207, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!114 &663388985 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 2653730868982604536, guid: 81e4966eea48bca4a830e20ec61849ea, type: 3}
+  m_PrefabInstance: {fileID: 2053153741989337690}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c156d4d63f137ce40a2556b740ce1f53, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::RandomEvent
 --- !u!1 &686599124
 GameObject:
   m_ObjectHideFlags: 0
@@ -6200,8 +6222,12 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::RandomEventManager
   eventsEnabled: 0
-  timeBetweenEvents: 60
-  camEvents: []
+  timeBetweenEvents: 10
+  eventCooldownReduction: 10
+  camEvents:
+  - {fileID: 663388985}
+  - {fileID: 267260087}
+  - {fileID: 1002474722}
 --- !u!1 &862408912
 GameObject:
   m_ObjectHideFlags: 0
@@ -6989,6 +7015,17 @@ Transform:
   m_Children: []
   m_Father: {fileID: 1149996529}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1002474722 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 913744863853393947, guid: f04cc25ed681ef34fb199425cba53b4c, type: 3}
+  m_PrefabInstance: {fileID: 1270449788672618976}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0744fd30a89f8294a8c27b6c4f2fa66d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ShowWebCam_RandomEvent
 --- !u!1 &1013661650
 GameObject:
   m_ObjectHideFlags: 0
@@ -15566,9 +15603,13 @@ PrefabInstance:
       propertyPath: m_Name
       value: RandoEvent
       objectReference: {fileID: 0}
+    - target: {fileID: 3476734489734725318, guid: 81e4966eea48bca4a830e20ec61849ea, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 6975863301013922815, guid: 81e4966eea48bca4a830e20ec61849ea, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 8.59
+      value: 2.57
       objectReference: {fileID: 0}
     - target: {fileID: 6975863301013922815, guid: 81e4966eea48bca4a830e20ec61849ea, type: 3}
       propertyPath: m_LocalPosition.y
@@ -15576,7 +15617,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6975863301013922815, guid: 81e4966eea48bca4a830e20ec61849ea, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 8.27
+      value: 9.48
       objectReference: {fileID: 0}
     - target: {fileID: 6975863301013922815, guid: 81e4966eea48bca4a830e20ec61849ea, type: 3}
       propertyPath: m_LocalRotation.w
