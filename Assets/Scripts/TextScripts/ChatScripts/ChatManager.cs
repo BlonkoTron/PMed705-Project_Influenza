@@ -141,10 +141,15 @@ private static readonly Dictionary<string, Color> colorWords = new Dictionary<st
 
         foreach (char c in line)
         {
-            StartCoroutine(RefreshAndScroll());
+            if (c.ToString() == "|")
+            {
+                logText.text += "\n";
+                yield return new WaitForSeconds(waitTime);
+                logText.text += $"# {npcName}: ";
+            }
             logText.text += c;
+            StartCoroutine(RefreshAndScroll());
             yield return wait;
-            
         }
         logText.text += "</color>";
 
@@ -179,11 +184,6 @@ private static readonly Dictionary<string, Color> colorWords = new Dictionary<st
         AppendLine($"<color=#{hex}># ");
         foreach (char c in line)
         {
-            if (c.ToString() == "|")
-            {
-                logText.text += "\n";
-                yield return new WaitForSeconds(waitTime);
-            }
             logText.text += c;
             StartCoroutine(RefreshAndScroll());
             yield return wait;

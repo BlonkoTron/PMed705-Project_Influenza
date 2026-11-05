@@ -115,7 +115,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e663275508738eb40888de6e21a3dd29, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BigEye_RandomEvent
-  eventDuration: 1
+  eventDuration: 0
   camerasToTrack: []
   targetRenderer: {fileID: 0}
   occluderMask:

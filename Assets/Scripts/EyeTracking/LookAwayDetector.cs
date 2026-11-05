@@ -11,7 +11,9 @@ using UnityEngine.Events;
 /// </summary>
 public class LookAwayDetector : MonoBehaviour
 {
-    [SerializeField] private FaceMeshSolution faceMesh;
+    public static LookAwayDetector Instance { get; private set; }
+
+    public FaceMeshSolution faceMesh;
 
     [Header("Thresholds (degrees away from the calibrated forward direction)")]
     [Tooltip("Left/right head turn that counts as looking away.")]
@@ -49,6 +51,11 @@ public class LookAwayDetector : MonoBehaviour
 
     private bool _smoothInit;
     private float _awayTimer, _backTimer;
+
+    private void Awake()
+    {
+        if (Instance == null) { Instance = this; }
+    }
 
     private void Reset()
     {

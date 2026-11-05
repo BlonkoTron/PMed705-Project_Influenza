@@ -6,7 +6,7 @@ using UnityEngine.UIElements;
 
 public class RandomEvent : MonoBehaviour
 {
-
+    [SerializeField] private bool isPermanent;
     [SerializeField] private float eventDuration;
 
     [Tooltip("Leave empty to track all enabled cameras in the scene.")]
@@ -144,7 +144,8 @@ public class RandomEvent : MonoBehaviour
         return true;
     }
 
-    private void AcivateCamFlimmer(Camera cam)
+
+    protected void AcivateCamFlimmer(Camera cam)
     {
         Debug.Log($"{name} entered view of {cam.name}");
         if (cam.gameObject.GetComponent<CamFlimmer>() != null)
@@ -153,6 +154,7 @@ public class RandomEvent : MonoBehaviour
         }
 
     }
+
 
     protected void ActivateAllCamsFlimmer()
     {
@@ -173,8 +175,11 @@ public class RandomEvent : MonoBehaviour
     {
         RefreshVisibility();
 
-        GameManager.instance.LookAtCam.AddListener(RemoveEvent); 
-        GameManager.instance.LookAtTerminal.AddListener(StartEvent);
+        if (GameManager.instance != null)
+        {
+            GameManager.instance.LookAtCam.AddListener(RemoveEvent);
+            GameManager.instance.LookAtTerminal.AddListener(StartEvent);
+        }
     }
     private void OnDisable() 
     {
@@ -200,7 +205,10 @@ public class RandomEvent : MonoBehaviour
 
     protected void RemoveEvent()
     {
-        StartCoroutine(DisappearAfterTime());
+        if (!isPermanent)
+        {
+            StartCoroutine(DisappearAfterTime());
+        }
     }
 
     protected IEnumerator DisappearAfterTime()
