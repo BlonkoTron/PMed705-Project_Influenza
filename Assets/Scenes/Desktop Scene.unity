@@ -167,9 +167,69 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 1945416192940354849, guid: 3f1673922771edb428c3e4645d8812a3, type: 3}
+      propertyPath: m_AnchorMax.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1945416192940354849, guid: 3f1673922771edb428c3e4645d8812a3, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1945416192940354849, guid: 3f1673922771edb428c3e4645d8812a3, type: 3}
+      propertyPath: m_SizeDelta.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2657654596158088398, guid: 3f1673922771edb428c3e4645d8812a3, type: 3}
+      propertyPath: m_AnchorMax.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2657654596158088398, guid: 3f1673922771edb428c3e4645d8812a3, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2966919501585857137, guid: 3f1673922771edb428c3e4645d8812a3, type: 3}
+      propertyPath: m_AnchorMax.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2966919501585857137, guid: 3f1673922771edb428c3e4645d8812a3, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2966919501585857137, guid: 3f1673922771edb428c3e4645d8812a3, type: 3}
+      propertyPath: m_SizeDelta.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3040115694908821079, guid: 3f1673922771edb428c3e4645d8812a3, type: 3}
+      propertyPath: m_AnchorMax.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3040115694908821079, guid: 3f1673922771edb428c3e4645d8812a3, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3040115694908821079, guid: 3f1673922771edb428c3e4645d8812a3, type: 3}
+      propertyPath: m_SizeDelta.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4681283154424252869, guid: 3f1673922771edb428c3e4645d8812a3, type: 3}
+      propertyPath: m_AnchorMax.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4681283154424252869, guid: 3f1673922771edb428c3e4645d8812a3, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 5209667214422431362, guid: 3f1673922771edb428c3e4645d8812a3, type: 3}
       propertyPath: m_Name
       value: Task-ChatManager
+      objectReference: {fileID: 0}
+    - target: {fileID: 6131998187729335122, guid: 3f1673922771edb428c3e4645d8812a3, type: 3}
+      propertyPath: m_AnchorMax.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6131998187729335122, guid: 3f1673922771edb428c3e4645d8812a3, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -538,22 +598,6 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 0df6511bc3f6cb84bbcc62d89879d227, type: 3}
---- !u!114 &1628223503 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 521709395638140893, guid: 03c47c25846bf43ff95b7f567476c58e, type: 3}
-  m_PrefabInstance: {fileID: 720340389585890306}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Unity.TextMeshPro::TMPro.TextMeshProUGUI
---- !u!1 &1929453446 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 8373797722197570353, guid: 03c47c25846bf43ff95b7f567476c58e, type: 3}
-  m_PrefabInstance: {fileID: 720340389585890306}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &720340389585890306
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -562,59 +606,14 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
-    - target: {fileID: 521709395638140893, guid: 03c47c25846bf43ff95b7f567476c58e, type: 3}
-      propertyPath: m_text
-      value: 'Welcome, new hire.
-
-        Welcome, to EyeSpy.
-
-
-        Since the
-        birth of civilization, it has been within human nature to desire safety.
-        But it''s denizens
-
-        elicit chaos through the misconception of free
-        will.
-
-
-        The frontier of surveillance technology, allows us the opportunity
-        to control this chaos.
-
-        We serve as a guiding hand. We keep
-
-        them
-        safe.
-
-
-        We are EyeSpy.
-
-
-        Press ENTER to continue.'
-      objectReference: {fileID: 0}
     - target: {fileID: 1276207502940467293, guid: 03c47c25846bf43ff95b7f567476c58e, type: 3}
       propertyPath: m_Name
       value: ScreenController
       objectReference: {fileID: 0}
     - target: {fileID: 3501827451370486912, guid: 03c47c25846bf43ff95b7f567476c58e, type: 3}
-      propertyPath: rulesText
-      value: 
-      objectReference: {fileID: 1628223503}
-    - target: {fileID: 3501827451370486912, guid: 03c47c25846bf43ff95b7f567476c58e, type: 3}
-      propertyPath: rulesScreen
-      value: 
-      objectReference: {fileID: 1929453446}
-    - target: {fileID: 3501827451370486912, guid: 03c47c25846bf43ff95b7f567476c58e, type: 3}
       propertyPath: desktopScreen
       value: 
       objectReference: {fileID: 768329004}
-    - target: {fileID: 4387279367314854582, guid: 03c47c25846bf43ff95b7f567476c58e, type: 3}
-      propertyPath: m_SizeDelta.y
-      value: 293.698
-      objectReference: {fileID: 0}
-    - target: {fileID: 4387279367314854582, guid: 03c47c25846bf43ff95b7f567476c58e, type: 3}
-      propertyPath: m_AnchoredPosition.y
-      value: 55.715878
-      objectReference: {fileID: 0}
     - target: {fileID: 6838099575652420603, guid: 03c47c25846bf43ff95b7f567476c58e, type: 3}
       propertyPath: m_Pivot.x
       value: 0.5

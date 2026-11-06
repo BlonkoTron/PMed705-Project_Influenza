@@ -4,7 +4,10 @@ using UnityEngine.UI;
 
 public class ActivateAllDisplays : MonoBehaviour
 {
-    private void OnEnable() => GameManager.instance.OnGameStart.AddListener(EnableCams);
+    private void OnEnable()
+    {
+        if (GameManager.instance != null) GameManager.instance.OnGameStart.AddListener(EnableCams);
+    }
     private void OnDisable() => GameManager.instance.OnGameStart.RemoveListener(EnableCams);
 
     [SerializeField] private GameObject surveillanceCams_obj;

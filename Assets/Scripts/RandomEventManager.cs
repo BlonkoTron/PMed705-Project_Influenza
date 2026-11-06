@@ -2,20 +2,21 @@ using UnityEngine;
 
 public class RandomEventManager : MonoBehaviour
 {
+    public static RandomEventManager instance;
+
     [HideInInspector] public bool eventsEnabled;
 
     [SerializeField] private float timeBetweenEvents = 60;
     private float eventTimer;
     private bool canEvent;
 
+    private RandomEvent activeEvent;
     private RandomEvent nextEvent;
     [SerializeField] private RandomEvent[] camEvents;
-    [SerializeField] private RandomEvent[] terminalEvents;
 
     private void Start()
     {
         canEvent = false;
-        GameManager.instance.LookAtCam.AddListener(TryTerminalEvent);
         GameManager.instance.LookAtTerminal.AddListener(TryCamEvent);
     }
 
@@ -28,6 +29,7 @@ public class RandomEventManager : MonoBehaviour
                 if (timeBetweenEvents <= eventTimer)
                 {
                     canEvent = true;
+                    QueueEvent();
                 }
                 else
                 {
@@ -40,9 +42,15 @@ public class RandomEventManager : MonoBehaviour
 
     private void TryTerminalEvent()
     {
+        if (activeEvent != null) 
+        {
+            activeEvent.gameObject.SetActive(false);
+            activeEvent = null;
+        }
+
         if (canEvent) 
         {
-            Debug.Log("were gonna Change something on the terminal");
+            nextEvent.gameObject.SetActive(true);
         }
         else
         {
@@ -52,9 +60,15 @@ public class RandomEventManager : MonoBehaviour
 
     private void TryCamEvent()
     {
-        if (canEvent) 
+        if (activeEvent != null)
         {
-            Debug.Log("were gonna Change something on the Cameras");
+            activeEvent.gameObject.SetActive(false);
+            activeEvent = null;
+        }
+
+        if (canEvent)
+        {
+            nextEvent.gameObject.SetActive(true);
         }
         else
         {
@@ -64,7 +78,10 @@ public class RandomEventManager : MonoBehaviour
 
     private void QueueEvent()
     {
+        nextEvent = camEvents[Random.Range(0,camEvents.Length)];
 
     }
+
+
 
 }

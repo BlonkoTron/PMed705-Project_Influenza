@@ -31,6 +31,8 @@ public class GameManager : MonoBehaviour
 
     public List<string> savedPlayerAnswers;
 
+    public int numberOfSwitchingScreens;
+
     [SerializeField] private bool Start;
 
 
