@@ -106,6 +106,15 @@ public class NPCBehaviour : MonoBehaviour
     [Tooltip("Looping phone idle states. One is picked at random each cycle.")]
     public string[] phoneIdleStates = { "PhoneIdle1", "PhoneIdle2" };
 
+    [Header("Phone Task (set by TaskManager)")]
+    [Tooltip("Seconds between phone uses for the chosen texters while the texting task is active.")]
+    public float texterCooldown = 3f;
+    [Tooltip("Chance per check that a texter pulls out the phone (1 = as soon as the cooldown is over).")]
+    [Range(0f, 1f)] public float texterPhoneChance = 1f;
+
+    public enum PhoneMode { Normal, Texter, NoPhone }
+    public PhoneMode CurrentPhoneMode { get; private set; } = PhoneMode.Normal;
+
     public Waypoint CurrentWaypoint { get; private set; }
     public Waypoint TargetWaypoint { get; private set; }
 
@@ -447,9 +456,53 @@ public class NPCBehaviour : MonoBehaviour
 
     bool ShouldUsePhone()
     {
+        if (CurrentPhoneMode == PhoneMode.NoPhone) return false;
         if (Time.time < nextPhoneAllowed || Time.time < nextPhoneCheck) return false;
         nextPhoneCheck = Time.time + phoneCheckInterval;
-        return Random.value <= phoneChance;
+        float chance = CurrentPhoneMode == PhoneMode.Texter ? texterPhoneChance : phoneChance;
+        return Random.value <= chance;
+    }
+
+    // ---------- Phone task (called by TaskManager) ----------
+
+    // Picks `count` random NPCs as texters; every other NPC stops using its phone.
+    // Returns how many texters were actually picked (fewer if there aren't enough NPCs).
+    public static int StartPhoneTask(int count)
+    {
+        var shuffled = new List<NPCBehaviour>(allNPCs);
+        for (int i = shuffled.Count - 1; i > 0; i--)
+        {
+            int j = Random.Range(0, i + 1);
+            (shuffled[i], shuffled[j]) = (shuffled[j], shuffled[i]);
+        }
+
+        int texters = Mathf.Clamp(count, 0, shuffled.Count);
+        for (int i = 0; i < shuffled.Count; i++)
+        {
+            var npc = shuffled[i];
+            if (i < texters)
+            {
+                npc.CurrentPhoneMode = PhoneMode.Texter;
+                // Stagger the first phone use a little so they don't all start together.
+                npc.nextPhoneAllowed = Time.time + Random.Range(0f, npc.texterCooldown);
+                npc.nextPhoneCheck = 0f;
+            }
+            else
+            {
+                npc.CurrentPhoneMode = PhoneMode.NoPhone;
+            }
+        }
+        return texters;
+    }
+
+    // Puts every NPC back to its normal random phone use.
+    public static void EndPhoneTask()
+    {
+        foreach (var npc in allNPCs)
+        {
+            npc.CurrentPhoneMode = PhoneMode.Normal;
+            npc.nextPhoneAllowed = Time.time + Random.Range(0f, npc.phoneCooldown);
+        }
     }
 
     IEnumerator UsePhone()
@@ -489,7 +542,9 @@ public class NPCBehaviour : MonoBehaviour
         SetPhoneVisible(true);
 
         // 2. Look at it for a while, cycling between the phone idles.
-        yield return CycleStates(phoneIdleStates, Random.Range(minPhoneTime, maxPhoneTime));
+        // Stops early if the texting task starts and this NPC isn't one of the texters.
+        yield return CycleStates(phoneIdleStates, Random.Range(minPhoneTime, maxPhoneTime),
+            () => CurrentPhoneMode != PhoneMode.NoPhone);
 
         // 3. Put it away: the equip clip backwards, hiding the phone at the mirrored moment.
         float unequipLength = equipLength / Mathf.Max(0.05f, phoneUnequipSpeed);
@@ -506,7 +561,7 @@ public class NPCBehaviour : MonoBehaviour
         });
 
         CrossFadeTo(idleState);
-        nextPhoneAllowed = Time.time + phoneCooldown;
+        nextPhoneAllowed = Time.time + (CurrentPhoneMode == PhoneMode.Texter ? texterCooldown : phoneCooldown);
     }
 
     void SetPhoneVisible(bool visible)
