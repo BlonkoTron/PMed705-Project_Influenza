@@ -27,6 +27,8 @@ public class TaskManager : MonoBehaviour
     private Color baseTextColor;
 
     private string reportedAnswer;
+    private string currentAnswer;     // the answer for the current task (can be set at runtime)
+    private bool phoneTaskRunning;
     private RectTransform viewport;
 
     private readonly Queue<string> pending = new Queue<string>();
@@ -62,6 +64,16 @@ public class TaskManager : MonoBehaviour
         taskTime = 0;
         currentTask = tasks[0];
         taskText.text = currentTask.taskName;
+        currentAnswer = currentTask.taskAnswer;
+
+        if (currentTask.phoneTextingTask)
+        {
+            int wanted = UnityEngine.Random.Range(currentTask.minTexters, Mathf.Max(currentTask.minTexters, currentTask.maxTexters) + 1);
+            int texters = NPCBehaviour.StartPhoneTask(wanted);
+            phoneTaskRunning = true;
+            if (currentTask.answerIsTexterCount) currentAnswer = texters.ToString();
+            Debug.Log($"Phone texting task started: {texters} NPCs texting.");
+        }
 
         StartCoroutine(TaskTimer());
 
@@ -75,10 +87,10 @@ public class TaskManager : MonoBehaviour
             if (currentTask != null)
             {
                 string cleanAnswer = new string(answer.Where(c => !char.IsControl(c) && c != '\r' && c != '\n').ToArray()).Trim();
-                string cleanTarget = currentTask?.taskAnswer != null ? currentTask.taskAnswer.Trim() : string.Empty;
+                string cleanTarget = currentAnswer != null ? currentAnswer.Trim() : string.Empty;
 
                 Debug.Log($"User Answer: '{answer}' (Length: {answer.Length})");
-                Debug.Log($"Target Answer: '{currentTask.taskAnswer}' (Length: {currentTask.taskAnswer.Length})");
+                Debug.Log($"Target Answer: '{cleanTarget}' (Length: {cleanTarget.Length})");
 
                 if (string.Equals(cleanAnswer, cleanTarget, StringComparison.OrdinalIgnoreCase))
                 {
@@ -196,7 +208,14 @@ public class TaskManager : MonoBehaviour
 
     private void EndTask()
     {
+        if (phoneTaskRunning)
+        {
+            NPCBehaviour.EndPhoneTask();
+            phoneTaskRunning = false;
+        }
+
         currentTask = null;
+        currentAnswer = null;
         StopTimer();
         taskText.text = "No Current Tasks";
         hasDone = false;
