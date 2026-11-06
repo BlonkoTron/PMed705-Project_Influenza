@@ -46,7 +46,6 @@ public class RandomEventManager : MonoBehaviour
                     eventTimer += Time.fixedDeltaTime;
                 }
             }
-
         }
     }
 
@@ -65,7 +64,10 @@ public class RandomEventManager : MonoBehaviour
 
                 nextEvent = null;
 
-                //timeBetweenEvents -= eventCooldownReduction;
+                if (timeBetweenEvents > 30)
+                {
+                    timeBetweenEvents -= eventCooldownReduction;
+                }
 
                 canEvent = false;
                 eventTimer = 0;
