@@ -159,6 +159,7 @@ MonoBehaviour:
   maxWaitTime: 4
   interactChance: 0.1
   lookTarget: {fileID: 0}
+  bench: {fileID: 0}
 --- !u!23 &23980909
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -610,6 +611,7 @@ MonoBehaviour:
   maxWaitTime: 4
   interactChance: 0.1
   lookTarget: {fileID: 0}
+  bench: {fileID: 0}
 --- !u!23 &107108978
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -1056,6 +1058,7 @@ MonoBehaviour:
   maxWaitTime: 4
   interactChance: 0.1
   lookTarget: {fileID: 0}
+  bench: {fileID: 0}
 --- !u!23 &178501924
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -1453,6 +1456,14 @@ PrefabInstance:
       propertyPath: playerName
       value: '[Employee 427]'
       objectReference: {fileID: 0}
+    - target: {fileID: 8058288887941347134, guid: 3f1673922771edb428c3e4645d8812a3, type: 3}
+      propertyPath: npcConversations.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8058288887941347134, guid: 3f1673922771edb428c3e4645d8812a3, type: 3}
+      propertyPath: 'npcConversations.Array.data[0]'
+      value: 
+      objectReference: {fileID: 11400000, guid: 747a87b5c9a6c85498f7e669e12d7a53, type: 2}
     - target: {fileID: 9108921801619572278, guid: 3f1673922771edb428c3e4645d8812a3, type: 3}
       propertyPath: m_AnchoredPosition.x
       value: -80.73334
@@ -1807,6 +1818,51 @@ MonoBehaviour:
   minHopsToTarget: 2
   animator: {fileID: 0}
   walkingBoolParam: IsWalking
+  minSitTime: 5
+  maxSitTime: 15
+  alignTime: 0.4
+  sitSlideDelay: 0.5
+  seatArriveDistance: 0.1
+  sitDownState: SitDown
+  standUpState: StandUp
+  standUpTimeParam: StandUpTime
+  sitIdleStates:
+  - SitIdle1
+  - SitIdle2
+  idleState: Idle
+  sitCrossFade: 0.15
+  talkChance: 0.3
+  talkCheckInterval: 1
+  talkRadius: 2
+  talkFrontDot: 0
+  talkStandDistance: 1.2
+  talkStepTime: 0.4
+  minTalkTime: 4
+  maxTalkTime: 10
+  talkCooldown: 20
+  talkStates:
+  - Talk1
+  - Talk2
+  minTalkSpeed: 0.7
+  maxTalkSpeed: 1.5
+  phoneObject: {fileID: 0}
+  phoneChance: 0.1
+  phoneCheckInterval: 2
+  minPhoneTime: 5
+  maxPhoneTime: 12
+  phoneCooldown: 30
+  phoneShowAt: 0.5
+  phoneHideAt: 0.5
+  phoneUnequipSpeed: 1
+  debugPhone: 0
+  phoneEquipState: PhoneEquip
+  phoneUnequipState: PhoneUnequip
+  phoneUnequipTimeParam: PhoneUnequipTime
+  phoneIdleStates:
+  - PhoneIdle1
+  - PhoneIdle2
+  texterCooldown: 3
+  texterPhoneChance: 1
 --- !u!136 &278322927
 CapsuleCollider:
   m_ObjectHideFlags: 0
@@ -1996,6 +2052,51 @@ MonoBehaviour:
   minHopsToTarget: 2
   animator: {fileID: 0}
   walkingBoolParam: IsWalking
+  minSitTime: 5
+  maxSitTime: 15
+  alignTime: 0.4
+  sitSlideDelay: 0.5
+  seatArriveDistance: 0.1
+  sitDownState: SitDown
+  standUpState: StandUp
+  standUpTimeParam: StandUpTime
+  sitIdleStates:
+  - SitIdle1
+  - SitIdle2
+  idleState: Idle
+  sitCrossFade: 0.15
+  talkChance: 0.3
+  talkCheckInterval: 1
+  talkRadius: 2
+  talkFrontDot: 0
+  talkStandDistance: 1.2
+  talkStepTime: 0.4
+  minTalkTime: 4
+  maxTalkTime: 10
+  talkCooldown: 20
+  talkStates:
+  - Talk1
+  - Talk2
+  minTalkSpeed: 0.7
+  maxTalkSpeed: 1.5
+  phoneObject: {fileID: 0}
+  phoneChance: 0.1
+  phoneCheckInterval: 2
+  minPhoneTime: 5
+  maxPhoneTime: 12
+  phoneCooldown: 30
+  phoneShowAt: 0.5
+  phoneHideAt: 0.5
+  phoneUnequipSpeed: 1
+  debugPhone: 0
+  phoneEquipState: PhoneEquip
+  phoneUnequipState: PhoneUnequip
+  phoneUnequipTimeParam: PhoneUnequipTime
+  phoneIdleStates:
+  - PhoneIdle1
+  - PhoneIdle2
+  texterCooldown: 3
+  texterPhoneChance: 1
 --- !u!1001 &304281504
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -2139,6 +2240,51 @@ MonoBehaviour:
   minHopsToTarget: 2
   animator: {fileID: 0}
   walkingBoolParam: IsWalking
+  minSitTime: 5
+  maxSitTime: 15
+  alignTime: 0.4
+  sitSlideDelay: 0.5
+  seatArriveDistance: 0.1
+  sitDownState: SitDown
+  standUpState: StandUp
+  standUpTimeParam: StandUpTime
+  sitIdleStates:
+  - SitIdle1
+  - SitIdle2
+  idleState: Idle
+  sitCrossFade: 0.15
+  talkChance: 0.3
+  talkCheckInterval: 1
+  talkRadius: 2
+  talkFrontDot: 0
+  talkStandDistance: 1.2
+  talkStepTime: 0.4
+  minTalkTime: 4
+  maxTalkTime: 10
+  talkCooldown: 20
+  talkStates:
+  - Talk1
+  - Talk2
+  minTalkSpeed: 0.7
+  maxTalkSpeed: 1.5
+  phoneObject: {fileID: 0}
+  phoneChance: 0.1
+  phoneCheckInterval: 2
+  minPhoneTime: 5
+  maxPhoneTime: 12
+  phoneCooldown: 30
+  phoneShowAt: 0.5
+  phoneHideAt: 0.5
+  phoneUnequipSpeed: 1
+  debugPhone: 0
+  phoneEquipState: PhoneEquip
+  phoneUnequipState: PhoneUnequip
+  phoneUnequipTimeParam: PhoneUnequipTime
+  phoneIdleStates:
+  - PhoneIdle1
+  - PhoneIdle2
+  texterCooldown: 3
+  texterPhoneChance: 1
 --- !u!136 &304281508
 CapsuleCollider:
   m_ObjectHideFlags: 0
@@ -2269,6 +2415,7 @@ MonoBehaviour:
   maxWaitTime: 4
   interactChance: 0.1
   lookTarget: {fileID: 0}
+  bench: {fileID: 0}
 --- !u!23 &327635297
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -2497,6 +2644,7 @@ MonoBehaviour:
   maxWaitTime: 4
   interactChance: 0.1
   lookTarget: {fileID: 0}
+  bench: {fileID: 0}
 --- !u!23 &348396013
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -3579,6 +3727,7 @@ MonoBehaviour:
   maxWaitTime: 4
   interactChance: 0.1
   lookTarget: {fileID: 0}
+  bench: {fileID: 0}
 --- !u!23 &502468124
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -4054,6 +4203,51 @@ MonoBehaviour:
   minHopsToTarget: 2
   animator: {fileID: 0}
   walkingBoolParam: IsWalking
+  minSitTime: 5
+  maxSitTime: 15
+  alignTime: 0.4
+  sitSlideDelay: 0.5
+  seatArriveDistance: 0.1
+  sitDownState: SitDown
+  standUpState: StandUp
+  standUpTimeParam: StandUpTime
+  sitIdleStates:
+  - SitIdle1
+  - SitIdle2
+  idleState: Idle
+  sitCrossFade: 0.15
+  talkChance: 0.3
+  talkCheckInterval: 1
+  talkRadius: 2
+  talkFrontDot: 0
+  talkStandDistance: 1.2
+  talkStepTime: 0.4
+  minTalkTime: 4
+  maxTalkTime: 10
+  talkCooldown: 20
+  talkStates:
+  - Talk1
+  - Talk2
+  minTalkSpeed: 0.7
+  maxTalkSpeed: 1.5
+  phoneObject: {fileID: 0}
+  phoneChance: 0.1
+  phoneCheckInterval: 2
+  minPhoneTime: 5
+  maxPhoneTime: 12
+  phoneCooldown: 30
+  phoneShowAt: 0.5
+  phoneHideAt: 0.5
+  phoneUnequipSpeed: 1
+  debugPhone: 0
+  phoneEquipState: PhoneEquip
+  phoneUnequipState: PhoneUnequip
+  phoneUnequipTimeParam: PhoneUnequipTime
+  phoneIdleStates:
+  - PhoneIdle1
+  - PhoneIdle2
+  texterCooldown: 3
+  texterPhoneChance: 1
 --- !u!136 &527814238
 CapsuleCollider:
   m_ObjectHideFlags: 0
@@ -4939,6 +5133,7 @@ MonoBehaviour:
   maxWaitTime: 4
   interactChance: 0.1
   lookTarget: {fileID: 0}
+  bench: {fileID: 0}
 --- !u!23 &691848818
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -5154,6 +5349,51 @@ MonoBehaviour:
   minHopsToTarget: 2
   animator: {fileID: 0}
   walkingBoolParam: IsWalking
+  minSitTime: 5
+  maxSitTime: 15
+  alignTime: 0.4
+  sitSlideDelay: 0.5
+  seatArriveDistance: 0.1
+  sitDownState: SitDown
+  standUpState: StandUp
+  standUpTimeParam: StandUpTime
+  sitIdleStates:
+  - SitIdle1
+  - SitIdle2
+  idleState: Idle
+  sitCrossFade: 0.15
+  talkChance: 0.3
+  talkCheckInterval: 1
+  talkRadius: 2
+  talkFrontDot: 0
+  talkStandDistance: 1.2
+  talkStepTime: 0.4
+  minTalkTime: 4
+  maxTalkTime: 10
+  talkCooldown: 20
+  talkStates:
+  - Talk1
+  - Talk2
+  minTalkSpeed: 0.7
+  maxTalkSpeed: 1.5
+  phoneObject: {fileID: 0}
+  phoneChance: 0.1
+  phoneCheckInterval: 2
+  minPhoneTime: 5
+  maxPhoneTime: 12
+  phoneCooldown: 30
+  phoneShowAt: 0.5
+  phoneHideAt: 0.5
+  phoneUnequipSpeed: 1
+  debugPhone: 0
+  phoneEquipState: PhoneEquip
+  phoneUnequipState: PhoneUnequip
+  phoneUnequipTimeParam: PhoneUnequipTime
+  phoneIdleStates:
+  - PhoneIdle1
+  - PhoneIdle2
+  texterCooldown: 3
+  texterPhoneChance: 1
 --- !u!136 &696664222
 CapsuleCollider:
   m_ObjectHideFlags: 0
@@ -5819,6 +6059,7 @@ MonoBehaviour:
   maxWaitTime: 4
   interactChance: 0.1
   lookTarget: {fileID: 0}
+  bench: {fileID: 0}
 --- !u!23 &841249468
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -6480,6 +6721,7 @@ MonoBehaviour:
   maxWaitTime: 4
   interactChance: 0.1
   lookTarget: {fileID: 0}
+  bench: {fileID: 0}
 --- !u!23 &907400252
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -6894,6 +7136,7 @@ MonoBehaviour:
   maxWaitTime: 4
   interactChance: 0.1
   lookTarget: {fileID: 0}
+  bench: {fileID: 0}
 --- !u!23 &985988442
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -7007,6 +7250,7 @@ MonoBehaviour:
   maxWaitTime: 4
   interactChance: 0.1
   lookTarget: {fileID: 0}
+  bench: {fileID: 0}
 --- !u!23 &1013661653
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -7233,6 +7477,7 @@ MonoBehaviour:
   maxWaitTime: 4
   interactChance: 0.1
   lookTarget: {fileID: 0}
+  bench: {fileID: 0}
 --- !u!23 &1038137232
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -7973,6 +8218,7 @@ MonoBehaviour:
   maxWaitTime: 4
   interactChance: 0.1
   lookTarget: {fileID: 0}
+  bench: {fileID: 0}
 --- !u!23 &1150680928
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -8388,6 +8634,7 @@ MonoBehaviour:
   maxWaitTime: 4
   interactChance: 0.1
   lookTarget: {fileID: 0}
+  bench: {fileID: 0}
 --- !u!23 &1194562915
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -9759,6 +10006,7 @@ MonoBehaviour:
   maxWaitTime: 4
   interactChance: 0.1
   lookTarget: {fileID: 0}
+  bench: {fileID: 0}
 --- !u!23 &1379120529
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -10645,6 +10893,7 @@ MonoBehaviour:
   maxWaitTime: 4
   interactChance: 0.1
   lookTarget: {fileID: 0}
+  bench: {fileID: 0}
 --- !u!23 &1494748536
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -10757,6 +11006,7 @@ MonoBehaviour:
   maxWaitTime: 4
   interactChance: 0.1
   lookTarget: {fileID: 0}
+  bench: {fileID: 0}
 --- !u!23 &1498502947
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -11205,6 +11455,7 @@ MonoBehaviour:
   maxWaitTime: 4
   interactChance: 0.1
   lookTarget: {fileID: 0}
+  bench: {fileID: 0}
 --- !u!23 &1557596520
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -11420,6 +11671,51 @@ MonoBehaviour:
   minHopsToTarget: 2
   animator: {fileID: 0}
   walkingBoolParam: IsWalking
+  minSitTime: 5
+  maxSitTime: 15
+  alignTime: 0.4
+  sitSlideDelay: 0.5
+  seatArriveDistance: 0.1
+  sitDownState: SitDown
+  standUpState: StandUp
+  standUpTimeParam: StandUpTime
+  sitIdleStates:
+  - SitIdle1
+  - SitIdle2
+  idleState: Idle
+  sitCrossFade: 0.15
+  talkChance: 0.3
+  talkCheckInterval: 1
+  talkRadius: 2
+  talkFrontDot: 0
+  talkStandDistance: 1.2
+  talkStepTime: 0.4
+  minTalkTime: 4
+  maxTalkTime: 10
+  talkCooldown: 20
+  talkStates:
+  - Talk1
+  - Talk2
+  minTalkSpeed: 0.7
+  maxTalkSpeed: 1.5
+  phoneObject: {fileID: 0}
+  phoneChance: 0.1
+  phoneCheckInterval: 2
+  minPhoneTime: 5
+  maxPhoneTime: 12
+  phoneCooldown: 30
+  phoneShowAt: 0.5
+  phoneHideAt: 0.5
+  phoneUnequipSpeed: 1
+  debugPhone: 0
+  phoneEquipState: PhoneEquip
+  phoneUnequipState: PhoneUnequip
+  phoneUnequipTimeParam: PhoneUnequipTime
+  phoneIdleStates:
+  - PhoneIdle1
+  - PhoneIdle2
+  texterCooldown: 3
+  texterPhoneChance: 1
 --- !u!136 &1566023786
 CapsuleCollider:
   m_ObjectHideFlags: 0
@@ -11600,6 +11896,7 @@ MonoBehaviour:
   maxWaitTime: 4
   interactChance: 0.1
   lookTarget: {fileID: 0}
+  bench: {fileID: 0}
 --- !u!23 &1580521046
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -12019,6 +12316,7 @@ MonoBehaviour:
   maxWaitTime: 4
   interactChance: 0.1
   lookTarget: {fileID: 0}
+  bench: {fileID: 0}
 --- !u!23 &1652550238
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -12131,6 +12429,7 @@ MonoBehaviour:
   maxWaitTime: 4
   interactChance: 0.1
   lookTarget: {fileID: 0}
+  bench: {fileID: 0}
 --- !u!23 &1659294923
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -12387,6 +12686,7 @@ MonoBehaviour:
   maxWaitTime: 4
   interactChance: 0.1
   lookTarget: {fileID: 0}
+  bench: {fileID: 0}
 --- !u!23 &1744466052
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -13085,6 +13385,51 @@ MonoBehaviour:
   minHopsToTarget: 2
   animator: {fileID: 0}
   walkingBoolParam: IsWalking
+  minSitTime: 5
+  maxSitTime: 15
+  alignTime: 0.4
+  sitSlideDelay: 0.5
+  seatArriveDistance: 0.1
+  sitDownState: SitDown
+  standUpState: StandUp
+  standUpTimeParam: StandUpTime
+  sitIdleStates:
+  - SitIdle1
+  - SitIdle2
+  idleState: Idle
+  sitCrossFade: 0.15
+  talkChance: 0.3
+  talkCheckInterval: 1
+  talkRadius: 2
+  talkFrontDot: 0
+  talkStandDistance: 1.2
+  talkStepTime: 0.4
+  minTalkTime: 4
+  maxTalkTime: 10
+  talkCooldown: 20
+  talkStates:
+  - Talk1
+  - Talk2
+  minTalkSpeed: 0.7
+  maxTalkSpeed: 1.5
+  phoneObject: {fileID: 0}
+  phoneChance: 0.1
+  phoneCheckInterval: 2
+  minPhoneTime: 5
+  maxPhoneTime: 12
+  phoneCooldown: 30
+  phoneShowAt: 0.5
+  phoneHideAt: 0.5
+  phoneUnequipSpeed: 1
+  debugPhone: 0
+  phoneEquipState: PhoneEquip
+  phoneUnequipState: PhoneUnequip
+  phoneUnequipTimeParam: PhoneUnequipTime
+  phoneIdleStates:
+  - PhoneIdle1
+  - PhoneIdle2
+  texterCooldown: 3
+  texterPhoneChance: 1
 --- !u!136 &1832385934
 CapsuleCollider:
   m_ObjectHideFlags: 0
@@ -13378,6 +13723,7 @@ MonoBehaviour:
   maxWaitTime: 4
   interactChance: 0.1
   lookTarget: {fileID: 0}
+  bench: {fileID: 0}
 --- !u!23 &1850748502
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -13831,6 +14177,7 @@ MonoBehaviour:
   maxWaitTime: 4
   interactChance: 0.1
   lookTarget: {fileID: 0}
+  bench: {fileID: 0}
 --- !u!23 &1945734018
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -14424,6 +14771,7 @@ MonoBehaviour:
   maxWaitTime: 4
   interactChance: 0.1
   lookTarget: {fileID: 0}
+  bench: {fileID: 0}
 --- !u!23 &1987536368
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -14536,6 +14884,7 @@ MonoBehaviour:
   maxWaitTime: 4
   interactChance: 0.1
   lookTarget: {fileID: 0}
+  bench: {fileID: 0}
 --- !u!23 &1994024284
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -15353,6 +15702,7 @@ MonoBehaviour:
   maxWaitTime: 4
   interactChance: 0.1
   lookTarget: {fileID: 0}
+  bench: {fileID: 0}
 --- !u!23 &2144785502
 MeshRenderer:
   m_ObjectHideFlags: 0
