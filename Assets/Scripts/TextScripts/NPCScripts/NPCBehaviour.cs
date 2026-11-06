@@ -114,6 +114,8 @@ public class NPCBehaviour : MonoBehaviour
 
     public enum PhoneMode { Normal, Texter, NoPhone }
     public PhoneMode CurrentPhoneMode { get; private set; } = PhoneMode.Normal;
+    // Texters only walk and use their phones: no benches, no stopping, no talking.
+    public bool IsTexter => CurrentPhoneMode == PhoneMode.Texter;
 
     public Waypoint CurrentWaypoint { get; private set; }
     public Waypoint TargetWaypoint { get; private set; }
@@ -208,6 +210,13 @@ public class NPCBehaviour : MonoBehaviour
     {
         bool interacted = false;
 
+        // Texters skip benches, look targets and waiting; they just keep walking.
+        if (IsTexter)
+        {
+            if (isFinal) yield return new WaitForSeconds(Random.Range(finalMinWaitTime, finalMaxWaitTime));
+            yield break;
+        }
+
         if (Random.value <= wp.interactChance)
         {
             Debug.Log("IM GONNA INTERACT");
@@ -278,7 +287,8 @@ public class NPCBehaviour : MonoBehaviour
         }
 
         // 4. Sit for a random time, cycling between the sitting idles.
-        yield return CycleStates(sitIdleStates, Random.Range(minSitTime, maxSitTime));
+        // Gets up early if the texting task picks this NPC as a texter.
+        yield return CycleStates(sitIdleStates, Random.Range(minSitTime, maxSitTime), () => !IsTexter);
 
         // 5. Stand up: the sit clip from its last frame back to its first, sliding back out
         //    at the same point in the animation where we slid in, so it mirrors sitting down.
@@ -394,8 +404,9 @@ public class NPCBehaviour : MonoBehaviour
     // or it rolled the chance and found someone nearby.
     bool ShouldTalk()
     {
+        if (IsTexter) return false;
         if (talkPartner != null) return true;
-        if (!availableToTalk || Time.time < nextTalkAllowed || Time.time < nextTalkCheck) return false;
+        if (!availableToTalk ||Time.time < nextTalkAllowed || Time.time < nextTalkCheck) return false;
 
         nextTalkCheck = Time.time + talkCheckInterval;
         if (Random.value > talkChance) return false;
@@ -404,7 +415,7 @@ public class NPCBehaviour : MonoBehaviour
         float bestDist = talkRadius * talkRadius;
         foreach (var other in allNPCs)
         {
-            if (other == this || !other.availableToTalk || other.talkPartner != null || Time.time < other.nextTalkAllowed)
+            if (other == this || other.IsTexter || !other.availableToTalk ||other.talkPartner != null || Time.time < other.nextTalkAllowed)
                 continue;
 
             Vector3 toOther = other.transform.position - transform.position;
@@ -441,7 +452,8 @@ public class NPCBehaviour : MonoBehaviour
 
         bool StillTalking() =>
             talkPartner == partner && partner != null && partner.isActiveAndEnabled &&
-            partner.talkPartner == this && Time.time < talkEndTime;
+            partner.talkPartner == this && Time.time < talkEndTime &&
+            !IsTexter && !partner.IsTexter;   // a texter cuts the conversation short
 
         StartCoroutine(KeepFacing(partner, StillTalking));
         StartCoroutine(StepBackFrom(partner));
@@ -483,6 +495,12 @@ public class NPCBehaviour : MonoBehaviour
             if (i < texters)
             {
                 npc.CurrentPhoneMode = PhoneMode.Texter;
+                // Break off any conversation (both sides), so neither is left waiting.
+                if (npc.talkPartner != null)
+                {
+                    if (npc.talkPartner.talkPartner == npc) npc.talkPartner.talkPartner = null;
+                    npc.talkPartner = null;
+                }
                 // Stagger the first phone use a little so they don't all start together.
                 npc.nextPhoneAllowed = Time.time + Random.Range(0f, npc.texterCooldown);
                 npc.nextPhoneCheck = 0f;
