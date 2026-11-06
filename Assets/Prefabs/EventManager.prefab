@@ -33,6 +33,7 @@ Transform:
   - {fileID: 1794766921837666572}
   - {fileID: 3084379206291442265}
   - {fileID: 5851652880890365140}
+  - {fileID: 4760043013928751387}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &2702153211298530768
@@ -54,6 +55,80 @@ MonoBehaviour:
   - {fileID: 6698127657330892811}
   - {fileID: 2781875271643356142}
   - {fileID: 6153575258086363983}
+  - {fileID: 4858355700111401105}
+--- !u!1001 &3413387650336262657
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 2493860081165503361}
+    m_Modifications:
+    - target: {fileID: 7877314844095027994, guid: 895280dab059d4a4a9494728d27a7247, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7877314844095027994, guid: 895280dab059d4a4a9494728d27a7247, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7877314844095027994, guid: 895280dab059d4a4a9494728d27a7247, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7877314844095027994, guid: 895280dab059d4a4a9494728d27a7247, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7877314844095027994, guid: 895280dab059d4a4a9494728d27a7247, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7877314844095027994, guid: 895280dab059d4a4a9494728d27a7247, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7877314844095027994, guid: 895280dab059d4a4a9494728d27a7247, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7877314844095027994, guid: 895280dab059d4a4a9494728d27a7247, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7877314844095027994, guid: 895280dab059d4a4a9494728d27a7247, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7877314844095027994, guid: 895280dab059d4a4a9494728d27a7247, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8549400882608985669, guid: 895280dab059d4a4a9494728d27a7247, type: 3}
+      propertyPath: m_Name
+      value: SpookyGurd
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 895280dab059d4a4a9494728d27a7247, type: 3}
+--- !u!4 &4760043013928751387 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 7877314844095027994, guid: 895280dab059d4a4a9494728d27a7247, type: 3}
+  m_PrefabInstance: {fileID: 3413387650336262657}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &4858355700111401105 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 7796453606502034064, guid: 895280dab059d4a4a9494728d27a7247, type: 3}
+  m_PrefabInstance: {fileID: 3413387650336262657}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cb053a971faddee4c8e8ef40f356f35a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ShadowGurd_RandomEvent
 --- !u!1001 &6470443431294364500
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -186,6 +261,10 @@ PrefabInstance:
     - target: {fileID: 360215416941447654, guid: f3777512430844540a2d416293d6079f, type: 3}
       propertyPath: m_IsActive
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6108796566351317552, guid: f3777512430844540a2d416293d6079f, type: 3}
+      propertyPath: m_IsActive
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 6665704217092078695, guid: f3777512430844540a2d416293d6079f, type: 3}
       propertyPath: m_Pivot.x
