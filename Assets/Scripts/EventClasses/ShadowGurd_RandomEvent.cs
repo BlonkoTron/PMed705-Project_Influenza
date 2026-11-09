@@ -5,6 +5,21 @@ public class ShadowGurd_RandomEvent : RandomEvent
 {
     [SerializeField] private GameObject[] shadowGurds;
     private GameObject chosenGurd;
+
+    private void Start()
+    {
+        foreach (GameObject gurd in shadowGurds) 
+        { 
+            if (gurd.activeInHierarchy)
+            {
+                gurd.SetActive(false);
+            }
+        }
+
+        gameObject.SetActive(false);
+
+    }
+
     private void OnEnable()
     {
         if (shadowGurds.Length > 0)
@@ -24,7 +39,7 @@ public class ShadowGurd_RandomEvent : RandomEvent
 
     private void OnDisable()
     {
-        if (chosenGurd != null && chosenGurd.gameObject.activeInHierarchy)
+        if (chosenGurd != null)
         {
             chosenGurd.SetActive(false);
         }
