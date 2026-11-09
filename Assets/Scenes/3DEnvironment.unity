@@ -14,8 +14,8 @@ OcclusionCullingSettings:
 RenderSettings:
   m_ObjectHideFlags: 0
   serializedVersion: 10
-  m_Fog: 0
-  m_FogColor: {r: 0.45279452, g: 0.6075471, b: 0.6075471, a: 1}
+  m_Fog: 1
+  m_FogColor: {r: 0.13501596, g: 0.15995361, b: 0.18490559, a: 1}
   m_FogMode: 1
   m_FogDensity: 0.01
   m_LinearFogStart: 4.1
@@ -25,8 +25,8 @@ RenderSettings:
   m_AmbientGroundColor: {r: 0.12950513, g: 0.13878293, b: 0.16226411, a: 1}
   m_AmbientIntensity: 1
   m_AmbientMode: 0
-  m_SubtractiveShadowColor: {r: 0.5254902, g: 0.46274513, b: 0.6039216, a: 1}
-  m_SkyboxMaterial: {fileID: 10304, guid: 0000000000000000f000000000000000, type: 0}
+  m_SubtractiveShadowColor: {r: 0.35117927, g: 0.31015307, b: 0.4792453, a: 1}
+  m_SkyboxMaterial: {fileID: 2100000, guid: 3477de3eb95ae474cb151912f794dbb0, type: 2}
   m_HaloStrength: 0.537
   m_FlareStrength: 1
   m_FlareFadeSpeed: 3
@@ -1072,7 +1072,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &211656551
 Transform:
   m_ObjectHideFlags: 0
