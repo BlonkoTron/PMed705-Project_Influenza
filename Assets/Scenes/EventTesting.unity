@@ -1372,6 +1372,34 @@ PrefabInstance:
       propertyPath: m_RenderMode
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 1023876044153376596, guid: 3f1673922771edb428c3e4645d8812a3, type: 3}
+      propertyPath: tasks.Array.size
+      value: 7
+      objectReference: {fileID: 0}
+    - target: {fileID: 1023876044153376596, guid: 3f1673922771edb428c3e4645d8812a3, type: 3}
+      propertyPath: 'tasks.Array.data[1]'
+      value: 
+      objectReference: {fileID: 11400000, guid: a197113e0f2c5a74892738a8a6a220d6, type: 2}
+    - target: {fileID: 1023876044153376596, guid: 3f1673922771edb428c3e4645d8812a3, type: 3}
+      propertyPath: 'tasks.Array.data[2]'
+      value: 
+      objectReference: {fileID: 11400000, guid: 83e2b0f3531c931488eb3d132769f706, type: 2}
+    - target: {fileID: 1023876044153376596, guid: 3f1673922771edb428c3e4645d8812a3, type: 3}
+      propertyPath: 'tasks.Array.data[3]'
+      value: 
+      objectReference: {fileID: 11400000, guid: 50ee996c30a417840b319de633231f9e, type: 2}
+    - target: {fileID: 1023876044153376596, guid: 3f1673922771edb428c3e4645d8812a3, type: 3}
+      propertyPath: 'tasks.Array.data[4]'
+      value: 
+      objectReference: {fileID: 11400000, guid: d5e83b63d8c584f4d833e23bb9c95a57, type: 2}
+    - target: {fileID: 1023876044153376596, guid: 3f1673922771edb428c3e4645d8812a3, type: 3}
+      propertyPath: 'tasks.Array.data[5]'
+      value: 
+      objectReference: {fileID: 11400000, guid: dee66e9358b84d244b72a43b43d4c944, type: 2}
+    - target: {fileID: 1023876044153376596, guid: 3f1673922771edb428c3e4645d8812a3, type: 3}
+      propertyPath: 'tasks.Array.data[6]'
+      value: 
+      objectReference: {fileID: 11400000, guid: cd05dacf12898714d942253d36fac2c3, type: 2}
     - target: {fileID: 1416723587032141942, guid: 3f1673922771edb428c3e4645d8812a3, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0
@@ -1522,12 +1550,36 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8058288887941347134, guid: 3f1673922771edb428c3e4645d8812a3, type: 3}
       propertyPath: npcConversations.Array.size
-      value: 1
+      value: 7
       objectReference: {fileID: 0}
     - target: {fileID: 8058288887941347134, guid: 3f1673922771edb428c3e4645d8812a3, type: 3}
       propertyPath: 'npcConversations.Array.data[0]'
       value: 
-      objectReference: {fileID: 11400000, guid: 747a87b5c9a6c85498f7e669e12d7a53, type: 2}
+      objectReference: {fileID: 11400000, guid: 20690a6bd40e5475e9e4281b91697e6d, type: 2}
+    - target: {fileID: 8058288887941347134, guid: 3f1673922771edb428c3e4645d8812a3, type: 3}
+      propertyPath: 'npcConversations.Array.data[1]'
+      value: 
+      objectReference: {fileID: 11400000, guid: f9f26f640c9804d0791f78d78a0750ce, type: 2}
+    - target: {fileID: 8058288887941347134, guid: 3f1673922771edb428c3e4645d8812a3, type: 3}
+      propertyPath: 'npcConversations.Array.data[2]'
+      value: 
+      objectReference: {fileID: 11400000, guid: ecee070d7a9184d1ea59a785375de185, type: 2}
+    - target: {fileID: 8058288887941347134, guid: 3f1673922771edb428c3e4645d8812a3, type: 3}
+      propertyPath: 'npcConversations.Array.data[3]'
+      value: 
+      objectReference: {fileID: 11400000, guid: 8d558bef595f94a44ab9083d4382c9f6, type: 2}
+    - target: {fileID: 8058288887941347134, guid: 3f1673922771edb428c3e4645d8812a3, type: 3}
+      propertyPath: 'npcConversations.Array.data[4]'
+      value: 
+      objectReference: {fileID: 11400000, guid: 87169140e919b574f80aa033e6094561, type: 2}
+    - target: {fileID: 8058288887941347134, guid: 3f1673922771edb428c3e4645d8812a3, type: 3}
+      propertyPath: 'npcConversations.Array.data[5]'
+      value: 
+      objectReference: {fileID: 11400000, guid: c8761de6fbf3a7c4f9e43922ab6a4819, type: 2}
+    - target: {fileID: 8058288887941347134, guid: 3f1673922771edb428c3e4645d8812a3, type: 3}
+      propertyPath: 'npcConversations.Array.data[6]'
+      value: 
+      objectReference: {fileID: 11400000, guid: d1115393aae6ecf409dd0c529db67bac, type: 2}
     - target: {fileID: 9108921801619572278, guid: 3f1673922771edb428c3e4645d8812a3, type: 3}
       propertyPath: m_AnchoredPosition.x
       value: -80.73334

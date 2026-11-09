@@ -37,7 +37,6 @@ public class RandomEventManager : MonoBehaviour
                             return;
                         } 
                     }
-
                     canEvent = true;
                     QueueEvent();
                 }
