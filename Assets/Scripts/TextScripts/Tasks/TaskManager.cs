@@ -20,6 +20,8 @@ public class TaskManager : MonoBehaviour
     [SerializeField] private TMP_InputField answerText;
     [SerializeField] private RectTransform content;
     [SerializeField] private ScrollRect scrollRect;
+    [SerializeField] private GameObject notificationObject;
+
 
     [Header("NPC Bubbles (Music Genre Task)")]
     [Tooltip("Optional bubble prefab (e.g. a world-space Canvas with a TMP text). Empty = a simple dark box with white text.")]
@@ -74,26 +76,42 @@ public class TaskManager : MonoBehaviour
     public void UpdateTask()
     {
         taskTime = 0;
+
+        if (tasks == null || tasks.Count == 0)
+        {
+            currentTask = null;
+            currentAnswer = null;
+            taskText.text = "No Current Tasks";
+            RemoveNotification();
+            return;
+        }
+
         currentTask = tasks[0];
-        taskText.text = currentTask.taskName;
         currentAnswer = currentTask.taskAnswer;
+
+        taskText.text = currentTask.taskName;
+
+        CreateNotification();
 
         if (currentTask.phoneTextingTask)
         {
-            int wanted = UnityEngine.Random.Range(currentTask.minTexters, Mathf.Max(currentTask.minTexters, currentTask.maxTexters) + 1);
+            int wanted = UnityEngine.Random.Range(
+                currentTask.minTexters,
+                Mathf.Max(currentTask.minTexters, currentTask.maxTexters) + 1
+            );
+
             int texters = NPCBehaviour.StartPhoneTask(wanted);
             phoneTaskRunning = true;
-            if (currentTask.answerIsTexterCount) currentAnswer = texters.ToString();
-            Debug.Log($"Phone texting task started: {texters} NPCs texting.");
+
+            if (currentTask.answerIsTexterCount)
+                currentAnswer = texters.ToString();
         }
 
         if (currentTask.musicGenreTask)
             ShowGenreBubbles(currentTask);
 
         StartCoroutine(TaskTimer());
-
     }
-
 
     public void Report(string answer)
     {
@@ -228,13 +246,19 @@ public class TaskManager : MonoBehaviour
             NPCBehaviour.EndPhoneTask();
             phoneTaskRunning = false;
         }
+
         ClearBubbles();
 
         currentTask = null;
         currentAnswer = null;
+
+        RemoveNotification();
+
         StopTimer();
+
         taskText.text = "No Current Tasks";
         hasDone = false;
+
         StartCoroutine(waitToChange());
     }
 
@@ -283,6 +307,7 @@ public class TaskManager : MonoBehaviour
         }
         
         hasDone = false;
+
         GameManager.instance.ChangeState(GameState.Chat);
         Debug.Log("the game is now done");
 
@@ -321,6 +346,16 @@ public class TaskManager : MonoBehaviour
             Debug.Log(taskTime);
             yield return new WaitForSeconds(1f);
         }
+    }
+
+   private void CreateNotification()
+    {
+        notificationObject.SetActive(true);
+    }
+
+    public void RemoveNotification()
+    {
+        notificationObject.SetActive(false);
     }
 
 }

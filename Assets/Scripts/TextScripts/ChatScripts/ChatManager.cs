@@ -73,21 +73,21 @@ private static readonly Dictionary<string, Color> colorWords = new Dictionary<st
         GameManager.instance.StateChange_Chat.AddListener(StartNextConvo);
     }
 
-    private void StartNextConvo() 
+    private void StartNextConvo()
     {
-        if (!convoStarted)
+        if (!convoStarted && convoIndex < npcConversations.Length)
         {
             convoStarted = true;
 
-            currentConvo = npcConversations[convoIndex];
+            CreateNotification();
 
+            currentConvo = npcConversations[convoIndex];
             npcLines = currentConvo.npcLines;
 
             convoIndex++;
 
             StartCoroutine(NpcSay());
         }
-       
     }
 
     private void OnSubmit(string text)
@@ -152,8 +152,6 @@ private static readonly Dictionary<string, Color> colorWords = new Dictionary<st
             yield return wait;
         }
         logText.text += "</color>";
-
-        CreateNotification();
 
         if (index >= npcLines.Length)
         {
@@ -330,6 +328,11 @@ private static readonly Dictionary<string, Color> colorWords = new Dictionary<st
         {
             notificationObject.SetActive(false);
         }
+    }
+    public void OpenChat()
+    {
+        RemoveNotification();
+        chatWindow.SetActive(true);
     }
 
 }
