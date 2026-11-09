@@ -1644,6 +1644,11 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 4b155cbfe5d276b4bb3e31e376381a5d, type: 3}
+--- !u!1 &197978990 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 922864627714659518, guid: 3f1673922771edb428c3e4645d8812a3, type: 3}
+  m_PrefabInstance: {fileID: 233630879}
+  m_PrefabAsset: {fileID: 0}
 --- !u!4 &203349131 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 4b155cbfe5d276b4bb3e31e376381a5d, type: 3}
@@ -1799,6 +1804,10 @@ PrefabInstance:
       propertyPath: m_Navigation.m_Mode
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 922864627714659518, guid: 3f1673922771edb428c3e4645d8812a3, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 923631149560705635, guid: 3f1673922771edb428c3e4645d8812a3, type: 3}
       propertyPath: m_Camera
       value: 
@@ -1813,12 +1822,24 @@ PrefabInstance:
       objectReference: {fileID: 2096167180}
     - target: {fileID: 1023876044153376596, guid: 3f1673922771edb428c3e4645d8812a3, type: 3}
       propertyPath: tasks.Array.size
-      value: 4
+      value: 3
       objectReference: {fileID: 0}
+    - target: {fileID: 1023876044153376596, guid: 3f1673922771edb428c3e4645d8812a3, type: 3}
+      propertyPath: notificationObject
+      value: 
+      objectReference: {fileID: 197978990}
+    - target: {fileID: 1023876044153376596, guid: 3f1673922771edb428c3e4645d8812a3, type: 3}
+      propertyPath: 'tasks.Array.data[0]'
+      value: 
+      objectReference: {fileID: 11400000, guid: 6004a08caaf614720940a62b2f529f49, type: 2}
+    - target: {fileID: 1023876044153376596, guid: 3f1673922771edb428c3e4645d8812a3, type: 3}
+      propertyPath: 'tasks.Array.data[1]'
+      value: 
+      objectReference: {fileID: 11400000, guid: 83e2b0f3531c931488eb3d132769f706, type: 2}
     - target: {fileID: 1023876044153376596, guid: 3f1673922771edb428c3e4645d8812a3, type: 3}
       propertyPath: 'tasks.Array.data[2]'
       value: 
-      objectReference: {fileID: 11400000, guid: 83e2b0f3531c931488eb3d132769f706, type: 2}
+      objectReference: {fileID: 11400000, guid: 50ee996c30a417840b319de633231f9e, type: 2}
     - target: {fileID: 1023876044153376596, guid: 3f1673922771edb428c3e4645d8812a3, type: 3}
       propertyPath: 'tasks.Array.data[3]'
       value: 
@@ -1903,6 +1924,14 @@ PrefabInstance:
       propertyPath: m_SizeDelta.x
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 2039567031572409059, guid: 3f1673922771edb428c3e4645d8812a3, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2039567031572409059, guid: 3f1673922771edb428c3e4645d8812a3, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 261
+      objectReference: {fileID: 0}
     - target: {fileID: 2657654596158088398, guid: 3f1673922771edb428c3e4645d8812a3, type: 3}
       propertyPath: m_AnchorMax.x
       value: 0
@@ -1937,7 +1966,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4311504643931494035, guid: 3f1673922771edb428c3e4645d8812a3, type: 3}
       propertyPath: m_AnchoredPosition.y
-      value: -331.41003
+      value: -331.41
       objectReference: {fileID: 0}
     - target: {fileID: 4681283154424252869, guid: 3f1673922771edb428c3e4645d8812a3, type: 3}
       propertyPath: m_AnchorMax.x
@@ -2001,20 +2030,20 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8058288887941347134, guid: 3f1673922771edb428c3e4645d8812a3, type: 3}
       propertyPath: npcConversations.Array.size
-      value: 5
+      value: 3
       objectReference: {fileID: 0}
     - target: {fileID: 8058288887941347134, guid: 3f1673922771edb428c3e4645d8812a3, type: 3}
       propertyPath: 'npcConversations.Array.data[0]'
       value: 
-      objectReference: {fileID: 11400000, guid: 488907f444dc4404095fdbf7d953e2c6, type: 2}
+      objectReference: {fileID: 11400000, guid: 20690a6bd40e5475e9e4281b91697e6d, type: 2}
     - target: {fileID: 8058288887941347134, guid: 3f1673922771edb428c3e4645d8812a3, type: 3}
       propertyPath: 'npcConversations.Array.data[1]'
       value: 
-      objectReference: {fileID: 11400000, guid: 488907f444dc4404095fdbf7d953e2c6, type: 2}
+      objectReference: {fileID: 11400000, guid: f9f26f640c9804d0791f78d78a0750ce, type: 2}
     - target: {fileID: 8058288887941347134, guid: 3f1673922771edb428c3e4645d8812a3, type: 3}
       propertyPath: 'npcConversations.Array.data[2]'
       value: 
-      objectReference: {fileID: 11400000, guid: 488907f444dc4404095fdbf7d953e2c6, type: 2}
+      objectReference: {fileID: 11400000, guid: ecee070d7a9184d1ea59a785375de185, type: 2}
     - target: {fileID: 8058288887941347134, guid: 3f1673922771edb428c3e4645d8812a3, type: 3}
       propertyPath: 'npcConversations.Array.data[3]'
       value: 
