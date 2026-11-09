@@ -151,6 +151,7 @@ private static readonly Dictionary<string, Color> colorWords = new Dictionary<st
             logText.text += c;
             StartCoroutine(RefreshAndScroll());
             yield return wait;
+            continue;
         }
         logText.text += "</color>";
 
