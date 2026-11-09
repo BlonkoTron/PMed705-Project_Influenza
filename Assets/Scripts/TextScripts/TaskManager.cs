@@ -21,12 +21,26 @@ public class TaskManager : MonoBehaviour
     [SerializeField] private RectTransform content;
     [SerializeField] private ScrollRect scrollRect;
 
+    [Header("NPC Bubbles (Music Genre Task)")]
+    [Tooltip("Optional bubble prefab (e.g. a world-space Canvas with a TMP text). Empty = a simple dark box with white text.")]
+    [SerializeField] private GameObject bubblePrefab;
+    [Tooltip("Cameras the bubbles face. Each camera sees the bubbles straight on. Empty = every camera.")]
+    [SerializeField] private Camera[] bubbleCameras;
+    [Tooltip("How far above the NPC's head the bubble floats, in world units.")]
+    [SerializeField] private float bubbleHeight = 0.15f;
+    [Tooltip("Size of the default bubble. Bigger number = bigger bubble.")]
+    [SerializeField] private float bubbleScale = 0.003f;
+
+    private readonly List<NPCBubble> activeBubbles = new List<NPCBubble>();
+
     private int taskTime;
     private int lastTaskTime;
 
     private Color baseTextColor;
 
     private string reportedAnswer;
+    private string currentAnswer;     // the answer for the current task (can be set at runtime)
+    private bool phoneTaskRunning;
     private RectTransform viewport;
 
     private readonly Queue<string> pending = new Queue<string>();
@@ -62,6 +76,19 @@ public class TaskManager : MonoBehaviour
         taskTime = 0;
         currentTask = tasks[0];
         taskText.text = currentTask.taskName;
+        currentAnswer = currentTask.taskAnswer;
+
+        if (currentTask.phoneTextingTask)
+        {
+            int wanted = UnityEngine.Random.Range(currentTask.minTexters, Mathf.Max(currentTask.minTexters, currentTask.maxTexters) + 1);
+            int texters = NPCBehaviour.StartPhoneTask(wanted);
+            phoneTaskRunning = true;
+            if (currentTask.answerIsTexterCount) currentAnswer = texters.ToString();
+            Debug.Log($"Phone texting task started: {texters} NPCs texting.");
+        }
+
+        if (currentTask.musicGenreTask)
+            ShowGenreBubbles(currentTask);
 
         StartCoroutine(TaskTimer());
 
@@ -75,10 +102,10 @@ public class TaskManager : MonoBehaviour
             if (currentTask != null)
             {
                 string cleanAnswer = new string(answer.Where(c => !char.IsControl(c) && c != '\r' && c != '\n').ToArray()).Trim();
-                string cleanTarget = currentTask?.taskAnswer != null ? currentTask.taskAnswer.Trim() : string.Empty;
+                string cleanTarget = currentAnswer != null ? currentAnswer.Trim() : string.Empty;
 
                 Debug.Log($"User Answer: '{answer}' (Length: {answer.Length})");
-                Debug.Log($"Target Answer: '{currentTask.taskAnswer}' (Length: {currentTask.taskAnswer.Length})");
+                Debug.Log($"Target Answer: '{cleanTarget}' (Length: {cleanTarget.Length})");
 
                 if (string.Equals(cleanAnswer, cleanTarget, StringComparison.OrdinalIgnoreCase))
                 {
@@ -196,11 +223,55 @@ public class TaskManager : MonoBehaviour
 
     private void EndTask()
     {
+        if (phoneTaskRunning)
+        {
+            NPCBehaviour.EndPhoneTask();
+            phoneTaskRunning = false;
+        }
+        ClearBubbles();
+
         currentTask = null;
+        currentAnswer = null;
         StopTimer();
         taskText.text = "No Current Tasks";
         hasDone = false;
         StartCoroutine(waitToChange());
+    }
+
+    // Gives random NPCs a bubble with a music genre, using the counts set on the task.
+    private void ShowGenreBubbles(TaskData task)
+    {
+        ClearBubbles();
+
+        var npcs = new List<NPCBehaviour>(NPCBehaviour.All);
+        for (int i = npcs.Count - 1; i > 0; i--)
+        {
+            int j = UnityEngine.Random.Range(0, i + 1);
+            (npcs[i], npcs[j]) = (npcs[j], npcs[i]);
+        }
+
+        int next = 0;
+        foreach (var entry in task.genres)
+        {
+            for (int n = 0; n < entry.npcCount; n++)
+            {
+                if (next >= npcs.Count)
+                {
+                    Debug.LogWarning($"Music genre task: not enough NPCs in the scene ({npcs.Count}) for all the genres.");
+                    return;
+                }
+                var npc = npcs[next++];
+                activeBubbles.Add(NPCBubble.Create(npc.transform, entry.genre, bubblePrefab, bubbleCameras,bubbleHeight, bubbleScale));
+                Debug.Log($"Music genre task: {npc.name} listens to {entry.genre}.");
+            }
+        }
+    }
+
+    private void ClearBubbles()
+    {
+        foreach (var b in activeBubbles)
+            if (b != null) Destroy(b.gameObject);
+        activeBubbles.Clear();
     }
 
     private IEnumerator waitToChange()
