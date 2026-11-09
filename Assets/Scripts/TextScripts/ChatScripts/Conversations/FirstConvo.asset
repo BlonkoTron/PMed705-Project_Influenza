@@ -13,15 +13,14 @@ MonoBehaviour:
   m_Name: FirstConvo
   m_EditorClassIdentifier: Assembly-CSharp::Conversation
   npcLines:
-  - Hi {playerName} right?
+  - Hi {playerName}, right?
   - "Great! I just saw you were assigned. Did you get through the on-boarding? It's
     kind of slog haha\u2026"
   - "Also you really shouldn't pay any attention the intro they give everyone. It
     comes off as this regime thing which we definitely aren't\u2026 We're just a
-    hired tech surveillance company, nothing else."
-  - Anyways! I also just got assigned last week, and since I got ahold of you, I
-    could you through what we call the 'training wheels protocol' . Are you up for
-    that?
+    hired tech surveillance company, nothing else. | Anyways! I also just got assigned
+    last week, and since I got ahold of you, I could you through what we call the
+    'training wheels protocol' . Are you up for that?"
   - Let's get started then! It's honestly real simple. You see the screen on the
     left of your workstation? The one with all the camera feeds? That's your main
     base of gathering information! Each camera gives you a distinct view within your
@@ -29,8 +28,7 @@ MonoBehaviour:
   - It's up and running, amazing! For the other part of the training wheels protocol,
     you'll need to open up the report application on your terminal here. Inside there
     it will guide you through logging the information you gather from the camera
-    feeds.
-  - Get back to me here once you've logged your first task so I can be sure we both
-    know what we're doing haha.
+    feeds. | Get back to me here once you've logged your first task so I can be sure
+    we both know what we're doing haha.
   SaveAnswerOnQuestion: 0
   answerType: 0
