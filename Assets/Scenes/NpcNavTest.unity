@@ -1793,6 +1793,10 @@ PrefabInstance:
       value: '[Employee 427]'
       objectReference: {fileID: 0}
     - target: {fileID: 8058288887941347134, guid: 3f1673922771edb428c3e4645d8812a3, type: 3}
+      propertyPath: notificationObject
+      value: 
+      objectReference: {fileID: 768403244}
+    - target: {fileID: 8058288887941347134, guid: 3f1673922771edb428c3e4645d8812a3, type: 3}
       propertyPath: npcConversations.Array.size
       value: 3
       objectReference: {fileID: 0}
