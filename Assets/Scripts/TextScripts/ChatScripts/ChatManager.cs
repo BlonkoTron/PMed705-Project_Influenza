@@ -146,6 +146,7 @@ private static readonly Dictionary<string, Color> colorWords = new Dictionary<st
                 logText.text += "\n";
                 yield return new WaitForSeconds(waitTime);
                 logText.text += $"# {npcName}: ";
+                continue;
             }
             logText.text += c;
             StartCoroutine(RefreshAndScroll());
