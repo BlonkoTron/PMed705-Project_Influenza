@@ -31,6 +31,9 @@ public class GameManager : MonoBehaviour
 
     public List<string> savedPlayerAnswers;
 
+    private bool firstTaskDone;
+
+
     public int numberOfSwitchingScreens;
 
     [SerializeField] private bool Start;
@@ -75,6 +78,15 @@ public class GameManager : MonoBehaviour
                 break;
             case GameState.Task:
                 StateChange_Task?.Invoke();
+
+                if (firstTaskDone) 
+                { 
+                    RandomEventManager.instance.eventsEnabled = true;
+                }
+                else
+                {
+                    firstTaskDone = true;
+                }
                 break;
         }
 

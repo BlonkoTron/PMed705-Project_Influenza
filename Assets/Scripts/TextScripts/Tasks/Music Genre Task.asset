@@ -12,7 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d1acd0a28b53e2646a2d15ccd57c68f5, type: 3}
   m_Name: Music Genre Task
   m_EditorClassIdentifier: Assembly-CSharp::TaskData
-  taskName: How many people are listening to rock music
+  taskName: Dissociative behavior elicits violent tendencies. Log the individuals
+    who listens to Heavy Metal music
   taskAnswer: 2
   phoneTextingTask: 0
   minTexters: 3

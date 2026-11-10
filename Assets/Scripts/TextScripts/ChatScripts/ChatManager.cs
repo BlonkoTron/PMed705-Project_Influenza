@@ -57,6 +57,14 @@ private static readonly Dictionary<string, Color> colorWords = new Dictionary<st
     { "gray", Color.gray },
 };
 
+private static readonly Dictionary<string, int> animalWords = new Dictionary<string, int>(StringComparer.OrdinalIgnoreCase)
+{
+    {"cat", 0},
+    { "cats", 0 },
+    {"dog", 1},
+    { "dogs", 1 }
+};
+
     private void Awake()
     {
         viewport = scrollRect.viewport != null ? scrollRect.viewport : (RectTransform)scrollRect.transform;
@@ -127,8 +135,6 @@ private static readonly Dictionary<string, Color> colorWords = new Dictionary<st
             yield break;
         }
 
-        
-
         string line = $"{npcName}: " + npcLines[index++];
 
         line = line.Replace("{playerName}", playerName);
@@ -150,6 +156,7 @@ private static readonly Dictionary<string, Color> colorWords = new Dictionary<st
             logText.text += c;
             StartCoroutine(RefreshAndScroll());
             yield return wait;
+            continue;
         }
         logText.text += "</color>";
 
@@ -228,6 +235,10 @@ private static readonly Dictionary<string, Color> colorWords = new Dictionary<st
             case AnswerType.Color:
                 ColorCheck(GameManager.instance.savedPlayerAnswers[0]);
                 break;
+            case AnswerType.Animal:
+                AnimalCheck(GameManager.instance.savedPlayerAnswers[0]);
+                break;
+
         }
     }
 
@@ -242,6 +253,7 @@ private static readonly Dictionary<string, Color> colorWords = new Dictionary<st
             playerColor = picked;
             Debug.Log($"Player chose {colorName} ({picked})");
 
+            /*
             switch (colorName)
             {
                 case "red":
@@ -275,7 +287,48 @@ private static readonly Dictionary<string, Color> colorWords = new Dictionary<st
                     break;
 
             }
+            */
         }
+    }
+
+    private void AnimalCheck(string text)
+    {
+        string cleanAnswer = new string(text.Where(c => !char.IsControl(c) && CharUnicodeInfo.GetUnicodeCategory(c) != UnicodeCategory.Format).ToArray()).Trim();
+
+        cleanAnswer.ToLowerInvariant();
+
+        Debug.Log($"Player Chose: {cleanAnswer}");
+
+        int choice = TryGetAnimalValue(cleanAnswer, out choice);
+
+        switch (choice)
+        {
+            case 0:
+                Debug.Log("System Recognises Cat as Answer");
+                break;
+            case 1:
+                Debug.Log("System Recognises Dog as Answer");
+                break;
+            default:
+                Debug.Log("This shit aint no Animal");
+                break;
+        }
+
+    }
+
+    private int TryGetAnimalValue(string text, out int value)
+    {
+        foreach (string word in text.Split(' ', ',', '.', '!', '?'))
+        {
+            if (animalWords.TryGetValue(word, out value))
+            { 
+                return value;
+            }
+        }
+
+        value = -1;
+        return -1;
+
     }
 
     private bool TryGetColor(string text, out string colorName, out Color color)
