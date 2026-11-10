@@ -30,10 +30,30 @@ public class TaskData : ScriptableObject
         new GenreEntry { genre = "Alternative/Indie", npcCount = 1 },
     };
 
+    [Header("Music Genre Task")]
+    [Tooltip("While this task is active, random NPCs show a bubble with the music genre they listen to.")]
+    public bool relationShipStatusTask;
+    [Tooltip("Each genre and how many NPCs get it. NPCs are picked at random each time the task starts.")]
+    public List<RelationshipStatus> relationshipStatus = new List<RelationshipStatus>
+    {
+        new RelationshipStatus { relationshipStatus = "Single", npcCount = 3 },
+        new RelationshipStatus { relationshipStatus = "Its Complicated", npcCount = 1 },
+        new RelationshipStatus { relationshipStatus = "In Relationship", npcCount = 2 },
+        new RelationshipStatus { relationshipStatus = "Married", npcCount = 1 },
+    };
+
     [System.Serializable]
     public class GenreEntry
     {
         public string genre;
         [Min(0)] public int npcCount = 1;
     }
+
+    [System.Serializable]
+    public class RelationshipStatus
+    {
+        public string relationshipStatus;
+        [Min(0)] public int npcCount = 1;
+    }
+
 }

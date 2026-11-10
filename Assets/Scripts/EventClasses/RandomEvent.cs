@@ -194,8 +194,12 @@ public class RandomEvent : MonoBehaviour
         foreach (var cam in scratch)
             if (cam != null) AcivateCamFlimmer(cam);
 
-        GameManager.instance.LookAtCam.RemoveListener(RemoveEvent);
-        GameManager.instance.LookAtTerminal.RemoveListener(StartEvent);
+        if(GameManager.instance != null)
+        {
+            GameManager.instance.LookAtCam.RemoveListener(RemoveEvent);
+            GameManager.instance.LookAtTerminal.RemoveListener(StartEvent);
+        }
+
     } 
 
     private void StartEvent()
