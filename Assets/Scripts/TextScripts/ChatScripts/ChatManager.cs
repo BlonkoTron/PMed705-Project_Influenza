@@ -156,6 +156,7 @@ private static readonly Dictionary<string, int> animalWords = new Dictionary<str
             logText.text += c;
             StartCoroutine(RefreshAndScroll());
             yield return wait;
+            continue;
         }
         logText.text += "</color>";
 
