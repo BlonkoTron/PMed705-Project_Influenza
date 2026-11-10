@@ -11,6 +11,8 @@ public class Conversation : ScriptableObject
 
 public enum AnswerType
 {
+    None,
     Number,
     Color,
+    Animal,
 }

@@ -46,6 +46,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c156d4d63f137ce40a2556b740ce1f53, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::RandomEvent
+  isPermanent: 0
   eventDuration: 1
   camerasToTrack: []
   targetRenderer: {fileID: 0}
