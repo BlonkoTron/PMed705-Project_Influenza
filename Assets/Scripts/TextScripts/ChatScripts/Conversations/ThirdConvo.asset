@@ -21,5 +21,5 @@ MonoBehaviour:
     of small talk and killing time, what's your favorite color then?
   - "Wow, really? | That's kinda boring. | I'm just kidding! Gotta remember sarcasm
     really doesn't work through text, huh\u2026 | Sounds like you're up!"
-  SaveAnswerOnQuestion: 0
-  answerType: 0
+  SaveAnswerOnQuestion: 2
+  answerType: 2

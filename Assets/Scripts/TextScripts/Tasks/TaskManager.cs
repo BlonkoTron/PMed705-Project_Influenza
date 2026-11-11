@@ -2,7 +2,6 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
-using System.Net.NetworkInformation;
 using TMPro;
 using UnityEditor;
 using UnityEngine;
@@ -37,6 +36,7 @@ public class TaskManager : MonoBehaviour
 
     private int taskTime;
     private int lastTaskTime;
+    private int amountOfCorrectLogs;
 
     private Color baseTextColor;
 
@@ -127,21 +127,11 @@ public class TaskManager : MonoBehaviour
 
                 if (string.Equals(cleanAnswer, cleanTarget, StringComparison.OrdinalIgnoreCase))
                 {
-                    string hex = ColorUtility.ToHtmlStringRGB(Color.green);
-                    AppendLine($"<color=#{hex}>");
-                    AddToLog($"{answer} - Data logged, thank you for your co-operation.");
-                    tasks.Remove(currentTask);
-                    animator.SetTrigger("Correct");
+                    amountOfCorrectLogs++;
                 }
-                else
-                {
-                    string hex = ColorUtility.ToHtmlStringRGB(Color.red);
-                    AppendLine($"<color=#{hex}>");
-                    AddToLog($"{answer} - Data logged, thank you for your co-operation.");
-                    tasks.Remove(currentTask);
-                    animator.SetTrigger("Wrong");
-                }
-
+                
+                AddToLog($"\n#{answer} - Data logged, thank you for your co-operation.");
+                tasks.Remove(currentTask);
                 EndTask();
 
             }
@@ -232,6 +222,7 @@ public class TaskManager : MonoBehaviour
             foreach (char c in message)
             {
                 logText.text += c;
+                SoundManager.Instance.PlaySound2D("Text");
                 yield return wait;
             }
         }

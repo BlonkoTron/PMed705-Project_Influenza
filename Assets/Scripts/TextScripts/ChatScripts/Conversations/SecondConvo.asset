@@ -19,5 +19,5 @@ MonoBehaviour:
     might not be that old-school to you. How old are you?
   - Or, I don't know of course, this might not be that old-school to you. How old
     are you?
-  SaveAnswerOnQuestion: 0
-  answerType: 0
+  SaveAnswerOnQuestion: 3
+  answerType: 1

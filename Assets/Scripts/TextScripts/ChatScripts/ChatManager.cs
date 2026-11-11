@@ -18,6 +18,7 @@ public class ChatManager : MonoBehaviour
     [SerializeField] private TMP_InputField inputField;
     [SerializeField] private GameObject chatWindow;
     [SerializeField] private GameObject notificationObject;
+    [SerializeField] private TMP_Text statusText;
 
     [Header("Settings")]
     [SerializeField] private float delayTime = 0.05f;
@@ -94,6 +95,8 @@ private static readonly Dictionary<string, int> animalWords = new Dictionary<str
 
             convoIndex++;
 
+            statusText.text = "Status: Online";
+
             StartCoroutine(NpcSay());
         }
     }
@@ -126,6 +129,8 @@ private static readonly Dictionary<string, int> animalWords = new Dictionary<str
         busy = true;
         inputField.interactable = false;
 
+
+
         if (index >= npcLines.Length)
         {
             EndChat();
@@ -135,7 +140,7 @@ private static readonly Dictionary<string, int> animalWords = new Dictionary<str
             yield break;
         }
 
-        string line = $"{npcName}: " + npcLines[index++];
+        string line = npcLines[index++];
 
         line = line.Replace("{playerName}", playerName);
 
@@ -143,7 +148,9 @@ private static readonly Dictionary<string, int> animalWords = new Dictionary<str
 
         string hex = ColorUtility.ToHtmlStringRGB(npcColor);
 
-        AppendLine($"<color=#{hex}># ");
+        AppendLine($"<color=#{hex}># {npcName}: \n# ");
+
+        SoundManager.Instance.PlaySound2D("Notification");
 
         foreach (char c in line)
         {
@@ -151,8 +158,17 @@ private static readonly Dictionary<string, int> animalWords = new Dictionary<str
             {
                 logText.text += "\n";
                 yield return new WaitForSeconds(waitTime);
-                logText.text += $"# {npcName}: ";
+                AppendLine($"<color=#{hex}># {npcName}: \n");
+                SoundManager.Instance.PlaySound2D("Notification");
+                continue;
             }
+
+            if (chatWindow.activeInHierarchy)
+            {
+                SoundManager.Instance.PlaySound2D("Text");
+            }
+            
+
             logText.text += c;
             StartCoroutine(RefreshAndScroll());
             yield return wait;
@@ -182,12 +198,10 @@ private static readonly Dictionary<string, int> animalWords = new Dictionary<str
 
         var wait = new WaitForSeconds(delayTime);
 
-        string line = $"{playerName}: " + text;
-
         string hex = ColorUtility.ToHtmlStringRGB(playerColor);
 
-        AppendLine($"<color=#{hex}># ");
-        foreach (char c in line)
+        AppendLine($"<color=#{hex}># {playerName}:\n# ");
+        foreach (char c in text)
         {
             logText.text += c;
             StartCoroutine(RefreshAndScroll());
@@ -222,6 +236,7 @@ private static readonly Dictionary<string, int> animalWords = new Dictionary<str
     private void EndChat()
     {
         logText.text += $"\n {npcName} left";
+        statusText.text = "Status: Offline";
         CommitAnswer();
         GameManager.instance.ChangeState(GameState.Task);
     }
@@ -384,8 +399,8 @@ private static readonly Dictionary<string, int> animalWords = new Dictionary<str
     }
     public void OpenChat()
     {
-        RemoveNotification();
         chatWindow.SetActive(true);
+        RemoveNotification();
     }
 
 }
