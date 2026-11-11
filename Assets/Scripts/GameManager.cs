@@ -25,6 +25,9 @@ public class GameManager : MonoBehaviour
     public UnityEvent OnGameStart;
     public UnityEvent StateChange_Chat;
     public UnityEvent StateChange_Task;
+    public UnityEvent ChangeToRoomCam;
+    public UnityEvent ChangeToVideo;
+
 
     public UnityEvent LookAtCam;
     public UnityEvent LookAtTerminal;
@@ -37,7 +40,6 @@ public class GameManager : MonoBehaviour
     public int numberOfSwitchingScreens;
 
     [SerializeField] private bool Start;
-
 
     private void Awake()
     {
