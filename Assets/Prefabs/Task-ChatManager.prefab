@@ -471,6 +471,81 @@ MonoBehaviour:
   m_OnValueChanged:
     m_PersistentCalls:
       m_Calls: []
+--- !u!1 &922864627714659518
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2039567031572409059}
+  - component: {fileID: 5020480409320765754}
+  - component: {fileID: 6096242246742221764}
+  m_Layer: 5
+  m_Name: TaskNotification
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 0
+--- !u!224 &2039567031572409059
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 922864627714659518}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 5639501593755972743}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: -284.1, y: 144.9}
+  m_SizeDelta: {x: 27.3053, y: 25.8054}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!222 &5020480409320765754
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 922864627714659518}
+  m_CullTransparentMesh: 1
+--- !u!114 &6096242246742221764
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 922864627714659518}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
+  m_Material: {fileID: 0}
+  m_Color: {r: 1, g: 0, b: 0, a: 1}
+  m_RaycastTarget: 1
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 1
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  m_Sprite: {fileID: 10913, guid: 0000000000000000f000000000000000, type: 0}
+  m_Type: 0
+  m_PreserveAspect: 0
+  m_FillCenter: 1
+  m_FillMethod: 4
+  m_FillAmount: 1
+  m_FillClockwise: 1
+  m_FillOrigin: 0
+  m_UseSpriteMesh: 0
+  m_PixelsPerUnitMultiplier: 1
 --- !u!1 &1175799130305254711
 GameObject:
   m_ObjectHideFlags: 0
@@ -787,7 +862,7 @@ GameObject:
   - component: {fileID: 8664339952979518995}
   - component: {fileID: 2700732516114598180}
   m_Layer: 5
-  m_Name: Notification
+  m_Name: MessageNotification
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1371,6 +1446,11 @@ MonoBehaviour:
   answerText: {fileID: 6117339795266273500}
   content: {fileID: 6933293289177717360}
   scrollRect: {fileID: 3240318795814684225}
+  notificationObject: {fileID: 0}
+  bubblePrefab: {fileID: 0}
+  bubbleCameras: []
+  bubbleHeight: 0.15
+  bubbleScale: 0.003
 --- !u!114 &8058288887941347134
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2398,6 +2478,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 6938595789294729576, guid: d705459a098d98f479be30b3696e503f, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1861466290589588501}
+    - targetCorrespondingSourceObject: {fileID: 6938595789294729576, guid: d705459a098d98f479be30b3696e503f, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 2039567031572409059}
     - targetCorrespondingSourceObject: {fileID: 2843510625026450169, guid: d705459a098d98f479be30b3696e503f, type: 3}
       insertIndex: -1
       addedObject: {fileID: 7512591536216808593}

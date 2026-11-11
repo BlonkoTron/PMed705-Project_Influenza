@@ -152,6 +152,7 @@ private static readonly Dictionary<string, int> animalWords = new Dictionary<str
                 logText.text += "\n";
                 yield return new WaitForSeconds(waitTime);
                 logText.text += $"# {npcName}: ";
+                continue;
             }
             logText.text += c;
             StartCoroutine(RefreshAndScroll());
