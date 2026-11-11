@@ -121,6 +121,8 @@ public class NPCBehaviour : MonoBehaviour
     public Waypoint TargetWaypoint { get; private set; }
 
     static readonly List<NPCBehaviour> allNPCs = new List<NPCBehaviour>();
+    // Every active NPC (read-only), e.g. for tasks that pick random NPCs.
+    public static IReadOnlyList<NPCBehaviour> All => allNPCs;
 
     NavMeshAgent agent;
     Bench currentBench;

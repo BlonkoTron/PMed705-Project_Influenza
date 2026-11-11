@@ -14,7 +14,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Conversation
   npcLines:
   - '{playerName} Er du Klar?'
-  - Type the Color Now
   - tak
-  SaveAnswerOnQuestion: 2
-  answerType: 1
+  SaveAnswerOnQuestion: 1
+  answerType: 2

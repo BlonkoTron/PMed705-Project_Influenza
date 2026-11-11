@@ -7,6 +7,7 @@ public class StartScreenController : MonoBehaviour
 {
     public GameObject startScreen;
     public GameObject rulesScreen;
+    [SerializeField] private GameObject loginScreen;
     public GameObject desktopScreen;
     public TMP_Text rulesText;
 
