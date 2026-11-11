@@ -2639,6 +2639,11 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 343678161}
   m_Mesh: {fileID: 10206, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!20 &346119658 stripped
+Camera:
+  m_CorrespondingSourceObject: {fileID: 2902353354091467563, guid: aaeb73a79d550d045a6f03bcefaac7b2, type: 3}
+  m_PrefabInstance: {fileID: 124172127}
+  m_PrefabAsset: {fileID: 0}
 --- !u!20 &347022726 stripped
 Camera:
   m_CorrespondingSourceObject: {fileID: 5336929824602667067, guid: aaeb73a79d550d045a6f03bcefaac7b2, type: 3}
@@ -2936,6 +2941,11 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 382222412}
   m_Mesh: {fileID: 10207, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!20 &404368792 stripped
+Camera:
+  m_CorrespondingSourceObject: {fileID: 2396354244476437995, guid: aaeb73a79d550d045a6f03bcefaac7b2, type: 3}
+  m_PrefabInstance: {fileID: 124172127}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &411785874
 GameObject:
   m_ObjectHideFlags: 0
@@ -3739,6 +3749,76 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 489785563}
   m_Mesh: {fileID: 10206, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!1 &494064146 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 8576677888660467912, guid: 2ea1479cf64911f48af189fb28f30c93, type: 3}
+  m_PrefabInstance: {fileID: 811344606932869775}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &494064147
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 494064146}
+  m_Enabled: 0
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: df416bbd831363246824456c0dbf1548, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::VideoFeedSwitcher
+  feedCameras:
+  - {fileID: 432663021}
+  - {fileID: 440106644}
+  - {fileID: 1507470474}
+  - {fileID: 347022726}
+  - {fileID: 404368792}
+  - {fileID: 346119658}
+  videos:
+  - {fileID: 32900000, guid: a78a5704d8e685d4195c99320e788711, type: 3}
+  - {fileID: 32900000, guid: a78a5704d8e685d4195c99320e788711, type: 3}
+  - {fileID: 32900000, guid: a78a5704d8e685d4195c99320e788711, type: 3}
+  - {fileID: 32900000, guid: a78a5704d8e685d4195c99320e788711, type: 3}
+  - {fileID: 32900000, guid: a78a5704d8e685d4195c99320e788711, type: 3}
+  - {fileID: 32900000, guid: a78a5704d8e685d4195c99320e788711, type: 3}
+  randomOrder: 0
+  loopVideos: 1
+  restartOnShow: 1
+  muteAudio: 1
+  fallbackResolution: {x: 1280, y: 720}
+  showVideosWhen: 2
+  switchBackOnOtherScreen: 1
+  flimmerOnSwitch: 0
+  testToggleKey: 118
+--- !u!114 &494064150
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 494064146}
+  m_Enabled: 0
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7072654fed1485243908f6a8ddc2284e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::WebcamFeedSwitcher
+  feedCameras:
+  - {fileID: 432663021}
+  - {fileID: 440106644}
+  - {fileID: 1507470474}
+  - {fileID: 347022726}
+  - {fileID: 404368792}
+  - {fileID: 346119658}
+  showOn: 0
+  randomCameraCount: 1
+  mirror: 0
+  flipVertical: 0
+  tint: {r: 1, g: 1, b: 1, a: 1}
+  openWebcamIfNoTracker: 1
+  webcamName: 
+  showWebcamWhen: 1
+  switchBackOnOtherScreen: 0
+  flimmerOnSwitch: 1
+  testToggleKey: 98
 --- !u!1 &502468121
 GameObject:
   m_ObjectHideFlags: 0
@@ -11130,6 +11210,11 @@ Transform:
   m_Children: []
   m_Father: {fileID: 1149996529}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!20 &1507470474 stripped
+Camera:
+  m_CorrespondingSourceObject: {fileID: 1008982688161236504, guid: aaeb73a79d550d045a6f03bcefaac7b2, type: 3}
+  m_PrefabInstance: {fileID: 124172127}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1519508412
 GameObject:
   m_ObjectHideFlags: 0
@@ -15897,7 +15982,13 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 8576677888660467912, guid: 2ea1479cf64911f48af189fb28f30c93, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 494064147}
+    - targetCorrespondingSourceObject: {fileID: 8576677888660467912, guid: 2ea1479cf64911f48af189fb28f30c93, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 494064150}
   m_SourcePrefab: {fileID: 100100000, guid: 2ea1479cf64911f48af189fb28f30c93, type: 3}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
