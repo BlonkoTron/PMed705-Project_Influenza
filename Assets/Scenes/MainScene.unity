@@ -20835,7 +20835,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &1299093407
 RectTransform:
   m_ObjectHideFlags: 0
@@ -23145,7 +23145,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2045851071875974401, guid: 03c47c25846bf43ff95b7f567476c58e, type: 3}
       propertyPath: m_IsActive
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 3315647053205704002, guid: 03c47c25846bf43ff95b7f567476c58e, type: 3}
       propertyPath: m_Layer
@@ -25791,7 +25791,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 1722135991484980228, guid: f7501e967d0437142a7820c182e03c26, type: 3}
       propertyPath: _name
-      value: "C\xE0mera del MacBook\_Air"
+      value: Integrated Camera
       objectReference: {fileID: 0}
     - target: {fileID: 3404441570111345941, guid: f7501e967d0437142a7820c182e03c26, type: 3}
       propertyPath: m_Name
