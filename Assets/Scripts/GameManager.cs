@@ -81,14 +81,6 @@ public class GameManager : MonoBehaviour
             case GameState.Task:
                 StateChange_Task?.Invoke();
 
-                if (firstTaskDone) 
-                { 
-                    RandomEventManager.instance.eventsEnabled = true;
-                }
-                else
-                {
-                    firstTaskDone = true;
-                }
                 break;
         }
 

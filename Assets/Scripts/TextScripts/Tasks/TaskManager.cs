@@ -12,6 +12,9 @@ public class TaskManager : MonoBehaviour
     [Header("TaskVariables")]
     [SerializeField] private List<TaskData> tasks;
     [SerializeField] private TaskData currentTask;
+    [SerializeField] private int bubbleUpgradeIndex;
+    [SerializeField] private int camUpgradeIndex;
+    private int taskNumber;
 
     [Header("TaskUISceneObjects")]
     [SerializeField] private TMP_Text taskText;
@@ -107,8 +110,14 @@ public class TaskManager : MonoBehaviour
                 currentAnswer = texters.ToString();
         }
 
-        if (currentTask.musicGenreTask)
+        if (currentTask.musicGenreTask || currentTask.relationShipStatusTask)
+        {
             ShowGenreBubbles(currentTask);
+        }
+
+        taskNumber++;
+
+        CheckForUpgrade(taskNumber);
 
         StartCoroutine(TaskTimer());
     }
@@ -210,6 +219,21 @@ public class TaskManager : MonoBehaviour
 
     }
 
+    private void CheckForUpgrade(int index)
+    {
+        if (index == bubbleUpgradeIndex)
+        {
+            //Play Upgrade sound
+        }
+
+        if (index == camUpgradeIndex)
+        {
+            Debug.Log("switchTheCamsToHomeCams");
+            //Play Upgrade sound
+        }
+
+    }
+
     private IEnumerator TypeQueue()
     {
         var wait = new WaitForSeconds(0.05f);
@@ -217,7 +241,6 @@ public class TaskManager : MonoBehaviour
         while (pending.Count > 0)
         {
             string message = pending.Dequeue();
-            logText.text += "\n# ";
 
             foreach (char c in message)
             {

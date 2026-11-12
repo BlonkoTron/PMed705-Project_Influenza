@@ -5,7 +5,11 @@ public class RandomEventManager : MonoBehaviour
     public static RandomEventManager instance;
 
     public bool eventsEnabled;
+    [Header("ScriptedEvent Objects")]
+    [SerializeField] private GameObject cat_Obj;
+    [SerializeField] private GameObject dog_Obj;
 
+    [Header("Random Event Settings")]
     [SerializeField] private float timeBetweenEvents = 60;
     [SerializeField] private float eventCooldownReduction = 10;
     private float eventTimer;
@@ -15,10 +19,21 @@ public class RandomEventManager : MonoBehaviour
     private RandomEvent nextEvent;
     [SerializeField] private RandomEvent[] camEvents;
 
+    private void Awake()
+    {
+        if (instance == null) instance = this;
+    }
+
     private void Start()
     {
         canEvent = false;
         if (GameManager.instance != null) GameManager.instance.LookAtTerminal.AddListener(TryCamEvent);
+
+        if (dog_Obj != null) dog_Obj.SetActive(false);
+        
+        if (cat_Obj != null) cat_Obj.SetActive(false);
+
+
     }
 
     private void FixedUpdate()
@@ -95,6 +110,15 @@ public class RandomEventManager : MonoBehaviour
         if (GameManager.instance != null) GameManager.instance.LookAtTerminal.RemoveListener(TryCamEvent);
     }
 
+    public void EnableDog()
+    {
+        if (dog_Obj != null) dog_Obj.SetActive(true);
+    }
+
+    public void EnableCat()
+    {
+        if (cat_Obj != null) cat_Obj.SetActive(true);
+    }
 
     /*
         private void TryTerminalEvent()
