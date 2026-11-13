@@ -1,13 +1,32 @@
-
 using System.Collections;
 using TMPro;
 using UnityEngine;
+using UnityEngine.UI;
 
 public class StartScreenController : MonoBehaviour
 {
     public GameObject startScreen;
     public GameObject rulesScreen;
-    [SerializeField] private GameObject loginScreen;
+
+    [Header("Registration")]
+    [SerializeField] private GameObject registrationScreen;
+    [SerializeField] private Button registrationButton;
+
+    [Header("Registration Input Fields")]
+    [SerializeField] private TMP_InputField nameInput;
+    [SerializeField] private TMP_InputField surnameInput;
+    [SerializeField] private TMP_InputField addressInput;
+    [SerializeField] private TMP_InputField dayInput;
+    [SerializeField] private TMP_InputField monthInput;
+    [SerializeField] private TMP_InputField yearInput;
+
+    [Header("Registration Error Message")]
+    [SerializeField] private TMP_Text registrationErrorMessage;
+
+    [Header("Terms and Conditions")]
+    [SerializeField] private GameObject termsScreen;
+    [SerializeField] private Button acceptButton;
+
     public GameObject desktopScreen;
     public TMP_Text rulesText;
 
@@ -20,7 +39,25 @@ public class StartScreenController : MonoBehaviour
     {
         startScreen.SetActive(true);
         rulesScreen.SetActive(false);
+        registrationScreen.SetActive(false);
+        termsScreen.SetActive(false);
         desktopScreen.SetActive(false);
+
+        // Hide error message initially
+        registrationErrorMessage.gameObject.SetActive(false);
+
+        // Connect buttons automatically
+        registrationButton.onClick.AddListener(GoToTerms);
+        acceptButton.onClick.AddListener(AcceptTerms);
+    }
+
+    void OnDestroy()
+    {
+        if (registrationButton != null)
+            registrationButton.onClick.RemoveListener(GoToTerms);
+
+        if (acceptButton != null)
+            acceptButton.onClick.RemoveListener(AcceptTerms);
     }
 
     void Update()
@@ -29,6 +66,7 @@ public class StartScreenController : MonoBehaviour
             !Input.GetKeyDown(KeyCode.KeypadEnter))
             return;
 
+        // StartScreen -> RulesScreen
         if (startScreen.activeSelf)
         {
             startScreen.SetActive(false);
@@ -39,6 +77,8 @@ public class StartScreenController : MonoBehaviour
 
             typingCoroutine = StartCoroutine(TypeText());
         }
+
+        // RulesScreen -> RegistrationScreen
         else if (rulesScreen.activeSelf)
         {
             if (isTyping)
@@ -55,10 +95,54 @@ public class StartScreenController : MonoBehaviour
             else
             {
                 rulesScreen.SetActive(false);
-                desktopScreen.SetActive(true);
-                GameManager.instance.StartGame();
+                registrationScreen.SetActive(true);
             }
         }
+
+        // Enter does nothing on RegistrationScreen or TermsScreen
+    }
+
+    public void GoToTerms()
+    {
+        if (!registrationScreen.activeSelf)
+            return;
+
+        // Check if all registration fields are filled
+        bool allFieldsFilled =
+            !string.IsNullOrWhiteSpace(nameInput.text) &&
+            !string.IsNullOrWhiteSpace(surnameInput.text) &&
+            !string.IsNullOrWhiteSpace(addressInput.text) &&
+            !string.IsNullOrWhiteSpace(dayInput.text) &&
+            !string.IsNullOrWhiteSpace(monthInput.text) &&
+            !string.IsNullOrWhiteSpace(yearInput.text);
+
+        // If any field is empty, show an error message
+        if (!allFieldsFilled)
+        {
+            registrationErrorMessage.text =
+                "Please fill in all the fields before continuing.";
+
+            registrationErrorMessage.gameObject.SetActive(true);
+
+            return;
+        }
+
+        // All fields are filled: hide error and continue
+        registrationErrorMessage.gameObject.SetActive(false);
+
+        registrationScreen.SetActive(false);
+        termsScreen.SetActive(true);
+    }
+
+    public void AcceptTerms()
+    {
+        if (!termsScreen.activeSelf)
+            return;
+
+        termsScreen.SetActive(false);
+        desktopScreen.SetActive(true);
+
+        GameManager.instance.StartGame();
     }
 
     IEnumerator TypeText()
@@ -78,4 +162,3 @@ public class StartScreenController : MonoBehaviour
         typingCoroutine = null;
     }
 }
-
