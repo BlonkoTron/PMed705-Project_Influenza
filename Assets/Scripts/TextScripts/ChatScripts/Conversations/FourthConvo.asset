@@ -13,10 +13,10 @@ MonoBehaviour:
   m_Name: FourthConvo
   m_EditorClassIdentifier: Assembly-CSharp::Conversation
   npcLines:
-  - 'Dogs or Cats? |Out of the blue I know, just saw pack of dogs running down the
-    street I''m looking at, figured I''d ask haha. '
+  - Dogs or Cats? |Out of the blue I know, just saw pack of dogs running down the
+    street I'm looking at, figured I'd ask haha. So Which One?|Dogs or Cats?
   - I'm a cat guy myself, less devotion, but the devotion hits when they give it
     to you. |Ooh, we're getting into the next stage already? You're very prominent
     in this job haha. Digital it is!
   SaveAnswerOnQuestion: 1
-  answerType: 0
+  answerType: 3

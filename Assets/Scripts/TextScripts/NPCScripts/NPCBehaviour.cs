@@ -221,7 +221,7 @@ public class NPCBehaviour : MonoBehaviour
 
         if (Random.value <= wp.interactChance)
         {
-            Debug.Log("IM GONNA INTERACT");
+            //Debug.Log("IM GONNA INTERACT");
 
             // Sit on the waypoint's bench if it has a free seat.
             if (wp.bench != null)

@@ -21,12 +21,16 @@ public class ChatManager : MonoBehaviour
     [SerializeField] private TMP_Text statusText;
 
     [Header("Settings")]
+    [SerializeField] private int startEventAfterConvo = 3;
+    [SerializeField] private int colorAnswerIndex = 3;
+    [SerializeField] private int animalAnswerIndex = 4;
     [SerializeField] private float delayTime = 0.05f;
     [SerializeField] private float waitTime = 1f;
     [SerializeField] private string npcName = "CoWorker - Kyle";
     [SerializeField] private Color npcColor = new Color(0.3f, 1f, 0.4f);
     [SerializeField] private string playerName = "You";
     [SerializeField] private Color playerColor = new Color(0.3f, 1f, 0.4f);
+    [SerializeField] private Color systemColor = new Color(1f, 1f, 1f);
 
     [Header("NPC conversations (in order plz)")]
     [SerializeField] private Conversation[] npcConversations;
@@ -148,7 +152,7 @@ private static readonly Dictionary<string, int> animalWords = new Dictionary<str
 
         string hex = ColorUtility.ToHtmlStringRGB(npcColor);
 
-        AppendLine($"<color=#{hex}># {npcName}: \n# ");
+        AppendLine($"<color=#{hex}># {npcName}: \n ");
 
         SoundManager.Instance.PlaySound2D("Notification");
 
@@ -174,7 +178,6 @@ private static readonly Dictionary<string, int> animalWords = new Dictionary<str
             yield return wait;
             continue;
         }
-        logText.text += "</color>";
 
         if (index >= npcLines.Length)
         {
@@ -200,7 +203,7 @@ private static readonly Dictionary<string, int> animalWords = new Dictionary<str
 
         string hex = ColorUtility.ToHtmlStringRGB(playerColor);
 
-        AppendLine($"<color=#{hex}># {playerName}:\n# ");
+        AppendLine($"\n<color=#{hex}># {playerName}:\n");
         foreach (char c in text)
         {
             logText.text += c;
@@ -212,7 +215,7 @@ private static readonly Dictionary<string, int> animalWords = new Dictionary<str
         if (currentConvo.SaveAnswerOnQuestion == index)
         {
             Debug.Log($"answer {text} has been added to log");
-           
+            
             GameManager.instance.savedPlayerAnswers.Add(text);
         }
 
@@ -235,8 +238,16 @@ private static readonly Dictionary<string, int> animalWords = new Dictionary<str
 
     private void EndChat()
     {
-        logText.text += $"\n {npcName} left";
+        string hex = ColorUtility.ToHtmlStringRGB(systemColor);
+
+        AppendLine($"\n <color=#{hex}>{npcName} left");
         statusText.text = "Status: Offline";
+
+        if (convoIndex == startEventAfterConvo)
+        {
+            RandomEventManager.instance.eventsEnabled = true;
+        }
+
         CommitAnswer();
         GameManager.instance.ChangeState(GameState.Task);
     }
@@ -248,12 +259,11 @@ private static readonly Dictionary<string, int> animalWords = new Dictionary<str
             case AnswerType.Number:
                 break;
             case AnswerType.Color:
-                ColorCheck(GameManager.instance.savedPlayerAnswers[0]);
+                ColorCheck(GameManager.instance.savedPlayerAnswers[colorAnswerIndex]);
                 break;
             case AnswerType.Animal:
-                AnimalCheck(GameManager.instance.savedPlayerAnswers[0]);
+                AnimalCheck(GameManager.instance.savedPlayerAnswers[animalAnswerIndex]);
                 break;
-
         }
     }
 
@@ -320,12 +330,19 @@ private static readonly Dictionary<string, int> animalWords = new Dictionary<str
         {
             case 0:
                 Debug.Log("System Recognises Cat as Answer");
+                RandomEventManager.instance.EnableCat();
                 break;
             case 1:
                 Debug.Log("System Recognises Dog as Answer");
+                RandomEventManager.instance.EnableDog();
                 break;
             default:
                 Debug.Log("This shit aint no Animal");
+
+                int rando = UnityEngine.Random.Range(0, 2);
+                if (rando == 0) RandomEventManager.instance.EnableCat();
+                if (rando == 1) RandomEventManager.instance.EnableDog();
+
                 break;
         }
 
@@ -400,6 +417,9 @@ private static readonly Dictionary<string, int> animalWords = new Dictionary<str
     public void OpenChat()
     {
         chatWindow.SetActive(true);
+
+        StartCoroutine(RefreshAndScroll());
+
         RemoveNotification();
     }
 
