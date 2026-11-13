@@ -110,9 +110,14 @@ public class TaskManager : MonoBehaviour
                 currentAnswer = texters.ToString();
         }
 
-        if (currentTask.musicGenreTask || currentTask.relationShipStatusTask)
+        if (currentTask.musicGenreTask)
         {
             ShowGenreBubbles(currentTask);
+        }
+
+        if (currentTask.relationShipStatusTask)
+        {
+            ShowRelationBubbles(currentTask);
         }
 
         taskNumber++;
@@ -305,6 +310,34 @@ public class TaskManager : MonoBehaviour
         }
     }
 
+    private void ShowRelationBubbles(TaskData task)
+    {
+        ClearBubbles();
+
+        var npcs = new List<NPCBehaviour>(NPCBehaviour.All);
+        for (int i = npcs.Count - 1; i > 0; i--)
+        {
+            int j = UnityEngine.Random.Range(0, i + 1);
+            (npcs[i], npcs[j]) = (npcs[j], npcs[i]);
+        }
+
+        int next = 0;
+        foreach (var entry in task.relationshipStatus)
+        {
+            for (int n = 0; n < entry.npcCount; n++)
+            {
+                if (next >= npcs.Count)
+                {
+                    return;
+                }
+                var npc = npcs[next++];
+                activeBubbles.Add(NPCBubble.Create(npc.transform, entry.relationshipStatus, bubblePrefab, bubbleCameras, bubbleHeight, bubbleScale));
+                Debug.Log($"Relationship Status of: {npc.name} added and is {entry.relationshipStatus}.");
+            }
+        }
+    }
+
+
     private void ClearBubbles()
     {
         foreach (var b in activeBubbles)
@@ -357,7 +390,6 @@ public class TaskManager : MonoBehaviour
         while (currentTask != null)
         {
             taskTime++;
-            Debug.Log(taskTime);
             yield return new WaitForSeconds(1f);
         }
     }

@@ -71,7 +71,7 @@ public class RandomEventManager : MonoBehaviour
         {
             if (nextEvent != null) 
             {
-                Debug.Log("Do the event");
+                //Debug.Log("Do the event");
 
                 activeEvent = nextEvent;
                 activeEvent.gameObject.SetActive(true);
@@ -89,7 +89,7 @@ public class RandomEventManager : MonoBehaviour
         }
         else
         {
-            Debug.Log("Can't event Yet");
+            //Debug.Log("Can't event Yet");
         }
     }
 
