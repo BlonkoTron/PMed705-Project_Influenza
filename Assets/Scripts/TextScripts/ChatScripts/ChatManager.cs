@@ -259,10 +259,10 @@ private static readonly Dictionary<string, int> animalWords = new Dictionary<str
             case AnswerType.Number:
                 break;
             case AnswerType.Color:
-                ColorCheck(GameManager.instance.savedPlayerAnswers[0]);
+                ColorCheck(GameManager.instance.savedPlayerAnswers[colorAnswerIndex]);
                 break;
             case AnswerType.Animal:
-                AnimalCheck(GameManager.instance.savedPlayerAnswers[0]);
+                AnimalCheck(GameManager.instance.savedPlayerAnswers[animalAnswerIndex]);
                 break;
         }
     }
