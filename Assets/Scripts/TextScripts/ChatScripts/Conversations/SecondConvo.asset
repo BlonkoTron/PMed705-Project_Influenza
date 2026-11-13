@@ -17,7 +17,6 @@ MonoBehaviour:
   - Good job, you got the hang of it! And don't worry, it all feels a bit old-school,
     but it truly is a system you can count on. | Or, I don't know of course, this
     might not be that old-school to you. How old are you?
-  - Or, I don't know of course, this might not be that old-school to you. How old
-    are you?
-  SaveAnswerOnQuestion: 3
+  - Oh, sorry! Looks like the first real task is coming up, good luck!
+  SaveAnswerOnQuestion: 2
   answerType: 1

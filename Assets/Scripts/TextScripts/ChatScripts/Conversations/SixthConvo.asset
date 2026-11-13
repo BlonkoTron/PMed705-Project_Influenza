@@ -15,5 +15,6 @@ MonoBehaviour:
   npcLines:
   - You're a natural.
   - 'Where did you grow up? which city? '
+  - ...
   SaveAnswerOnQuestion: 2
   answerType: 0

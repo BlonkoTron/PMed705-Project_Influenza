@@ -12,6 +12,9 @@ public class TaskManager : MonoBehaviour
     [Header("TaskVariables")]
     [SerializeField] private List<TaskData> tasks;
     [SerializeField] private TaskData currentTask;
+    [SerializeField] private int bubbleUpgradeIndex;
+    [SerializeField] private int camUpgradeIndex;
+    private int taskNumber;
 
     [Header("TaskUISceneObjects")]
     [SerializeField] private TMP_Text taskText;
@@ -108,7 +111,18 @@ public class TaskManager : MonoBehaviour
         }
 
         if (currentTask.musicGenreTask)
+        {
             ShowGenreBubbles(currentTask);
+        }
+
+        if (currentTask.relationShipStatusTask)
+        {
+            ShowRelationBubbles(currentTask);
+        }
+
+        taskNumber++;
+
+        CheckForUpgrade(taskNumber);
 
         StartCoroutine(TaskTimer());
     }
@@ -210,6 +224,21 @@ public class TaskManager : MonoBehaviour
 
     }
 
+    private void CheckForUpgrade(int index)
+    {
+        if (index == bubbleUpgradeIndex)
+        {
+            //Play Upgrade sound
+        }
+
+        if (index == camUpgradeIndex)
+        {
+            Debug.Log("switchTheCamsToHomeCams");
+            //Play Upgrade sound
+        }
+
+    }
+
     private IEnumerator TypeQueue()
     {
         var wait = new WaitForSeconds(0.05f);
@@ -217,7 +246,6 @@ public class TaskManager : MonoBehaviour
         while (pending.Count > 0)
         {
             string message = pending.Dequeue();
-            logText.text += "\n# ";
 
             foreach (char c in message)
             {
@@ -282,6 +310,34 @@ public class TaskManager : MonoBehaviour
         }
     }
 
+    private void ShowRelationBubbles(TaskData task)
+    {
+        ClearBubbles();
+
+        var npcs = new List<NPCBehaviour>(NPCBehaviour.All);
+        for (int i = npcs.Count - 1; i > 0; i--)
+        {
+            int j = UnityEngine.Random.Range(0, i + 1);
+            (npcs[i], npcs[j]) = (npcs[j], npcs[i]);
+        }
+
+        int next = 0;
+        foreach (var entry in task.relationshipStatus)
+        {
+            for (int n = 0; n < entry.npcCount; n++)
+            {
+                if (next >= npcs.Count)
+                {
+                    return;
+                }
+                var npc = npcs[next++];
+                activeBubbles.Add(NPCBubble.Create(npc.transform, entry.relationshipStatus, bubblePrefab, bubbleCameras, bubbleHeight, bubbleScale));
+                Debug.Log($"Relationship Status of: {npc.name} added and is {entry.relationshipStatus}.");
+            }
+        }
+    }
+
+
     private void ClearBubbles()
     {
         foreach (var b in activeBubbles)
@@ -334,7 +390,6 @@ public class TaskManager : MonoBehaviour
         while (currentTask != null)
         {
             taskTime++;
-            Debug.Log(taskTime);
             yield return new WaitForSeconds(1f);
         }
     }
