@@ -15,6 +15,8 @@ public class TaskManager : MonoBehaviour
     [SerializeField] private int bubbleUpgradeIndex;
     [SerializeField] private int camUpgradeIndex;
     private int taskNumber;
+    private int taskTotal;
+
 
     [Header("TaskUISceneObjects")]
     [SerializeField] private TMP_Text taskText;
@@ -73,6 +75,8 @@ public class TaskManager : MonoBehaviour
 
         baseTextColor = logText.color;
         taskText.text = "No Current Tasks";
+
+        taskTotal = tasks.Count;
 
     }
 
@@ -235,6 +239,11 @@ public class TaskManager : MonoBehaviour
         {
             Debug.Log("switchTheCamsToHomeCams");
             //Play Upgrade sound
+        }
+
+        if (index == taskTotal)
+        {
+            GameManager.instance.ChangeToVideo.Invoke();
         }
 
     }

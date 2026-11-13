@@ -69,18 +69,27 @@ public class VideoFeedSwitcher : MonoBehaviour
     {
         BuildFeeds();
         SetOverlaysActive(false);
-        Listen(true);
+        //Listen(true);
+
+        if (GameManager.instance != null) { GameManager.instance.ChangeToVideo.AddListener(ShowVideos); }
+
     }
 
     private void OnEnable()
     {
-        if (feeds.Count > 0) Listen(true);   // Start handles the very first time
+        //if (feeds.Count > 0) Listen(true);   // Start handles the very first time
+
+        if (GameManager.instance != null) { GameManager.instance.ChangeToVideo.AddListener(ShowVideos); }
+
     }
 
     private void OnDisable()
     {
-        Listen(false);
+        //Listen(false);
         ShowCameras();
+
+        if (GameManager.instance != null) { GameManager.instance.ChangeToVideo.RemoveListener(ShowVideos); }
+
     }
 
     private void OnDestroy()
@@ -91,12 +100,6 @@ public class VideoFeedSwitcher : MonoBehaviour
             if (f.texture != null) { f.texture.Release(); Destroy(f.texture); }
         }
         feeds.Clear();
-    }
-
-    private void Update()
-    {
-        if (testToggleKey != KeyCode.None && Input.GetKeyDown(testToggleKey))
-            ToggleVideos();
     }
 
     // ---------- Public functions (for UnityEvents) ----------
@@ -136,7 +139,7 @@ public class VideoFeedSwitcher : MonoBehaviour
     }
 
     // ---------- Temporary face tracker hookup ----------
-
+    /*
     private void Listen(bool on)
     {
         if (GameManager.instance == null || on == listening) return;
@@ -168,7 +171,7 @@ public class VideoFeedSwitcher : MonoBehaviour
         if (showVideosWhen == Trigger.WhenLookingAtTerminal) ShowVideos();
         else if (showVideosWhen == Trigger.WhenLookingAtCams && switchBackOnOtherScreen) ShowCameras();
     }
-
+    */
     // ---------- Building the overlays ----------
 
     private void BuildFeeds()
