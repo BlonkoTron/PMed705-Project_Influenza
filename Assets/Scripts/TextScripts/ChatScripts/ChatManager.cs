@@ -11,6 +11,8 @@ using UnityEngine.UI;
 
 public class ChatManager : MonoBehaviour
 {
+    static public ChatManager instance;
+
     [Header("UI")]
     [SerializeField] private TMP_Text logText;
     [SerializeField] private RectTransform content;
@@ -28,7 +30,7 @@ public class ChatManager : MonoBehaviour
     [SerializeField] private float waitTime = 1f;
     [SerializeField] private string npcName = "CoWorker - Kyle";
     [SerializeField] private Color npcColor = new Color(0.3f, 1f, 0.4f);
-    [SerializeField] private string playerName = "You";
+    public string playerName = "You";
     [SerializeField] private Color playerColor = new Color(0.3f, 1f, 0.4f);
     [SerializeField] private Color systemColor = new Color(1f, 1f, 1f);
 
@@ -72,6 +74,8 @@ private static readonly Dictionary<string, int> animalWords = new Dictionary<str
 
     private void Awake()
     {
+        if (ChatManager.instance == null) { instance = this; }
+        
         viewport = scrollRect.viewport != null ? scrollRect.viewport : (RectTransform)scrollRect.transform;
         scrollRect.horizontal = false;
         scrollRect.movementType = ScrollRect.MovementType.Clamped;
