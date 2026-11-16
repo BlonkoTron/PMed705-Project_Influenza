@@ -31,19 +31,59 @@ MonoBehaviour:
   active: 1
   postExposure:
     m_OverrideState: 1
-    m_Value: 0.31
+    m_Value: -1.04
   contrast:
     m_OverrideState: 1
     m_Value: 88
   colorFilter:
     m_OverrideState: 1
-    m_Value: {r: 0.78113204, g: 0.6661501, b: 0.42299035, a: 1}
+    m_Value: {r: 0.7372549, g: 0.5040007, b: 0.3333333, a: 1}
   hueShift:
     m_OverrideState: 1
     m_Value: 11
   saturation:
     m_OverrideState: 1
-    m_Value: -23
+    m_Value: -27
+--- !u!114 &-6973209666575337641
+MonoBehaviour:
+  m_ObjectHideFlags: 3
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cdfbdbb87d3286943a057f7791b43141, type: 3}
+  m_Name: ChannelMixer
+  m_EditorClassIdentifier: Unity.RenderPipelines.Universal.Runtime::UnityEngine.Rendering.Universal.ChannelMixer
+  active: 1
+  redOutRedIn:
+    m_OverrideState: 1
+    m_Value: 100
+  redOutGreenIn:
+    m_OverrideState: 1
+    m_Value: -51
+  redOutBlueIn:
+    m_OverrideState: 1
+    m_Value: 0
+  greenOutRedIn:
+    m_OverrideState: 0
+    m_Value: 0
+  greenOutGreenIn:
+    m_OverrideState: 0
+    m_Value: 100
+  greenOutBlueIn:
+    m_OverrideState: 0
+    m_Value: 0
+  blueOutRedIn:
+    m_OverrideState: 0
+    m_Value: 0
+  blueOutGreenIn:
+    m_OverrideState: 0
+    m_Value: 0
+  blueOutBlueIn:
+    m_OverrideState: 0
+    m_Value: 100
 --- !u!114 &11400000
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -61,6 +101,7 @@ MonoBehaviour:
   - {fileID: 6060734333280005598}
   - {fileID: -7337405443967139727}
   - {fileID: -7259985521857893993}
+  - {fileID: -6973209666575337641}
 --- !u!114 &3063378907061705050
 MonoBehaviour:
   m_ObjectHideFlags: 3
@@ -76,7 +117,7 @@ MonoBehaviour:
   active: 1
   type:
     m_OverrideState: 1
-    m_Value: 1
+    m_Value: 2
   intensity:
     m_OverrideState: 1
     m_Value: 1
