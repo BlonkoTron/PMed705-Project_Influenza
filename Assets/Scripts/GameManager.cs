@@ -27,7 +27,7 @@ public class GameManager : MonoBehaviour
     public UnityEvent StateChange_Task;
     public UnityEvent ChangeToRoomCam;
     public UnityEvent ChangeToVideo;
-
+    public UnityEvent EndGameSequence;
 
     public UnityEvent LookAtCam;
     public UnityEvent LookAtTerminal;
