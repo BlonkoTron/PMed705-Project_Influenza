@@ -33,6 +33,11 @@ public class SoundManager : MonoBehaviour
         PlaySound3D(sfxLibrary.GetClipFromName(soundName), pos);
     }
 
+    public void PlaySound2D(AudioClip clip)
+    {
+        sfx2DSource.PlayOneShot(clip);
+    }
+
     public void PlaySound2D(string soundName)
     {
         sfx2DSource.PlayOneShot(sfxLibrary.GetClipFromName(soundName));

@@ -40,17 +40,8 @@ public class VideoFeedSwitcher : MonoBehaviour
     [Tooltip("Size of the video texture when a camera has no video (black screen).")]
     [SerializeField] private Vector2Int fallbackResolution = new Vector2Int(1280, 720);
 
-    [Header("Temporary Trigger (until the event system is set up)")]
-    [Tooltip("Which look direction switches to the videos. Set to None once you call ShowVideos() from your own events.")]
-    [SerializeField] private Trigger showVideosWhen = Trigger.WhenLookingAtCams;
-    [Tooltip("Switch back to the live feeds when you look at the other screen.")]
-    [SerializeField] private bool switchBackOnOtherScreen = true;
     [Tooltip("Play the camera static/flimmer effect when switching (needs CamFlimmer on the camera).")]
     [SerializeField] private bool flimmerOnSwitch = true;
-
-    [Header("Testing")]
-    [Tooltip("Press this key in play mode to toggle the videos on and off. None = off.")]
-    [SerializeField] private KeyCode testToggleKey = KeyCode.V;
 
     public bool VideosVisible { get; private set; }
 

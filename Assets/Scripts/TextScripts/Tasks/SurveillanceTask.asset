@@ -12,8 +12,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d1acd0a28b53e2646a2d15ccd57c68f5, type: 3}
   m_Name: SurveillanceTask
   m_EditorClassIdentifier: Assembly-CSharp::TaskData
-  taskName: Who watches the watchmen? Log the amount of people who have found you.
+  taskName: Who watches the watchmen?\nLog the amount of people who have found you.
   taskAnswer: everyone
+  taskVoiceLine: {fileID: 0}
   phoneTextingTask: 0
   minTexters: 3
   maxTexters: 3
@@ -29,4 +30,14 @@ MonoBehaviour:
   - genre: Techno
     npcCount: 1
   - genre: Alternative/Indie
+    npcCount: 1
+  relationShipStatusTask: 0
+  relationshipStatus:
+  - relationshipStatus: Single
+    npcCount: 3
+  - relationshipStatus: Its Complicated
+    npcCount: 1
+  - relationshipStatus: In Relationship
+    npcCount: 2
+  - relationshipStatus: Married
     npcCount: 1

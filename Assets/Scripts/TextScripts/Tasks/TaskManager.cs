@@ -17,7 +17,6 @@ public class TaskManager : MonoBehaviour
     private int taskNumber;
     private int taskTotal;
 
-
     [Header("TaskUISceneObjects")]
     [SerializeField] private TMP_Text taskText;
     [SerializeField] private TMP_Text logText;
@@ -25,7 +24,7 @@ public class TaskManager : MonoBehaviour
     [SerializeField] private RectTransform content;
     [SerializeField] private ScrollRect scrollRect;
     [SerializeField] private GameObject notificationObject;
-
+    [SerializeField] private GameObject taskWindow;
 
     [Header("NPC Bubbles (Music Genre Task)")]
     [Tooltip("Optional bubble prefab (e.g. a world-space Canvas with a TMP text). Empty = a simple dark box with white text.")]
@@ -55,6 +54,7 @@ public class TaskManager : MonoBehaviour
     private bool hasDone;
 
     private Animator animator;
+    private bool hasPlayedVoice;
 
     private void OnEnable() => answerText.onSubmit.AddListener(SubmitAnswer);
     private void OnDisable() => answerText.onSubmit.RemoveListener(SubmitAnswer);
@@ -99,6 +99,12 @@ public class TaskManager : MonoBehaviour
         taskText.text = currentTask.taskName;
 
         CreateNotification();
+
+        if (currentTask.taskVoiceLine != null && taskWindow.activeInHierarchy)
+        {
+            hasPlayedVoice = true;
+            SoundManager.Instance.PlaySound2D(currentTask.taskVoiceLine);
+        }
 
         if (currentTask.phoneTextingTask)
         {
@@ -288,6 +294,9 @@ public class TaskManager : MonoBehaviour
         hasDone = false;
 
         StartCoroutine(waitToChange());
+
+        hasPlayedVoice = false;
+
     }
 
     // Gives random NPCs a bubble with a music genre, using the counts set on the task.
@@ -405,12 +414,26 @@ public class TaskManager : MonoBehaviour
 
    private void CreateNotification()
     {
+        if (taskWindow.activeInHierarchy) return;
+
         notificationObject.SetActive(true);
     }
 
     public void RemoveNotification()
     {
         notificationObject.SetActive(false);
+    }
+
+    public void PlayOnOpenFirstTime()
+    {
+        if (currentTask != null)
+        {
+            if (currentTask.taskVoiceLine != null && !hasPlayedVoice)
+            {
+                hasPlayedVoice = true;
+                SoundManager.Instance.PlaySound2D(currentTask.taskVoiceLine);
+            }
+        }
     }
 
 }
