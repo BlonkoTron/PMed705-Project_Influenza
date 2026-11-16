@@ -385,9 +385,6 @@ public class TaskManager : MonoBehaviour
         hasDone = false;
 
         GameManager.instance.ChangeState(GameState.Chat);
-        Debug.Log("the game is now done");
-
-
     }
     private IEnumerator RefreshAndScroll()
     {
