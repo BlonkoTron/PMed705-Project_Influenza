@@ -153,8 +153,19 @@ public class TaskManager : MonoBehaviour
                 {
                     amountOfCorrectLogs++;
                 }
-                
-                AddToLog($"\n#{answer} - Data logged, thank you for your co-operation.");
+
+                if (currentTask.logOverride != string.Empty && currentTask.logOverrideVoice != null)
+                {
+                    AddToLog($"\n#{answer} - Data logged, {currentTask.logOverride}");
+                    SoundManager.Instance.PlaySound2D(currentTask.logOverrideVoice);
+                }
+                else
+                {
+                    AddToLog($"\n#{answer} - Data logged, thank you for your co-operation.");
+                    SoundManager.Instance.PlaySound2D("DataLog");
+                }
+
+
                 tasks.Remove(currentTask);
                 EndTask();
 
@@ -238,13 +249,13 @@ public class TaskManager : MonoBehaviour
     {
         if (index == bubbleUpgradeIndex)
         {
-            //Play Upgrade sound
+            SoundManager.Instance.PlaySound2D("SystemUpgrade");
         }
 
         if (index == camUpgradeIndex)
         {
             Debug.Log("switchTheCamsToHomeCams");
-            //Play Upgrade sound
+            SoundManager.Instance.PlaySound2D("SystemUpgrade");
         }
 
         if (index == taskTotal)

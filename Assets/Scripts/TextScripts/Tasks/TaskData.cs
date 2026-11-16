@@ -6,8 +6,11 @@ public class TaskData : ScriptableObject
 {
     public string taskName;
     public string taskAnswer;
+    public string logOverride;
 
     public AudioClip taskVoiceLine;
+    public AudioClip logOverrideVoice;
+
 
     [Header("Phone Texting Task")]
     [Tooltip("While this task is active, only a few random NPCs use their phones (often); the rest don't use them at all.")]

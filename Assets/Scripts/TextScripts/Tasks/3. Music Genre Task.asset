@@ -10,18 +10,19 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: d1acd0a28b53e2646a2d15ccd57c68f5, type: 3}
-  m_Name: DepressionTask
+  m_Name: 3. Music Genre Task
   m_EditorClassIdentifier: Assembly-CSharp::TaskData
-  taskName: when we think no one is watching, we open up. Log how many people seem
-    in danger of depression.
-  taskAnswer: 0
+  taskName: Aggressive Music \n Dissociative behavior elicits violent tendencies.
+    \n Log the number of individuals who listens to Heavy Metal music
+  taskAnswer: 2
+  taskVoiceLine: {fileID: 8300000, guid: 14762b9f7c454694597f6f25565d37ec, type: 3}
   phoneTextingTask: 0
   minTexters: 3
   maxTexters: 3
   answerIsTexterCount: 1
-  musicGenreTask: 0
+  musicGenreTask: 1
   genres:
-  - genre: Rock music
+  - genre: Heavy Metal
     npcCount: 2
   - genre: Pop music
     npcCount: 2
@@ -30,4 +31,14 @@ MonoBehaviour:
   - genre: Techno
     npcCount: 1
   - genre: Alternative/Indie
+    npcCount: 1
+  relationShipStatusTask: 0
+  relationshipStatus:
+  - relationshipStatus: Single
+    npcCount: 3
+  - relationshipStatus: Its Complicated
+    npcCount: 1
+  - relationshipStatus: In Relationship
+    npcCount: 2
+  - relationshipStatus: Married
     npcCount: 1

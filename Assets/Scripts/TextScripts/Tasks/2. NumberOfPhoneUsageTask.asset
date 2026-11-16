@@ -10,12 +10,13 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: d1acd0a28b53e2646a2d15ccd57c68f5, type: 3}
-  m_Name: RelationShipTask
+  m_Name: 2. NumberOfPhoneUsageTask
   m_EditorClassIdentifier: Assembly-CSharp::TaskData
-  taskName: Isolated individuals can pose a greater threat. Log the individuals who
-    are in a relationship so we can single out the rest
+  taskName: Hidden in Plain Sight\n Cowering behind a screen masks actions. \nLog
+    the amount of individuals focused on their phones.
   taskAnswer: 3
-  phoneTextingTask: 0
+  taskVoiceLine: {fileID: 8300000, guid: a5cd01e54f4abd24cbe0036f4f137f8f, type: 3}
+  phoneTextingTask: 1
   minTexters: 3
   maxTexters: 3
   answerIsTexterCount: 1
@@ -31,7 +32,7 @@ MonoBehaviour:
     npcCount: 1
   - genre: Alternative/Indie
     npcCount: 1
-  relationShipStatusTask: 1
+  relationShipStatusTask: 0
   relationshipStatus:
   - relationshipStatus: Single
     npcCount: 3

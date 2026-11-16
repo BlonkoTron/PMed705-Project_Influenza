@@ -10,11 +10,15 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: d1acd0a28b53e2646a2d15ccd57c68f5, type: 3}
-  m_Name: SurveillanceTask
+  m_Name: 4. RelationShipTask
   m_EditorClassIdentifier: Assembly-CSharp::TaskData
-  taskName: Who watches the watchmen?\nLog the amount of people who have found you.
-  taskAnswer: everyone
-  taskVoiceLine: {fileID: 0}
+  taskName: Combating Loneliness \n Isolated individuals can pose a greater threat.
+    \n Log the amount of individuals who are in a relationship so we can single out
+    the rest
+  taskAnswer: 3
+  logOverride: your outstanding contributions are being noticed
+  taskVoiceLine: {fileID: 8300000, guid: e314e12db1e88de4181f1300c20ce6c7, type: 3}
+  logOverrideVoice: {fileID: 8300000, guid: 137c451bdc0a37a4ca67d9e33f76b789, type: 3}
   phoneTextingTask: 0
   minTexters: 3
   maxTexters: 3
@@ -31,7 +35,7 @@ MonoBehaviour:
     npcCount: 1
   - genre: Alternative/Indie
     npcCount: 1
-  relationShipStatusTask: 0
+  relationShipStatusTask: 1
   relationshipStatus:
   - relationshipStatus: Single
     npcCount: 3
