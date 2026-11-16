@@ -32,3 +32,5 @@ MonoBehaviour:
     we both know what we're doing haha.
   SaveAnswerOnQuestion: 0
   answerType: 0
+  hasVoice: 0
+  voiceLines: []

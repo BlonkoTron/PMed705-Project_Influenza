@@ -17,3 +17,7 @@ MonoBehaviour:
   - ...
   SaveAnswerOnQuestion: 1
   answerType: 0
+  hasVoice: 1
+  voiceLines:
+  - lineIndex: 0
+    voiceClip: {fileID: 8300000, guid: 2940d506b5a689e419c0582a84a5c531, type: 3}

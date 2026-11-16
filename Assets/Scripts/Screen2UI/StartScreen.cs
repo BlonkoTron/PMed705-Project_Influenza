@@ -8,6 +8,9 @@ public class StartScreenController : MonoBehaviour
     public GameObject startScreen;
     public GameObject rulesScreen;
 
+    [Header("VoiceLines")]
+    [SerializeField] private AudioClip IntroVoiceLine;
+
     [Header("Registration")]
     [SerializeField] private GameObject registrationScreen;
     [SerializeField] private Button registrationButton;
@@ -72,6 +75,8 @@ public class StartScreenController : MonoBehaviour
             startScreen.SetActive(false);
             rulesScreen.SetActive(true);
 
+            SoundManager.Instance.PlaySound2D(IntroVoiceLine);
+
             rulesText.ForceMeshUpdate();
             rulesText.maxVisibleCharacters = 0;
 
@@ -96,6 +101,7 @@ public class StartScreenController : MonoBehaviour
             {
                 rulesScreen.SetActive(false);
                 registrationScreen.SetActive(true);
+
             }
         }
 

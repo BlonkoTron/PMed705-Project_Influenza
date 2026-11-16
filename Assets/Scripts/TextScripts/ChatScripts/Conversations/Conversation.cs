@@ -7,6 +7,10 @@ public class Conversation : ScriptableObject
     public string[] npcLines;
     public int SaveAnswerOnQuestion = 0;
     public AnswerType answerType;
+
+    public bool hasVoice;
+    public VoiceLinesInConvo[] voiceLines;
+
 }
 
 public enum AnswerType
@@ -16,3 +20,11 @@ public enum AnswerType
     Color,
     Animal,
 }
+
+[System.Serializable]
+public struct VoiceLinesInConvo
+{
+    public int lineIndex;
+    public AudioClip voiceClip;
+}
+

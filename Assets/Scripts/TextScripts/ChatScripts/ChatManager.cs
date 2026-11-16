@@ -42,6 +42,7 @@ public class ChatManager : MonoBehaviour
     [SerializeField] private string[] npcLines;
     
     private int index;
+    private int voiceIndex;
     private bool busy;
     private bool convoStarted;
 
@@ -105,6 +106,11 @@ private static readonly Dictionary<string, int> animalWords = new Dictionary<str
 
             statusText.text = "Status: Online";
 
+            if (currentConvo.hasVoice)
+            {
+                voiceIndex = 0;
+            }
+
             StartCoroutine(NpcSay());
         }
     }
@@ -137,8 +143,6 @@ private static readonly Dictionary<string, int> animalWords = new Dictionary<str
         busy = true;
         inputField.interactable = false;
 
-
-
         if (index >= npcLines.Length)
         {
             EndChat();
@@ -159,6 +163,18 @@ private static readonly Dictionary<string, int> animalWords = new Dictionary<str
         AppendLine($"<color=#{hex}># {npcName}: \n ");
 
         SoundManager.Instance.PlaySound2D("Notification");
+
+        if (currentConvo.hasVoice)
+        {
+            if (voiceIndex <= currentConvo.voiceLines.Length - 1)
+            {
+                if (index == currentConvo.voiceLines[voiceIndex].lineIndex - 1)
+                {
+                    SoundManager.Instance.PlaySound2D(currentConvo.voiceLines[voiceIndex].voiceClip);
+                    voiceIndex++;
+                }
+            }
+        }
 
         foreach (char c in line)
         {
