@@ -2924,6 +2924,34 @@ PrefabInstance:
       propertyPath: m_Name
       value: Task-ChatManager
       objectReference: {fileID: 0}
+    - target: {fileID: 5298125034651575309, guid: 3f1673922771edb428c3e4645d8812a3, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.size
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 5298125034651575309, guid: 3f1673922771edb428c3e4645d8812a3, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[2].m_Mode
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5298125034651575309, guid: 3f1673922771edb428c3e4645d8812a3, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[2].m_Target
+      value: 
+      objectReference: {fileID: 233630883}
+    - target: {fileID: 5298125034651575309, guid: 3f1673922771edb428c3e4645d8812a3, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[2].m_CallState
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 5298125034651575309, guid: 3f1673922771edb428c3e4645d8812a3, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[2].m_MethodName
+      value: OpenChat
+      objectReference: {fileID: 0}
+    - target: {fileID: 5298125034651575309, guid: 3f1673922771edb428c3e4645d8812a3, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[2].m_TargetAssemblyTypeName
+      value: ChatManager, Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 5298125034651575309, guid: 3f1673922771edb428c3e4645d8812a3, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[2].m_Arguments.m_ObjectArgumentAssemblyTypeName
+      value: UnityEngine.Object, UnityEngine
+      objectReference: {fileID: 0}
     - target: {fileID: 6132116924439361511, guid: 3f1673922771edb428c3e4645d8812a3, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.size
       value: 2
@@ -2963,6 +2991,10 @@ PrefabInstance:
     - target: {fileID: 8058288887941347134, guid: 3f1673922771edb428c3e4645d8812a3, type: 3}
       propertyPath: delayTime
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8058288887941347134, guid: 3f1673922771edb428c3e4645d8812a3, type: 3}
+      propertyPath: soundDelay
+      value: 6
       objectReference: {fileID: 0}
     - target: {fileID: 8058288887941347134, guid: 3f1673922771edb428c3e4645d8812a3, type: 3}
       propertyPath: colorAnswerIndex
@@ -9342,7 +9374,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1401301257042498527, guid: 0df6511bc3f6cb84bbcc62d89879d227, type: 3}
       propertyPath: soundEffects.Array.data[0].clips.Array.size
-      value: 8
+      value: 5
       objectReference: {fileID: 0}
     - target: {fileID: 1401301257042498527, guid: 0df6511bc3f6cb84bbcc62d89879d227, type: 3}
       propertyPath: soundEffects.Array.data[3].clips.Array.size
@@ -9363,23 +9395,23 @@ PrefabInstance:
     - target: {fileID: 1401301257042498527, guid: 0df6511bc3f6cb84bbcc62d89879d227, type: 3}
       propertyPath: 'soundEffects.Array.data[0].clips.Array.data[0]'
       value: 
-      objectReference: {fileID: 8300000, guid: 5cea98453e1a4ff498060a7033a06750, type: 3}
+      objectReference: {fileID: 8300000, guid: 44f720af030a6d7479453b7312bbf09e, type: 3}
     - target: {fileID: 1401301257042498527, guid: 0df6511bc3f6cb84bbcc62d89879d227, type: 3}
       propertyPath: 'soundEffects.Array.data[0].clips.Array.data[1]'
       value: 
-      objectReference: {fileID: 8300000, guid: fe1a97921099d4b42b54c392abd5eab2, type: 3}
+      objectReference: {fileID: 8300000, guid: cd0235406e210f34fafa66ae1c8f442b, type: 3}
     - target: {fileID: 1401301257042498527, guid: 0df6511bc3f6cb84bbcc62d89879d227, type: 3}
       propertyPath: 'soundEffects.Array.data[0].clips.Array.data[2]'
       value: 
-      objectReference: {fileID: 8300000, guid: 75026abd36e908c4abfc9845dac0d5ae, type: 3}
+      objectReference: {fileID: 8300000, guid: 8cf4fefb8f270fa419f18648a447be08, type: 3}
     - target: {fileID: 1401301257042498527, guid: 0df6511bc3f6cb84bbcc62d89879d227, type: 3}
       propertyPath: 'soundEffects.Array.data[0].clips.Array.data[3]'
       value: 
-      objectReference: {fileID: 8300000, guid: a850ba892624b6e48b16a1b9fe3a0acc, type: 3}
+      objectReference: {fileID: 8300000, guid: 0d42d917d27b42642b0c7e5fc391d44d, type: 3}
     - target: {fileID: 1401301257042498527, guid: 0df6511bc3f6cb84bbcc62d89879d227, type: 3}
       propertyPath: 'soundEffects.Array.data[0].clips.Array.data[4]'
       value: 
-      objectReference: {fileID: 8300000, guid: b4ea4c95a3643e34ea8b1a4327509434, type: 3}
+      objectReference: {fileID: 8300000, guid: cb110468986243640aebf2bda5e5628e, type: 3}
     - target: {fileID: 1401301257042498527, guid: 0df6511bc3f6cb84bbcc62d89879d227, type: 3}
       propertyPath: 'soundEffects.Array.data[0].clips.Array.data[5]'
       value: 
@@ -9416,6 +9448,10 @@ PrefabInstance:
       propertyPath: 'soundEffects.Array.data[6].clips.Array.data[0]'
       value: 
       objectReference: {fileID: 8300000, guid: 36a9cd09029fbc344b63a3a84fd2dd85, type: 3}
+    - target: {fileID: 2367541680339946863, guid: 0df6511bc3f6cb84bbcc62d89879d227, type: 3}
+      propertyPath: maxInterval
+      value: 80
+      objectReference: {fileID: 0}
     - target: {fileID: 2367541680339946863, guid: 0df6511bc3f6cb84bbcc62d89879d227, type: 3}
       propertyPath: ambianceSound
       value: 

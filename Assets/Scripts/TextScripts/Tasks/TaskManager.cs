@@ -276,7 +276,7 @@ public class TaskManager : MonoBehaviour
             foreach (char c in message)
             {
                 logText.text += c;
-                SoundManager.Instance.PlaySound2D("Text");
+               //SoundManager.Instance.PlaySound2D("Text");
                 yield return wait;
             }
         }

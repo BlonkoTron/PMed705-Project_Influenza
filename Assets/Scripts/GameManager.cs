@@ -42,11 +42,6 @@ public class GameManager : MonoBehaviour
         }
     }
 
-    private void Start()
-    {
-
-    }
-
     public void StartGame()
     {
         OnGameStart.Invoke();

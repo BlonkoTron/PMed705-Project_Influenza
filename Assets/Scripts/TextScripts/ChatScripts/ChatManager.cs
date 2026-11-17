@@ -33,6 +33,7 @@ public class ChatManager : MonoBehaviour
     public string playerName = "You";
     [SerializeField] private Color playerColor = new Color(0.3f, 1f, 0.4f);
     [SerializeField] private Color systemColor = new Color(1f, 1f, 1f);
+    [SerializeField] private int soundDelay = 3;
 
     [Header("NPC conversations (in order plz)")]
     [SerializeField] private Conversation[] npcConversations;
@@ -45,6 +46,7 @@ public class ChatManager : MonoBehaviour
     private int voiceIndex;
     private bool busy;
     private bool convoStarted;
+    private int soundCount;
 
     private RectTransform viewport;
 
@@ -160,7 +162,7 @@ private static readonly Dictionary<string, int> animalWords = new Dictionary<str
 
         string hex = ColorUtility.ToHtmlStringRGB(npcColor);
 
-        AppendLine($"<color=#{hex}># {npcName}: \n ");
+        AppendLine($"\n<color=#{hex}># {npcName}:\n ");
 
         SoundManager.Instance.PlaySound2D("Notification");
 
@@ -187,11 +189,15 @@ private static readonly Dictionary<string, int> animalWords = new Dictionary<str
                 continue;
             }
 
-            if (chatWindow.activeInHierarchy)
+            if (chatWindow.activeInHierarchy && soundCount <= 0)
             {
                 SoundManager.Instance.PlaySound2D("Text");
+                soundCount = soundDelay;
             }
-            
+            else
+            {
+                soundCount--;
+            }
 
             logText.text += c;
             StartCoroutine(RefreshAndScroll());
@@ -226,6 +232,16 @@ private static readonly Dictionary<string, int> animalWords = new Dictionary<str
         AppendLine($"\n<color=#{hex}># {playerName}:\n");
         foreach (char c in text)
         {
+            if (chatWindow.activeInHierarchy && soundCount <= 0)
+            {
+                SoundManager.Instance.PlaySound2D("Text");
+                soundCount = soundDelay;
+            }
+            else
+            {
+                soundCount--;
+            }
+
             logText.text += c;
             StartCoroutine(RefreshAndScroll());
             yield return wait;
@@ -436,8 +452,6 @@ private static readonly Dictionary<string, int> animalWords = new Dictionary<str
     }
     public void OpenChat()
     {
-        chatWindow.SetActive(true);
-
         StartCoroutine(RefreshAndScroll());
 
         if (currentConvo.hasVoice && chatWindow.activeInHierarchy)
@@ -451,7 +465,6 @@ private static readonly Dictionary<string, int> animalWords = new Dictionary<str
                 }
             }
         }
-
 
         RemoveNotification();
     }

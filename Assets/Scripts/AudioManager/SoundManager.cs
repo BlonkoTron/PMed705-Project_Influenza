@@ -64,6 +64,10 @@ public class SoundManager : MonoBehaviour
         }
     }
 
+    public void StopPlaying()
+    {
+        sfx2DSource.Stop();
+    }
     private IEnumerator RandomAmbiance()
     {
         while (true)
