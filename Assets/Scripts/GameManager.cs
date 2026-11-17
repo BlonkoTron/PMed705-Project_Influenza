@@ -10,6 +10,9 @@ public enum GameState
 }
 public class GameManager : MonoBehaviour
 {
+    [Header("Debug")]
+    [SerializeField] private bool EndGame;
+
     public static GameManager instance;
 
     public UnityEvent OnGameStart;
@@ -24,11 +27,8 @@ public class GameManager : MonoBehaviour
 
     public List<string> savedPlayerAnswers;
 
-    private bool firstTaskDone;
-
     public int numberOfSwitchingScreens;
 
-    [SerializeField] private AudioClip ambianceSound;
 
     private void Awake()
     {
@@ -44,7 +44,14 @@ public class GameManager : MonoBehaviour
         EndGameSequence.AddListener(EndGameSeqMethod);
 
     }
-
+    private void Update()
+    {
+        if (EndGame)
+        {
+            EndGame = false;
+            EndGameSequence.Invoke();
+        }
+    }
     public void StartGame()
     {
         OnGameStart.Invoke();

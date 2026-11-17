@@ -495,4 +495,9 @@ public class TaskManager : MonoBehaviour
         if (taskWindow.activeInHierarchy) taskWindow.SetActive(false);
     }
 
+    public void EndingTyping(string text)
+    {
+        AddToLog(text);
+    }
+
 }

@@ -8,6 +8,10 @@ public class ShowWebCam_RandomEvent : RandomEvent
     [SerializeField] private RawImage webCamImg;
     [SerializeField] private List<Camera> cams = new List<Camera>();
 
+    [SerializeField] private bool targeted;
+    [SerializeField] private int TargetIndex;
+
+
     private int CamIndex;
     private Canvas canvas;
     private Texture tex;
@@ -45,7 +49,15 @@ public class ShowWebCam_RandomEvent : RandomEvent
 
         if (cams.Count > 0)
         {
-            CamIndex = Random.Range(0, cams.Count);
+            if (targeted)
+            {
+                CamIndex = TargetIndex;
+            }
+            else
+            {
+                CamIndex = Random.Range(0, cams.Count);
+            }
+               
             canvas.worldCamera = cams[CamIndex];
 
             AcivateCamFlimmer(cams[CamIndex]);
