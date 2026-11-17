@@ -422,6 +422,9 @@ public class TaskManager : MonoBehaviour
 
    private void CreateNotification()
     {
+
+        SoundManager.Instance.PlaySound2D("TaskNotification");
+
         if (taskWindow.activeInHierarchy) return;
 
         notificationObject.SetActive(true);

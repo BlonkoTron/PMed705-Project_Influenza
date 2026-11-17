@@ -8,19 +8,9 @@ public enum GameState
     Task,
     Chat,
 }
-
-public enum EventType 
-{ 
-    test,
-}
-
 public class GameManager : MonoBehaviour
 {
     public static GameManager instance;
-
-    private GameState currentState;
-
-    private List<EventType> eventPool;
 
     public UnityEvent OnGameStart;
     public UnityEvent StateChange_Chat;
@@ -36,10 +26,9 @@ public class GameManager : MonoBehaviour
 
     private bool firstTaskDone;
 
-
     public int numberOfSwitchingScreens;
 
-    [SerializeField] private bool Start;
+    [SerializeField] private AudioClip ambianceSound;
 
     private void Awake()
     {
@@ -53,13 +42,9 @@ public class GameManager : MonoBehaviour
         }
     }
 
-    private void Update()
+    private void Start()
     {
-        if (Start)
-        {
-            Start = false;
-            StartGame();
-        }
+
     }
 
     public void StartGame()
@@ -70,8 +55,6 @@ public class GameManager : MonoBehaviour
 
     public void ChangeState(GameState state) 
     {
-        currentState = state;
-
         switch (state)
         {
             case GameState.Chat:
@@ -85,20 +68,6 @@ public class GameManager : MonoBehaviour
         }
 
         Debug.Log($"Changing Gamestate to {state}");
-    }
-
-    private void PickAnEvent()
-    {
-        EventType randomEvent = eventPool[Random.Range( 0, eventPool.Count )];
-
-        switch (randomEvent) 
-        {
-            case EventType.test:
-                //This shit sucks :D
-                    break;
-                
-        }
-
     }
 
 }

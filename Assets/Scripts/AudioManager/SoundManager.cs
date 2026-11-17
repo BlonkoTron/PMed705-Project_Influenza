@@ -1,3 +1,4 @@
+using System.Collections;
 using UnityEngine;
 
 public class SoundManager : MonoBehaviour
@@ -6,7 +7,10 @@ public class SoundManager : MonoBehaviour
 
     [SerializeField] private SoundLibrary sfxLibrary;
     [SerializeField] private AudioSource sfx2DSource;
-
+    [SerializeField] private AudioSource ambianceSoundSource;
+    [SerializeField] private AudioClip ambianceSound;
+    [SerializeField] private float minInterval = 50f;
+    [SerializeField] private float maxInterval = 70f;
     private void Awake()
     {
         if (Instance != null)
@@ -18,6 +22,11 @@ public class SoundManager : MonoBehaviour
             Instance = this;
             DontDestroyOnLoad(gameObject);
         }
+    }
+
+    private void Start()
+    {
+        PlayAmbiance(ambianceSound);
     }
 
     public void PlaySound3D(AudioClip clip, Vector3 pos)
@@ -42,4 +51,30 @@ public class SoundManager : MonoBehaviour
     {
         sfx2DSource.PlayOneShot(sfxLibrary.GetClipFromName(soundName));
     }
+
+    public void PlayAmbiance(AudioClip clip)
+    {
+        if (clip != null && ambianceSoundSource != null)
+        {
+            ambianceSoundSource.loop = true;
+            ambianceSoundSource.PlayOneShot(clip);
+
+            StartCoroutine(RandomAmbiance());
+
+        }
+    }
+
+    private IEnumerator RandomAmbiance()
+    {
+        while (true)
+        {
+            float wait = Random.Range(minInterval, maxInterval);
+
+            PlaySound2D("AmbianceBeep");
+
+            yield return new WaitForSeconds(wait);
+            
+        }
+    }
+
 }

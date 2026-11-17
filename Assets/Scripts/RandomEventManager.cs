@@ -75,6 +75,7 @@ public class RandomEventManager : MonoBehaviour
 
                 activeEvent = nextEvent;
                 activeEvent.gameObject.SetActive(true);
+                SoundManager.Instance.PlaySound2D("EventStatic");
 
                 nextEvent = null;
 
