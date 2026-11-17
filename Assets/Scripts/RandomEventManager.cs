@@ -96,7 +96,10 @@ public class RandomEventManager : MonoBehaviour
 
     private void QueueEvent()
     {
-        nextEvent = camEvents[Random.Range(0,camEvents.Length)];
+
+        int rando = Random.Range(0, camEvents.Length);
+
+        nextEvent = camEvents[rando];
 
         Debug.Log($"{nextEvent} has been queued");
 

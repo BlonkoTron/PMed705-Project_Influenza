@@ -40,6 +40,9 @@ public class GameManager : MonoBehaviour
         {
             Destroy(this);
         }
+
+        EndGameSequence.AddListener(EndGameSeqMethod);
+
     }
 
     public void StartGame()
@@ -63,6 +66,15 @@ public class GameManager : MonoBehaviour
         }
 
         Debug.Log($"Changing Gamestate to {state}");
+    }
+
+    private void OnDisable()
+    {
+        EndGameSequence.RemoveAllListeners();
+    }
+    private void EndGameSeqMethod()
+    {
+        ChangeToVideo.Invoke();
     }
 
 }
