@@ -1023,7 +1023,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: b63760dcc4c57a44eb722e4b46d19da5, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 11.044947
+      value: 10.702
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: b63760dcc4c57a44eb722e4b46d19da5, type: 3}
       propertyPath: m_LocalRotation.w
@@ -9341,6 +9341,10 @@ PrefabInstance:
       value: EventStatic
       objectReference: {fileID: 0}
     - target: {fileID: 1401301257042498527, guid: 0df6511bc3f6cb84bbcc62d89879d227, type: 3}
+      propertyPath: soundEffects.Array.data[0].clips.Array.size
+      value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: 1401301257042498527, guid: 0df6511bc3f6cb84bbcc62d89879d227, type: 3}
       propertyPath: soundEffects.Array.data[3].clips.Array.size
       value: 1
       objectReference: {fileID: 0}
@@ -9356,6 +9360,38 @@ PrefabInstance:
       propertyPath: soundEffects.Array.data[6].clips.Array.size
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 1401301257042498527, guid: 0df6511bc3f6cb84bbcc62d89879d227, type: 3}
+      propertyPath: 'soundEffects.Array.data[0].clips.Array.data[0]'
+      value: 
+      objectReference: {fileID: 8300000, guid: 5cea98453e1a4ff498060a7033a06750, type: 3}
+    - target: {fileID: 1401301257042498527, guid: 0df6511bc3f6cb84bbcc62d89879d227, type: 3}
+      propertyPath: 'soundEffects.Array.data[0].clips.Array.data[1]'
+      value: 
+      objectReference: {fileID: 8300000, guid: fe1a97921099d4b42b54c392abd5eab2, type: 3}
+    - target: {fileID: 1401301257042498527, guid: 0df6511bc3f6cb84bbcc62d89879d227, type: 3}
+      propertyPath: 'soundEffects.Array.data[0].clips.Array.data[2]'
+      value: 
+      objectReference: {fileID: 8300000, guid: 75026abd36e908c4abfc9845dac0d5ae, type: 3}
+    - target: {fileID: 1401301257042498527, guid: 0df6511bc3f6cb84bbcc62d89879d227, type: 3}
+      propertyPath: 'soundEffects.Array.data[0].clips.Array.data[3]'
+      value: 
+      objectReference: {fileID: 8300000, guid: a850ba892624b6e48b16a1b9fe3a0acc, type: 3}
+    - target: {fileID: 1401301257042498527, guid: 0df6511bc3f6cb84bbcc62d89879d227, type: 3}
+      propertyPath: 'soundEffects.Array.data[0].clips.Array.data[4]'
+      value: 
+      objectReference: {fileID: 8300000, guid: b4ea4c95a3643e34ea8b1a4327509434, type: 3}
+    - target: {fileID: 1401301257042498527, guid: 0df6511bc3f6cb84bbcc62d89879d227, type: 3}
+      propertyPath: 'soundEffects.Array.data[0].clips.Array.data[5]'
+      value: 
+      objectReference: {fileID: 8300000, guid: 5a122ee47d92c0745ac18e6a47dac4ef, type: 3}
+    - target: {fileID: 1401301257042498527, guid: 0df6511bc3f6cb84bbcc62d89879d227, type: 3}
+      propertyPath: 'soundEffects.Array.data[0].clips.Array.data[6]'
+      value: 
+      objectReference: {fileID: 8300000, guid: c5685fd31225a864ea00134a5575ec39, type: 3}
+    - target: {fileID: 1401301257042498527, guid: 0df6511bc3f6cb84bbcc62d89879d227, type: 3}
+      propertyPath: 'soundEffects.Array.data[0].clips.Array.data[7]'
+      value: 
+      objectReference: {fileID: 8300000, guid: a3870994dccc95047bb287e7d45b44f9, type: 3}
     - target: {fileID: 1401301257042498527, guid: 0df6511bc3f6cb84bbcc62d89879d227, type: 3}
       propertyPath: 'soundEffects.Array.data[1].clips.Array.data[0]'
       value: 

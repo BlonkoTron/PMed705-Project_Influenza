@@ -200,7 +200,7 @@ public class TaskManager : MonoBehaviour
                 string hex = ColorUtility.ToHtmlStringRGB(baseTextColor);
                 AppendLine($"<color=#{hex}>");
 
-                AddToLog("There are no current Tasks - Please Wait");
+                AddToLog("\n# There are no current Tasks - Please Wait");
             }
 
         }
