@@ -169,7 +169,7 @@ private static readonly Dictionary<string, int> animalWords = new Dictionary<str
 
         SoundManager.Instance.PlaySound2D("Notification");
 
-        if (currentConvo.hasVoice && chatWindow.activeInHierarchy)
+        if (currentConvo.hasVoice)
         {
             if (voiceIndex < currentConvo.voiceLines.Length) 
             {
@@ -181,7 +181,6 @@ private static readonly Dictionary<string, int> animalWords = new Dictionary<str
                     voiceIndex++;
                 }
             }
-
 
         }
 
@@ -436,18 +435,6 @@ private static readonly Dictionary<string, int> animalWords = new Dictionary<str
         TaskManager.instance.CloseTaskWindow();
 
         StartCoroutine(RefreshAndScroll());
-
-        if (currentConvo.hasVoice && chatWindow.activeInHierarchy)
-        {
-
-            if (index == currentConvo.voiceLines[voiceIndex].lineIndex + 1)
-            {
-                Debug.Log("Spiller Voiceline: " + currentConvo.voiceLines[voiceIndex].voiceClip);
-                SoundManager.Instance.PlaySound2D(currentConvo.voiceLines[voiceIndex].voiceClip);
-                voiceIndex++;
-            }
-
-        }
 
         RemoveNotification();
     }
