@@ -171,17 +171,17 @@ private static readonly Dictionary<string, int> animalWords = new Dictionary<str
 
         if (currentConvo.hasVoice && chatWindow.activeInHierarchy)
         {
-            
-            if (index == currentConvo.voiceLines[voiceIndex].lineIndex + 1)
+            if (voiceIndex >= currentConvo.voiceLines.Length) 
             {
-                if (index <= currentConvo.voiceLines.Length)
+                if (index == currentConvo.voiceLines[voiceIndex].lineIndex + 1)
                 {
+
                     Debug.Log("Spiller Voiceline: " + currentConvo.voiceLines[voiceIndex].voiceClip);
                     SoundManager.Instance.PlaySound2D(currentConvo.voiceLines[voiceIndex].voiceClip);
                     voiceIndex++;
                 }
-
             }
+
 
         }
 
