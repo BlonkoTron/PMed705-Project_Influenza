@@ -13,29 +13,32 @@ public class dataEntry
 }
 public class EndingStats : MonoBehaviour
 {
-
-
+    public static EndingStats instance;
     private readonly Queue<string> pending = new Queue<string>();
     private Coroutine typing;
     [SerializeField] private TMP_Text textField;
-    public List<dataEntry> dataEntries;
+    private List<dataEntry> dataEntries;
 
- 
-    public void OnEnable()
+    private void Awake()
     {
-        
-    }
+        if (instance == null) instance = this;
 
-    private void AddData()
-    {
+        gameObject.SetActive(false);
 
     }
-
-    private void AddToLog(string message)
+    public void AddData()
     {
+        dataEntries = GameManager.instance.savedDataEntries;
+        AddToLog();
+    }
+
+    private void AddToLog()
+    {
+        string message = string.Empty;
+
         foreach (var entry in dataEntries) 
         {
-            message += $"\n# {entry.name}: {entry.data}\n";
+            message += $"\n# {entry.name}: {entry.data}";
         }
 
         pending.Enqueue(message);

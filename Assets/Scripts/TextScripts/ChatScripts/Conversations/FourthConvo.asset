@@ -20,3 +20,6 @@ MonoBehaviour:
     in this job haha. Digital it is!
   SaveAnswerOnQuestion: 1
   answerType: 3
+  answerLabel: Cat or Dog Person
+  hasVoice: 0
+  voiceLines: []

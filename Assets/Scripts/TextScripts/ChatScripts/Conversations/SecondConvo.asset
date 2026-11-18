@@ -20,3 +20,6 @@ MonoBehaviour:
   - Oh, sorry! Looks like the first real task is coming up, good luck!
   SaveAnswerOnQuestion: 2
   answerType: 1
+  answerLabel: Age
+  hasVoice: 0
+  voiceLines: []

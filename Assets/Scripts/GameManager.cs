@@ -83,7 +83,22 @@ public class GameManager : MonoBehaviour
     }
     private void EndGameSeqMethod()
     {
+
+        CreateEntry($"{TaskManager.instance.amountOfCorrectLogs}/6","Correctly Completed Tasks");
+
+
         ChangeToVideo.Invoke();
+    }
+
+    public void CreateEntry(string answer, string catName)
+    {
+        dataEntry newEntry = new dataEntry();
+
+        newEntry.name = catName;
+        newEntry.data = answer;
+
+        savedDataEntries.Add(newEntry);
+
     }
 
 }

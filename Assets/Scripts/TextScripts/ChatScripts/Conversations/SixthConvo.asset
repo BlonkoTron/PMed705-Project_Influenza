@@ -18,6 +18,7 @@ MonoBehaviour:
   - ...
   SaveAnswerOnQuestion: 2
   answerType: 0
+  answerLabel: Where you grew up
   hasVoice: 1
   voiceLines:
   - lineIndex: 0

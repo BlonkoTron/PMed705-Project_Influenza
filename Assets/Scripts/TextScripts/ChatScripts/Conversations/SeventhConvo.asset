@@ -17,6 +17,7 @@ MonoBehaviour:
   - ...
   SaveAnswerOnQuestion: 1
   answerType: 0
+  answerLabel: Used Transportation Method
   hasVoice: 1
   voiceLines:
   - lineIndex: 0

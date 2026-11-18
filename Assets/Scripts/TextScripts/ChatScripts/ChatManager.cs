@@ -255,8 +255,8 @@ private static readonly Dictionary<string, int> animalWords = new Dictionary<str
         if (currentConvo.SaveAnswerOnQuestion == index)
         {
             Debug.Log($"answer {text} has been added to log");
-            
-            GameManager.instance.savedPlayerAnswers.Add(text);
+
+            GameManager.instance.CreateEntry(text, currentConvo.answerLabel);
         }
 
         if (index <= npcLines.Length)
@@ -294,6 +294,7 @@ private static readonly Dictionary<string, int> animalWords = new Dictionary<str
 
     private void CommitAnswer()
     {
+
         switch (currentConvo.answerType)
         {
             case AnswerType.Number:
@@ -316,6 +317,9 @@ private static readonly Dictionary<string, int> animalWords = new Dictionary<str
         if (TryGetColor(cleanAnswer, out string colorName, out Color picked))
         {
             playerColor = picked;
+
+            GameManager.instance.CreateEntry(colorName, "Favorite Color");
+
             Debug.Log($"Player chose {colorName} ({picked})");
         }
     }
@@ -329,6 +333,8 @@ private static readonly Dictionary<string, int> animalWords = new Dictionary<str
         Debug.Log($"Player Chose: {cleanAnswer}");
 
         int choice = TryGetAnimalValue(cleanAnswer, out choice);
+
+        GameManager.instance.CreateEntry($"{cleanAnswer} Person", "Cat or Dog Person");
 
         switch (choice)
         {
@@ -441,5 +447,7 @@ private static readonly Dictionary<string, int> animalWords = new Dictionary<str
 
         RemoveNotification();
     }
+
+
 
 }

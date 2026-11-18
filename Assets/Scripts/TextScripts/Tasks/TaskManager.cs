@@ -47,7 +47,7 @@ public class TaskManager : MonoBehaviour
 
     private int taskTime;
     private int lastTaskTime;
-    private int amountOfCorrectLogs;
+    public int amountOfCorrectLogs;
 
     private Color baseTextColor;
 
