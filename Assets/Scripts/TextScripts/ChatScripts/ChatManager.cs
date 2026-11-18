@@ -24,8 +24,6 @@ public class ChatManager : MonoBehaviour
 
     [Header("Settings")]
     [SerializeField] private int startEventAfterConvo = 3;
-    [SerializeField] private int colorAnswerIndex = 3;
-    [SerializeField] private int animalAnswerIndex = 4;
     [SerializeField] private float delayTime = 0.05f;
     [SerializeField] private float waitTime = 1f;
     [SerializeField] private string npcName = "CoWorker - Kyle";
@@ -47,6 +45,7 @@ public class ChatManager : MonoBehaviour
     private bool busy;
     private bool convoStarted;
     private int soundCount;
+    private string lastSavedAnswer;
 
     private RectTransform viewport;
 
@@ -175,9 +174,13 @@ private static readonly Dictionary<string, int> animalWords = new Dictionary<str
             
             if (index == currentConvo.voiceLines[voiceIndex].lineIndex + 1)
             {
-                Debug.Log("Spiller Voiceline: " + currentConvo.voiceLines[voiceIndex].voiceClip);
-                SoundManager.Instance.PlaySound2D(currentConvo.voiceLines[voiceIndex].voiceClip);
-                voiceIndex++;
+                if (index <= currentConvo.voiceLines.Length)
+                {
+                    Debug.Log("Spiller Voiceline: " + currentConvo.voiceLines[voiceIndex].voiceClip);
+                    SoundManager.Instance.PlaySound2D(currentConvo.voiceLines[voiceIndex].voiceClip);
+                    voiceIndex++;
+                }
+
             }
 
         }
@@ -255,8 +258,8 @@ private static readonly Dictionary<string, int> animalWords = new Dictionary<str
         if (currentConvo.SaveAnswerOnQuestion == index)
         {
             Debug.Log($"answer {text} has been added to log");
-
-            GameManager.instance.CreateEntry(text, currentConvo.answerLabel);
+            CommitAnswer(text);
+            
         }
 
         if (index <= npcLines.Length)
@@ -288,22 +291,23 @@ private static readonly Dictionary<string, int> animalWords = new Dictionary<str
             RandomEventManager.instance.eventsEnabled = true;
         }
 
-        CommitAnswer();
+        
         GameManager.instance.ChangeState(GameState.Task);
     }
 
-    private void CommitAnswer()
+    private void CommitAnswer(string text)
     {
 
         switch (currentConvo.answerType)
         {
-            case AnswerType.Number:
-                break;
             case AnswerType.Color:
-                ColorCheck(GameManager.instance.savedPlayerAnswers[colorAnswerIndex]);
+                ColorCheck(text);
                 break;
             case AnswerType.Animal:
-                AnimalCheck(GameManager.instance.savedPlayerAnswers[animalAnswerIndex]);
+                AnimalCheck(text);
+                break;
+            default:
+                GameManager.instance.CreateEntry(text, currentConvo.answerLabel);
                 break;
         }
     }

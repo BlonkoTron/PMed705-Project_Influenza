@@ -137,7 +137,10 @@ public class StartScreenController : MonoBehaviour
         // All fields are filled: hide error and continue
         registrationErrorMessage.gameObject.SetActive(false);
 
-       ChatManager.instance.playerName = nameInput.text;
+        ChatManager.instance.playerName = nameInput.text;
+
+        GameManager.instance.CreateEntry($"{nameInput.text} {surnameInput.text}","Name");
+        GameManager.instance.CreateEntry($"{dayInput.text}/{monthInput.text}/{yearInput.text}","Birthday");
 
         registrationScreen.SetActive(false);
         termsScreen.SetActive(true);

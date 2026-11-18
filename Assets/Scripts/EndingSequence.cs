@@ -60,7 +60,7 @@ public class EndingSequence : MonoBehaviour
         {
             onTimerFinished?.Invoke();
 
-            EndingStats.instance.AddData();
+            if(EndingStats.instance!=null) EndingStats.instance.AddData();
 
             if (loop) Elapsed = 0f;
             else IsRunning = false;

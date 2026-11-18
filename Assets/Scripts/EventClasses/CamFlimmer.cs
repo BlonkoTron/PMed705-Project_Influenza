@@ -16,6 +16,10 @@ public class CamFlimmer : MonoBehaviour
         StartCoroutine(Flimmer());
     }
 
+    private void OnDisable()
+    {
+        StopCoroutine(Flimmer());
+    }
 
     private IEnumerator Flimmer()
     {
