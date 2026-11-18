@@ -33,6 +33,7 @@ public class ChatManager : MonoBehaviour
     public string playerName = "You";
     [SerializeField] private Color playerColor = new Color(0.3f, 1f, 0.4f);
     [SerializeField] private Color systemColor = new Color(1f, 1f, 1f);
+    [SerializeField] private int soundDelay = 3;
 
     [Header("NPC conversations (in order plz)")]
     [SerializeField] private Conversation[] npcConversations;
@@ -45,6 +46,7 @@ public class ChatManager : MonoBehaviour
     private int voiceIndex;
     private bool busy;
     private bool convoStarted;
+    private int soundCount;
 
     private RectTransform viewport;
 
@@ -60,9 +62,10 @@ private static readonly Dictionary<string, Color> colorWords = new Dictionary<st
     { "orange", new Color(1f, 0.5f, 0f) },
     { "purple", new Color(0.6f, 0.2f, 0.8f) },
     { "white", Color.white },
-    { "black", Color.black },
+    { "black", new Color(0.25f, 0.25f, 0.25f) },
     { "grey", Color.grey },
     { "gray", Color.gray },
+    { "pink", Color.pink }
 };
 
 private static readonly Dictionary<string, int> animalWords = new Dictionary<string, int>(StringComparer.OrdinalIgnoreCase)
@@ -160,20 +163,20 @@ private static readonly Dictionary<string, int> animalWords = new Dictionary<str
 
         string hex = ColorUtility.ToHtmlStringRGB(npcColor);
 
-        AppendLine($"<color=#{hex}># {npcName}: \n ");
+        AppendLine($"\n<color=#{hex}># {npcName}:\n ");
 
         SoundManager.Instance.PlaySound2D("Notification");
 
         if (currentConvo.hasVoice && chatWindow.activeInHierarchy)
         {
-            if (voiceIndex <= currentConvo.voiceLines.Length - 1)
+            Debug.Log(currentConvo.voiceLines[voiceIndex].lineIndex + " compared to " + index);
+            if (index == currentConvo.voiceLines[voiceIndex].lineIndex - 1)
             {
-                if (index == currentConvo.voiceLines[voiceIndex].lineIndex - 1)
-                {
-                    SoundManager.Instance.PlaySound2D(currentConvo.voiceLines[voiceIndex].voiceClip);
-                    voiceIndex++;
-                }
+                Debug.Log("Spiller Voiceline: " + currentConvo.voiceLines[voiceIndex].voiceClip);
+                SoundManager.Instance.PlaySound2D(currentConvo.voiceLines[voiceIndex].voiceClip);
+                voiceIndex++;
             }
+
         }
 
         foreach (char c in line)
@@ -187,11 +190,15 @@ private static readonly Dictionary<string, int> animalWords = new Dictionary<str
                 continue;
             }
 
-            if (chatWindow.activeInHierarchy)
+            if (chatWindow.activeInHierarchy && soundCount <= 0)
             {
                 SoundManager.Instance.PlaySound2D("Text");
+                soundCount = soundDelay;
             }
-            
+            else
+            {
+                soundCount--;
+            }
 
             logText.text += c;
             StartCoroutine(RefreshAndScroll());
@@ -226,6 +233,16 @@ private static readonly Dictionary<string, int> animalWords = new Dictionary<str
         AppendLine($"\n<color=#{hex}># {playerName}:\n");
         foreach (char c in text)
         {
+            if (chatWindow.activeInHierarchy && soundCount <= 0)
+            {
+                SoundManager.Instance.PlaySound2D("Text");
+                soundCount = soundDelay;
+            }
+            else
+            {
+                soundCount--;
+            }
+
             logText.text += c;
             StartCoroutine(RefreshAndScroll());
             yield return wait;
@@ -297,42 +314,6 @@ private static readonly Dictionary<string, int> animalWords = new Dictionary<str
         {
             playerColor = picked;
             Debug.Log($"Player chose {colorName} ({picked})");
-
-            /*
-            switch (colorName)
-            {
-                case "red":
-                    
-                    break;
-                case "green":
-                    
-                    break;
-                case "blue":
-
-                    break;
-                case "yellow":
-
-                    break;
-                case "orange":
-
-                    break;
-                case "purple":
-
-                    break;
-                case "black":
-
-                    break;
-                case "white":
-
-                    break;
-                case "grey":
-
-                    break;
-                case "gray":
-                    break;
-
-            }
-            */
         }
     }
 
@@ -427,31 +408,33 @@ private static readonly Dictionary<string, int> animalWords = new Dictionary<str
         }
     }
 
+    public void CloseChat()
+    {
+        chatWindow.SetActive(false);
+    }
+
     public void RemoveNotification()
     {
-        if (notificationObject.activeInHierarchy) 
-        {
-            notificationObject.SetActive(false);
-        }
+        if (notificationObject.activeInHierarchy) notificationObject.SetActive(false);
     }
     public void OpenChat()
     {
-        chatWindow.SetActive(true);
+
+        TaskManager.instance.CloseTaskWindow();
 
         StartCoroutine(RefreshAndScroll());
 
         if (currentConvo.hasVoice && chatWindow.activeInHierarchy)
         {
-            if (voiceIndex <= currentConvo.voiceLines.Length - 1)
+            Debug.Log(currentConvo.voiceLines[voiceIndex].lineIndex + " compared to " + index);
+            if (index == currentConvo.voiceLines[voiceIndex].lineIndex - 1)
             {
-                if (index == currentConvo.voiceLines[voiceIndex].lineIndex - 1)
-                {
-                    SoundManager.Instance.PlaySound2D(currentConvo.voiceLines[voiceIndex].voiceClip);
-                    voiceIndex++;
-                }
+                Debug.Log("Spiller Voiceline: " + currentConvo.voiceLines[voiceIndex].voiceClip);
+                SoundManager.Instance.PlaySound2D(currentConvo.voiceLines[voiceIndex].voiceClip);
+                voiceIndex++;
             }
+            
         }
-
 
         RemoveNotification();
     }

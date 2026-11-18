@@ -8,38 +8,27 @@ public enum GameState
     Task,
     Chat,
 }
-
-public enum EventType 
-{ 
-    test,
-}
-
 public class GameManager : MonoBehaviour
 {
+    [Header("Debug")]
+    [SerializeField] private bool EndGame;
+
     public static GameManager instance;
-
-    private GameState currentState;
-
-    private List<EventType> eventPool;
 
     public UnityEvent OnGameStart;
     public UnityEvent StateChange_Chat;
     public UnityEvent StateChange_Task;
     public UnityEvent ChangeToRoomCam;
     public UnityEvent ChangeToVideo;
-
+    public UnityEvent EndGameSequence;
 
     public UnityEvent LookAtCam;
     public UnityEvent LookAtTerminal;
 
     public List<string> savedPlayerAnswers;
 
-    private bool firstTaskDone;
-
-
     public int numberOfSwitchingScreens;
 
-    [SerializeField] private bool Start;
 
     private void Awake()
     {
@@ -51,17 +40,18 @@ public class GameManager : MonoBehaviour
         {
             Destroy(this);
         }
-    }
 
+        EndGameSequence.AddListener(EndGameSeqMethod);
+
+    }
     private void Update()
     {
-        if (Start)
+        if (EndGame)
         {
-            Start = false;
-            StartGame();
+            EndGame = false;
+            EndGameSequence.Invoke();
         }
     }
-
     public void StartGame()
     {
         OnGameStart.Invoke();
@@ -70,8 +60,6 @@ public class GameManager : MonoBehaviour
 
     public void ChangeState(GameState state) 
     {
-        currentState = state;
-
         switch (state)
         {
             case GameState.Chat:
@@ -87,18 +75,13 @@ public class GameManager : MonoBehaviour
         Debug.Log($"Changing Gamestate to {state}");
     }
 
-    private void PickAnEvent()
+    private void OnDisable()
     {
-        EventType randomEvent = eventPool[Random.Range( 0, eventPool.Count )];
-
-        switch (randomEvent) 
-        {
-            case EventType.test:
-                //This shit sucks :D
-                    break;
-                
-        }
-
+        EndGameSequence.RemoveAllListeners();
+    }
+    private void EndGameSeqMethod()
+    {
+        ChangeToVideo.Invoke();
     }
 
 }

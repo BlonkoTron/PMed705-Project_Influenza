@@ -9,6 +9,9 @@ using UnityEngine.UI;
 
 public class TaskManager : MonoBehaviour
 {
+
+    static public TaskManager instance;
+
     [Header("TaskVariables")]
     [SerializeField] private List<TaskData> tasks;
     [SerializeField] private TaskData currentTask;
@@ -25,6 +28,10 @@ public class TaskManager : MonoBehaviour
     [SerializeField] private ScrollRect scrollRect;
     [SerializeField] private GameObject notificationObject;
     [SerializeField] private GameObject taskWindow;
+
+    [Header("Cams")]
+    [SerializeField] private GameObject mainCams;
+    [SerializeField] private GameObject roomCams;
 
     [Header("NPC Bubbles (Music Genre Task)")]
     [Tooltip("Optional bubble prefab (e.g. a world-space Canvas with a TMP text). Empty = a simple dark box with white text.")]
@@ -56,11 +63,22 @@ public class TaskManager : MonoBehaviour
     private Animator animator;
     private bool hasPlayedVoice;
 
-    private void OnEnable() => answerText.onSubmit.AddListener(SubmitAnswer);
-    private void OnDisable() => answerText.onSubmit.RemoveListener(SubmitAnswer);
+    private bool StartEnd;
+    private void OnEnable() 
+    {
+        answerText.onSubmit.AddListener(SubmitAnswer);
+        if (GameManager.instance != null) GameManager.instance.ChangeToRoomCam.AddListener(SwitchCams);
+    } 
+    private void OnDisable() 
+    { 
+        answerText.onSubmit.RemoveListener(SubmitAnswer);
+        if (GameManager.instance != null) GameManager.instance.ChangeToRoomCam.RemoveListener(SwitchCams);
+    }
 
     private void Awake()
     {
+        if (instance == null) instance = this;
+   
         viewport = scrollRect.viewport != null ? scrollRect.viewport : (RectTransform)scrollRect.transform;
         scrollRect.horizontal = false;
         scrollRect.movementType = ScrollRect.MovementType.Clamped;
@@ -69,9 +87,10 @@ public class TaskManager : MonoBehaviour
 
     private void Start()
     {
-
+        StartEnd = false;
         animator = GetComponent<Animator>();
         GameManager.instance.StateChange_Task.AddListener(UpdateTask);
+        if (GameManager.instance != null) GameManager.instance.ChangeToRoomCam.AddListener(SwitchCams);
 
         baseTextColor = logText.color;
         taskText.text = "No Current Tasks";
@@ -133,6 +152,15 @@ public class TaskManager : MonoBehaviour
         taskNumber++;
 
         CheckForUpgrade(taskNumber);
+
+        if (taskWindow.activeInHierarchy) 
+        {
+            if (StartEnd)
+            {
+                GameManager.instance.EndGameSequence.Invoke();
+                StartEnd = false;
+            }
+        }
 
         StartCoroutine(TaskTimer());
     }
@@ -200,7 +228,7 @@ public class TaskManager : MonoBehaviour
                 string hex = ColorUtility.ToHtmlStringRGB(baseTextColor);
                 AppendLine($"<color=#{hex}>");
 
-                AddToLog("There are no current Tasks - Please Wait");
+                AddToLog("\n# There are no current Tasks - Please Wait");
             }
 
         }
@@ -255,12 +283,13 @@ public class TaskManager : MonoBehaviour
         if (index == camUpgradeIndex)
         {
             Debug.Log("switchTheCamsToHomeCams");
+            GameManager.instance.ChangeToRoomCam.Invoke();
             SoundManager.Instance.PlaySound2D("SystemUpgrade");
         }
 
         if (index == taskTotal)
         {
-            GameManager.instance.ChangeToVideo.Invoke();
+            StartEnd = true;
         }
 
     }
@@ -276,7 +305,7 @@ public class TaskManager : MonoBehaviour
             foreach (char c in message)
             {
                 logText.text += c;
-                SoundManager.Instance.PlaySound2D("Text");
+               //SoundManager.Instance.PlaySound2D("Text");
                 yield return wait;
             }
         }
@@ -422,6 +451,9 @@ public class TaskManager : MonoBehaviour
 
    private void CreateNotification()
     {
+
+        SoundManager.Instance.PlaySound2D("TaskNotification");
+
         if (taskWindow.activeInHierarchy) return;
 
         notificationObject.SetActive(true);
@@ -429,6 +461,8 @@ public class TaskManager : MonoBehaviour
 
     public void RemoveNotification()
     {
+        ChatManager.instance.CloseChat();
+
         notificationObject.SetActive(false);
     }
 
@@ -442,6 +476,28 @@ public class TaskManager : MonoBehaviour
                 SoundManager.Instance.PlaySound2D(currentTask.taskVoiceLine);
             }
         }
+
+        if (StartEnd)
+        {
+            GameManager.instance.EndGameSequence.Invoke();
+            StartEnd = false;
+        }
+
+    }
+
+    private void SwitchCams()
+    {
+        mainCams.SetActive(false);
+        roomCams.SetActive(true);
+    }
+    public void CloseTaskWindow()
+    {
+        if (taskWindow.activeInHierarchy) taskWindow.SetActive(false);
+    }
+
+    public void EndingTyping(string text)
+    {
+        AddToLog(text);
     }
 
 }

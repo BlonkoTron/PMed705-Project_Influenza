@@ -99,6 +99,7 @@ public class StartScreenController : MonoBehaviour
             }
             else
             {
+                SoundManager.Instance.StopPlaying();
                 rulesScreen.SetActive(false);
                 registrationScreen.SetActive(true);
 
