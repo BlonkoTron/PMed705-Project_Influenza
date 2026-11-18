@@ -171,7 +171,7 @@ private static readonly Dictionary<string, int> animalWords = new Dictionary<str
 
         if (currentConvo.hasVoice && chatWindow.activeInHierarchy)
         {
-            if (voiceIndex >= currentConvo.voiceLines.Length) 
+            if (voiceIndex < currentConvo.voiceLines.Length) 
             {
                 if (index == currentConvo.voiceLines[voiceIndex].lineIndex + 1)
                 {
