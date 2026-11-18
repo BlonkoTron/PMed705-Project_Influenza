@@ -65,7 +65,10 @@ private static readonly Dictionary<string, Color> colorWords = new Dictionary<st
     { "black", new Color(0.25f, 0.25f, 0.25f) },
     { "grey", Color.grey },
     { "gray", Color.gray },
-    { "pink", Color.pink }
+    { "pink", Color.pink },
+    { "brown", Color.brown },
+    { "beige", Color.beige },
+    
 };
 
 private static readonly Dictionary<string, int> animalWords = new Dictionary<string, int>(StringComparer.OrdinalIgnoreCase)
@@ -170,7 +173,7 @@ private static readonly Dictionary<string, int> animalWords = new Dictionary<str
         if (currentConvo.hasVoice && chatWindow.activeInHierarchy)
         {
             
-            if (index == currentConvo.voiceLines[voiceIndex].lineIndex)
+            if (index == currentConvo.voiceLines[voiceIndex].lineIndex + 1)
             {
                 Debug.Log("Spiller Voiceline: " + currentConvo.voiceLines[voiceIndex].voiceClip);
                 SoundManager.Instance.PlaySound2D(currentConvo.voiceLines[voiceIndex].voiceClip);
@@ -426,14 +429,14 @@ private static readonly Dictionary<string, int> animalWords = new Dictionary<str
 
         if (currentConvo.hasVoice && chatWindow.activeInHierarchy)
         {
-            Debug.Log(currentConvo.voiceLines[voiceIndex].lineIndex + " compared to " + index);
-            if (index == currentConvo.voiceLines[voiceIndex].lineIndex - 1)
+
+            if (index == currentConvo.voiceLines[voiceIndex].lineIndex + 1)
             {
                 Debug.Log("Spiller Voiceline: " + currentConvo.voiceLines[voiceIndex].voiceClip);
                 SoundManager.Instance.PlaySound2D(currentConvo.voiceLines[voiceIndex].voiceClip);
                 voiceIndex++;
             }
-            
+
         }
 
         RemoveNotification();

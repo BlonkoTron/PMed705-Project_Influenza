@@ -27,6 +27,8 @@ public class GameManager : MonoBehaviour
 
     public List<string> savedPlayerAnswers;
 
+    public List<dataEntry> savedDataEntries;
+
     public int numberOfSwitchingScreens;
 
 

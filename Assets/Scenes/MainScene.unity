@@ -3032,11 +3032,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8058288887941347134, guid: 3f1673922771edb428c3e4645d8812a3, type: 3}
       propertyPath: delayTime
-      value: 0
+      value: 0.02
       objectReference: {fileID: 0}
     - target: {fileID: 8058288887941347134, guid: 3f1673922771edb428c3e4645d8812a3, type: 3}
       propertyPath: soundDelay
-      value: 6
+      value: 4
       objectReference: {fileID: 0}
     - target: {fileID: 8058288887941347134, guid: 3f1673922771edb428c3e4645d8812a3, type: 3}
       propertyPath: colorAnswerIndex
@@ -33398,6 +33398,9 @@ MonoBehaviour:
   - target: {fileID: 1607944641}
     enableAt: 20
     disableAt: 50
+  - target: {fileID: 288007468}
+    enableAt: -1
+    disableAt: 50
   - target: {fileID: 1576922883}
     enableAt: -1
     disableAt: 20
@@ -33437,15 +33440,6 @@ MonoBehaviour:
   - target: {fileID: 1711961624}
     enableAt: 10
     disableAt: 55
-  - target: {fileID: 1711961624}
-    enableAt: 55
-    disableAt: -1
-  - target: {fileID: 1711961624}
-    enableAt: 55
-    disableAt: -1
-  - target: {fileID: 288007468}
-    enableAt: -1
-    disableAt: 50
   hideTargetsUntilTimerStarts: 0
   useUnscaledTime: 0
   loop: 0
