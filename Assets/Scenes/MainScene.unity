@@ -3247,6 +3247,10 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 8058288887941347134, guid: 3f1673922771edb428c3e4645d8812a3, type: 3}
+      propertyPath: waitTime
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 8058288887941347134, guid: 3f1673922771edb428c3e4645d8812a3, type: 3}
       propertyPath: 'npcConversations.Array.data[0]'
       value: 
       objectReference: {fileID: 11400000, guid: 20690a6bd40e5475e9e4281b91697e6d, type: 2}
@@ -3270,6 +3274,10 @@ PrefabInstance:
       propertyPath: 'npcConversations.Array.data[5]'
       value: 
       objectReference: {fileID: 11400000, guid: c8761de6fbf3a7c4f9e43922ab6a4819, type: 2}
+    - target: {fileID: 8058288887941347134, guid: 3f1673922771edb428c3e4645d8812a3, type: 3}
+      propertyPath: 'npcConversations.Array.data[6]'
+      value: 
+      objectReference: {fileID: 11400000, guid: d1115393aae6ecf409dd0c529db67bac, type: 2}
     - target: {fileID: 8304005582528754071, guid: 3f1673922771edb428c3e4645d8812a3, type: 3}
       propertyPath: m_AnchoredPosition.y
       value: 0
