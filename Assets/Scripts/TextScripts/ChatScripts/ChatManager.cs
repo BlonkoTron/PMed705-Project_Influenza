@@ -169,8 +169,8 @@ private static readonly Dictionary<string, int> animalWords = new Dictionary<str
 
         if (currentConvo.hasVoice && chatWindow.activeInHierarchy)
         {
-            Debug.Log(currentConvo.voiceLines[voiceIndex].lineIndex + " compared to " + index);
-            if (index == currentConvo.voiceLines[voiceIndex].lineIndex - 1)
+            
+            if (index == currentConvo.voiceLines[voiceIndex].lineIndex)
             {
                 Debug.Log("Spiller Voiceline: " + currentConvo.voiceLines[voiceIndex].voiceClip);
                 SoundManager.Instance.PlaySound2D(currentConvo.voiceLines[voiceIndex].voiceClip);
