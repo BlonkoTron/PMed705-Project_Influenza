@@ -78,6 +78,7 @@ public class EndingSequence : MonoBehaviour
         ApplyState(0f);
 
         SoundManager.Instance.PlaySound2D("EventStatic");
+        SoundManager.Instance.PlaySound2D("SpookAmb");
 
         onTimerStarted?.Invoke();
     }
