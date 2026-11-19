@@ -337,7 +337,9 @@ private static readonly Dictionary<string, int> animalWords = new Dictionary<str
 
         int choice = TryGetAnimalValue(cleanAnswer, out choice);
 
-        GameManager.instance.CreateEntry($"{cleanAnswer} Person", "Cat or Dog Person");
+        string name = TryGetAnimalName(cleanAnswer, out int placeholder);
+
+        GameManager.instance.CreateEntry($"{name} Person", "Cat or Dog Person");
 
         switch (choice)
         {
@@ -374,6 +376,21 @@ private static readonly Dictionary<string, int> animalWords = new Dictionary<str
         value = -1;
         return -1;
 
+    }
+
+    private string TryGetAnimalName(string text, out int value)
+    {
+        foreach (string word in text.Split(' ', ',', '.', '!', '?'))
+        {
+            if (animalWords.TryGetValue(word, out value))
+            {
+                return word;
+            }
+        }
+
+        value = 1;
+
+        return "Undecided";
     }
 
     private bool TryGetColor(string text, out string colorName, out Color color)
