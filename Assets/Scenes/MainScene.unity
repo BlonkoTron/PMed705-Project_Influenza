@@ -3322,6 +3322,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 2069699573918744403, guid: 3f1673922771edb428c3e4645d8812a3, type: 3}
       insertIndex: -1
       addedObject: {fileID: 321974000}
+    - targetCorrespondingSourceObject: {fileID: 2069699573918744403, guid: 3f1673922771edb428c3e4645d8812a3, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 321974006}
   m_SourcePrefab: {fileID: 100100000, guid: 3f1673922771edb428c3e4645d8812a3, type: 3}
 --- !u!114 &233630882 stripped
 MonoBehaviour:
@@ -3878,6 +3881,20 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::EndingType
   text: 
   sound: {fileID: 8300000, guid: d43eb75020a8f9c48b397742c7b59272, type: 3}
+--- !u!114 &321974006
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 321973994}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cb21596dcbd0abf4198c9b54bcbb7be2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EndingType
+  text: 
+  sound: {fileID: 8300000, guid: 36a9cd09029fbc344b63a3a84fd2dd85, type: 3}
 --- !u!1 &327635294
 GameObject:
   m_ObjectHideFlags: 0
@@ -9799,7 +9816,7 @@ PrefabInstance:
     - target: {fileID: 1401301257042498527, guid: 0df6511bc3f6cb84bbcc62d89879d227, type: 3}
       propertyPath: 'soundEffects.Array.data[8].clips.Array.data[0]'
       value: 
-      objectReference: {fileID: 8300000, guid: 12c9e1c0236ee024484a0c82a8124fb4, type: 3}
+      objectReference: {fileID: 8300000, guid: ccff1c152fb9aed49ac0ddd8189d4927, type: 3}
     - target: {fileID: 2033803362594922046, guid: 0df6511bc3f6cb84bbcc62d89879d227, type: 3}
       propertyPath: 'cams.Array.data[0]'
       value: 
@@ -29236,10 +29253,30 @@ PrefabInstance:
       propertyPath: m_SizeDelta.y
       value: 9777.1
       objectReference: {fileID: 0}
+    - target: {fileID: 2212447159128616133, guid: 03c47c25846bf43ff95b7f567476c58e, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: -915
+      objectReference: {fileID: 0}
+    - target: {fileID: 2326820567521321847, guid: 03c47c25846bf43ff95b7f567476c58e, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: -271
+      objectReference: {fileID: 0}
     - target: {fileID: 2985693331838150007, guid: 03c47c25846bf43ff95b7f567476c58e, type: 3}
       propertyPath: m_Camera
       value: 
       objectReference: {fileID: 124172128}
+    - target: {fileID: 3130140335048615126, guid: 03c47c25846bf43ff95b7f567476c58e, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3130140335048615126, guid: 03c47c25846bf43ff95b7f567476c58e, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: 3130140335048615126, guid: 03c47c25846bf43ff95b7f567476c58e, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: -464
+      objectReference: {fileID: 0}
     - target: {fileID: 3315647053205704002, guid: 03c47c25846bf43ff95b7f567476c58e, type: 3}
       propertyPath: m_Layer
       value: 13
@@ -29545,7 +29582,8 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
-    m_RemovedGameObjects: []
+    m_RemovedGameObjects:
+    - {fileID: 5917850997700912585, guid: 03c47c25846bf43ff95b7f567476c58e, type: 3}
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 03c47c25846bf43ff95b7f567476c58e, type: 3}
