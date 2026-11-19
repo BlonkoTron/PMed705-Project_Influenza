@@ -1674,7 +1674,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6011165358351762914, guid: aaeb73a79d550d045a6f03bcefaac7b2, type: 3}
       propertyPath: m_IsActive
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 6361339229565723917, guid: aaeb73a79d550d045a6f03bcefaac7b2, type: 3}
       propertyPath: m_VolumeTrigger
