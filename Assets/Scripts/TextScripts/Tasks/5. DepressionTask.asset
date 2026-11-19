@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d1acd0a28b53e2646a2d15ccd57c68f5, type: 3}
   m_Name: 5. DepressionTask
   m_EditorClassIdentifier: Assembly-CSharp::TaskData
-  taskName: Dange of self-harm \nWhen we think no one is watching, we open up. Log
+  taskName: Danger of self-harm \nWhen we think no one is watching, we open up. Log
     how many people seem in danger of depression.
   taskAnswer: 1
   logOverride: your reward is due.
