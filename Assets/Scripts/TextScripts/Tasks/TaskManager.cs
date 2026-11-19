@@ -412,7 +412,7 @@ public class TaskManager : MonoBehaviour
         while (!hasDone) 
         {
             hasDone = true;
-            yield return new WaitForSeconds(3f);
+            yield return new WaitForSeconds(5f);
         }
         
         hasDone = false;

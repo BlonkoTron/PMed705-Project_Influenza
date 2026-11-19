@@ -6,8 +6,9 @@ public class EndingType : MonoBehaviour
     [SerializeField] private AudioClip sound;
     private void Start()
     {
-        TaskManager.instance.EndingTyping(text);
-        SoundManager.Instance.PlaySound2D(sound);
+        if (text != string.Empty) TaskManager.instance.EndingTyping(text);
+
+        if (sound != null) SoundManager.Instance.PlaySound2D(sound);
     }
 
 }

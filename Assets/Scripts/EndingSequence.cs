@@ -35,7 +35,7 @@ public class EndingSequence : MonoBehaviour
 
     private void OnEnable()
     {
-        if (GameManager.instance != null) GameManager.instance.EndGameSequence.AddListener(StartTimer);
+        //if (GameManager.instance != null) GameManager.instance.EndGameSequence.AddListener(StartTimer);
 
     }
 
@@ -47,6 +47,11 @@ public class EndingSequence : MonoBehaviour
     {
         totalDuration = CalculateDuration();
         if (hideTargetsUntilTimerStarts) ApplyState(0f, forceOffBeforeStart: true);
+    }
+
+    private void Start()
+    {
+        if (GameManager.instance != null) GameManager.instance.EndGameSequence.AddListener(StartTimer);
     }
 
     private void Update()
