@@ -1482,7 +1482,7 @@ PrefabInstance:
       objectReference: {fileID: 212179299}
     - target: {fileID: 661576034264062372, guid: aaeb73a79d550d045a6f03bcefaac7b2, type: 3}
       propertyPath: m_VolumeLayerMask.m_Bits
-      value: 1
+      value: 32769
       objectReference: {fileID: 0}
     - target: {fileID: 1130532332329043696, guid: aaeb73a79d550d045a6f03bcefaac7b2, type: 3}
       propertyPath: m_VolumeTrigger
@@ -1548,10 +1548,18 @@ PrefabInstance:
       propertyPath: m_VolumeTrigger
       value: 
       objectReference: {fileID: 212179299}
+    - target: {fileID: 2190021591930707364, guid: aaeb73a79d550d045a6f03bcefaac7b2, type: 3}
+      propertyPath: m_VolumeLayerMask.m_Bits
+      value: 32769
+      objectReference: {fileID: 0}
     - target: {fileID: 2313056953023877950, guid: aaeb73a79d550d045a6f03bcefaac7b2, type: 3}
       propertyPath: m_VolumeTrigger
       value: 
       objectReference: {fileID: 212179299}
+    - target: {fileID: 2313056953023877950, guid: aaeb73a79d550d045a6f03bcefaac7b2, type: 3}
+      propertyPath: m_VolumeLayerMask.m_Bits
+      value: 32769
+      objectReference: {fileID: 0}
     - target: {fileID: 2707007365929008941, guid: aaeb73a79d550d045a6f03bcefaac7b2, type: 3}
       propertyPath: m_LocalPosition.x
       value: -5.62
@@ -1596,9 +1604,13 @@ PrefabInstance:
       propertyPath: m_VolumeTrigger
       value: 
       objectReference: {fileID: 1716966381}
-    - target: {fileID: 3348555950203209798, guid: aaeb73a79d550d045a6f03bcefaac7b2, type: 3}
+    - target: {fileID: 2922217520852130110, guid: aaeb73a79d550d045a6f03bcefaac7b2, type: 3}
       propertyPath: m_IsActive
       value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3348555950203209798, guid: aaeb73a79d550d045a6f03bcefaac7b2, type: 3}
+      propertyPath: m_IsActive
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 3833450926577160606, guid: aaeb73a79d550d045a6f03bcefaac7b2, type: 3}
       propertyPath: m_IsActive
@@ -1608,6 +1620,10 @@ PrefabInstance:
       propertyPath: m_VolumeTrigger
       value: 
       objectReference: {fileID: 212179299}
+    - target: {fileID: 4114185748817838556, guid: aaeb73a79d550d045a6f03bcefaac7b2, type: 3}
+      propertyPath: m_VolumeLayerMask.m_Bits
+      value: 32769
+      objectReference: {fileID: 0}
     - target: {fileID: 4933827457027871105, guid: aaeb73a79d550d045a6f03bcefaac7b2, type: 3}
       propertyPath: m_VolumeTrigger
       value: 
@@ -1664,6 +1680,10 @@ PrefabInstance:
       propertyPath: m_VolumeTrigger
       value: 
       objectReference: {fileID: 212179299}
+    - target: {fileID: 6361339229565723917, guid: aaeb73a79d550d045a6f03bcefaac7b2, type: 3}
+      propertyPath: m_VolumeLayerMask.m_Bits
+      value: 32769
+      objectReference: {fileID: 0}
     - target: {fileID: 6398106486858192485, guid: aaeb73a79d550d045a6f03bcefaac7b2, type: 3}
       propertyPath: loopVideos
       value: 0
@@ -1724,6 +1744,10 @@ PrefabInstance:
       propertyPath: m_VolumeTrigger
       value: 
       objectReference: {fileID: 212179299}
+    - target: {fileID: 6592541752679160570, guid: aaeb73a79d550d045a6f03bcefaac7b2, type: 3}
+      propertyPath: m_VolumeLayerMask.m_Bits
+      value: 32769
+      objectReference: {fileID: 0}
     - target: {fileID: 6994642398621437650, guid: aaeb73a79d550d045a6f03bcefaac7b2, type: 3}
       propertyPath: m_VolumeTrigger
       value: 
@@ -1768,6 +1792,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 85.8
       objectReference: {fileID: 0}
+    - target: {fileID: 7491297714271075940, guid: aaeb73a79d550d045a6f03bcefaac7b2, type: 3}
+      propertyPath: m_VolumeTrigger
+      value: 
+      objectReference: {fileID: 451725322}
     - target: {fileID: 7678259629331389116, guid: aaeb73a79d550d045a6f03bcefaac7b2, type: 3}
       propertyPath: m_IsActive
       value: 0
@@ -3077,7 +3105,7 @@ GameObject:
   m_Component:
   - component: {fileID: 212179299}
   - component: {fileID: 212179300}
-  m_Layer: 0
+  m_Layer: 15
   m_Name: CamVolume
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -10920,7 +10948,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3971572368017935202, guid: 0df6511bc3f6cb84bbcc62d89879d227, type: 3}
       propertyPath: entries.Array.size
-      value: 18
+      value: 17
       objectReference: {fileID: 0}
     - target: {fileID: 3971572368017935202, guid: 0df6511bc3f6cb84bbcc62d89879d227, type: 3}
       propertyPath: entries.Array.data[0].target
