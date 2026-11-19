@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::TaskData
   taskName: Dange of self-harm \nWhen we think no one is watching, we open up. Log
     how many people seem in danger of depression.
-  taskAnswer: 0
+  taskAnswer: 1
   logOverride: your reward is due.
   taskVoiceLine: {fileID: 8300000, guid: eff5ae85502e32e4baf0cf8ed7c7d7be, type: 3}
   logOverrideVoice: {fileID: 8300000, guid: 9924bcb3c0cf6174fba61c7dc8592a1a, type: 3}
