@@ -1,4 +1,6 @@
+using MathNet.Numerics;
 using System.Collections.Generic;
+using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.Events;
 
@@ -83,9 +85,11 @@ public class GameManager : MonoBehaviour
     }
     private void EndGameSeqMethod()
     {
+        int timeLooked = Mathf.RoundToInt(LookAwayDetector.Instance.timeSpentLooking);
+
+        CreateEntry($"{timeLooked} Seconds", "Time Spent Looking at Cameras");
 
         CreateEntry($"{TaskManager.instance.amountOfCorrectLogs}/6","Correctly Completed Tasks");
-
 
         ChangeToVideo.Invoke();
     }
