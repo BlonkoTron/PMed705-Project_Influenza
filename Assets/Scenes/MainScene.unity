@@ -9890,15 +9890,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3971572368017935202, guid: 0df6511bc3f6cb84bbcc62d89879d227, type: 3}
       propertyPath: entries.Array.data[3].disableAt
-      value: 3
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 3971572368017935202, guid: 0df6511bc3f6cb84bbcc62d89879d227, type: 3}
       propertyPath: entries.Array.data[4].disableAt
-      value: 2
+      value: 0.2
       objectReference: {fileID: 0}
     - target: {fileID: 3971572368017935202, guid: 0df6511bc3f6cb84bbcc62d89879d227, type: 3}
       propertyPath: entries.Array.data[5].disableAt
-      value: 1
+      value: 0.4
       objectReference: {fileID: 0}
     - target: {fileID: 3971572368017935202, guid: 0df6511bc3f6cb84bbcc62d89879d227, type: 3}
       propertyPath: entries.Array.data[6].disableAt

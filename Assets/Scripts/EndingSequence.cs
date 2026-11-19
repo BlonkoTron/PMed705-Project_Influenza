@@ -76,6 +76,9 @@ public class EndingSequence : MonoBehaviour
         Elapsed = 0f;
         IsRunning = true;
         ApplyState(0f);
+
+        SoundManager.Instance.PlaySound2D("EventStatic");
+
         onTimerStarted?.Invoke();
     }
     public void PauseTimer() => IsRunning = false;
