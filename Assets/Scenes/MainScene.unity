@@ -1479,29 +1479,33 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 6398106486858192485, guid: aaeb73a79d550d045a6f03bcefaac7b2, type: 3}
+      propertyPath: loopVideos
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6398106486858192485, guid: aaeb73a79d550d045a6f03bcefaac7b2, type: 3}
       propertyPath: 'videos.Array.data[0]'
       value: 
-      objectReference: {fileID: 32900000, guid: bec826ffa150785489de41bf0a9e36a2, type: 3}
+      objectReference: {fileID: 32900000, guid: ea3a3dc642538c04fb28621e68b42188, type: 3}
     - target: {fileID: 6398106486858192485, guid: aaeb73a79d550d045a6f03bcefaac7b2, type: 3}
       propertyPath: 'videos.Array.data[1]'
       value: 
-      objectReference: {fileID: 32900000, guid: 9e3942f39c9cc52488f882b07488993d, type: 3}
+      objectReference: {fileID: 32900000, guid: bd58e95d672e49247972b8db9cdb9c20, type: 3}
     - target: {fileID: 6398106486858192485, guid: aaeb73a79d550d045a6f03bcefaac7b2, type: 3}
       propertyPath: 'videos.Array.data[2]'
       value: 
-      objectReference: {fileID: 32900000, guid: 1980b322bfd160e419ceb7325e676f76, type: 3}
+      objectReference: {fileID: 32900000, guid: d98189d2c8920cd4f98dd1ccf0d5dd1c, type: 3}
     - target: {fileID: 6398106486858192485, guid: aaeb73a79d550d045a6f03bcefaac7b2, type: 3}
       propertyPath: 'videos.Array.data[3]'
       value: 
-      objectReference: {fileID: 32900000, guid: f92417a56c4d5b54d938289271379f01, type: 3}
+      objectReference: {fileID: 32900000, guid: 681d612e524eb12468a31c61fe0b5d19, type: 3}
     - target: {fileID: 6398106486858192485, guid: aaeb73a79d550d045a6f03bcefaac7b2, type: 3}
       propertyPath: 'videos.Array.data[4]'
       value: 
-      objectReference: {fileID: 32900000, guid: 90e6bf074e1aa3543bb97bf972bfc679, type: 3}
+      objectReference: {fileID: 32900000, guid: 0a8ec93a659eea142a748990969cf97b, type: 3}
     - target: {fileID: 6398106486858192485, guid: aaeb73a79d550d045a6f03bcefaac7b2, type: 3}
       propertyPath: 'videos.Array.data[5]'
       value: 
-      objectReference: {fileID: 32900000, guid: c7e2f0e94d93daf4a8c774470920427c, type: 3}
+      objectReference: {fileID: 32900000, guid: 266a598907ec10248b8a496d1de0fcfb, type: 3}
     - target: {fileID: 6398106486858192485, guid: aaeb73a79d550d045a6f03bcefaac7b2, type: 3}
       propertyPath: switchBackOnOtherScreen
       value: 0
