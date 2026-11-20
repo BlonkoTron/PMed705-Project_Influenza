@@ -1674,7 +1674,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6011165358351762914, guid: aaeb73a79d550d045a6f03bcefaac7b2, type: 3}
       propertyPath: m_IsActive
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 6361339229565723917, guid: aaeb73a79d550d045a6f03bcefaac7b2, type: 3}
       propertyPath: m_VolumeTrigger
@@ -10948,7 +10948,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3971572368017935202, guid: 0df6511bc3f6cb84bbcc62d89879d227, type: 3}
       propertyPath: entries.Array.size
-      value: 17
+      value: 18
       objectReference: {fileID: 0}
     - target: {fileID: 3971572368017935202, guid: 0df6511bc3f6cb84bbcc62d89879d227, type: 3}
       propertyPath: entries.Array.data[0].target
@@ -10989,7 +10989,7 @@ PrefabInstance:
     - target: {fileID: 3971572368017935202, guid: 0df6511bc3f6cb84bbcc62d89879d227, type: 3}
       propertyPath: entries.Array.data[17].target
       value: 
-      objectReference: {fileID: 1108954259}
+      objectReference: {fileID: 1028129775}
     - target: {fileID: 3971572368017935202, guid: 0df6511bc3f6cb84bbcc62d89879d227, type: 3}
       propertyPath: entries.Array.data[7].enableAt
       value: 31
@@ -11076,7 +11076,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3971572368017935202, guid: 0df6511bc3f6cb84bbcc62d89879d227, type: 3}
       propertyPath: entries.Array.data[17].disableAt
-      value: 20
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 4549959351737699978, guid: 0df6511bc3f6cb84bbcc62d89879d227, type: 3}
       propertyPath: 'cams.Array.data[0]'
@@ -18715,6 +18715,11 @@ PrefabInstance:
 --- !u!4 &1028129774 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 7300945741836276948, guid: 2ea1479cf64911f48af189fb28f30c93, type: 3}
+  m_PrefabInstance: {fileID: 1028129773}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &1028129775 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 8576677888660467912, guid: 2ea1479cf64911f48af189fb28f30c93, type: 3}
   m_PrefabInstance: {fileID: 1028129773}
   m_PrefabAsset: {fileID: 0}
 --- !u!1 &1034268295
