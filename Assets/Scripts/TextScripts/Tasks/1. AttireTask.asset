@@ -14,8 +14,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::TaskData
   taskName: Flagged Attire\n Colors can predict action.\n Log the amount of people
     wearing blue clothing
-  taskAnswer: 2
+  taskAnswer: 4
+  logOverride: 
   taskVoiceLine: {fileID: 8300000, guid: eea156933b7d05640be8141cc8c6d29f, type: 3}
+  logOverrideVoice: {fileID: 0}
   phoneTextingTask: 0
   minTexters: 3
   maxTexters: 3

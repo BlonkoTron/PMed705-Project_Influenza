@@ -18,7 +18,8 @@ MonoBehaviour:
   - ...
   SaveAnswerOnQuestion: 2
   answerType: 0
-  hasVoice: 0
+  answerLabel: Where you grew up
+  hasVoice: 1
   voiceLines:
   - lineIndex: 0
     voiceClip: {fileID: 8300000, guid: e6b3e28f4427041428e8131de6a49a6d, type: 3}

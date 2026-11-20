@@ -15,7 +15,9 @@ MonoBehaviour:
   taskName: Hidden in Plain Sight\n Cowering behind a screen masks actions. \nLog
     the amount of individuals focused on their phones.
   taskAnswer: 3
+  logOverride: 
   taskVoiceLine: {fileID: 8300000, guid: a5cd01e54f4abd24cbe0036f4f137f8f, type: 3}
+  logOverrideVoice: {fileID: 0}
   phoneTextingTask: 1
   minTexters: 3
   maxTexters: 3

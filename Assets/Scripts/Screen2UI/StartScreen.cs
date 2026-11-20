@@ -18,7 +18,6 @@ public class StartScreenController : MonoBehaviour
     [Header("Registration Input Fields")]
     [SerializeField] private TMP_InputField nameInput;
     [SerializeField] private TMP_InputField surnameInput;
-    [SerializeField] private TMP_InputField addressInput;
     [SerializeField] private TMP_InputField dayInput;
     [SerializeField] private TMP_InputField monthInput;
     [SerializeField] private TMP_InputField yearInput;
@@ -118,7 +117,6 @@ public class StartScreenController : MonoBehaviour
         bool allFieldsFilled =
             !string.IsNullOrWhiteSpace(nameInput.text) &&
             !string.IsNullOrWhiteSpace(surnameInput.text) &&
-            !string.IsNullOrWhiteSpace(addressInput.text) &&
             !string.IsNullOrWhiteSpace(dayInput.text) &&
             !string.IsNullOrWhiteSpace(monthInput.text) &&
             !string.IsNullOrWhiteSpace(yearInput.text);
@@ -137,7 +135,10 @@ public class StartScreenController : MonoBehaviour
         // All fields are filled: hide error and continue
         registrationErrorMessage.gameObject.SetActive(false);
 
-       ChatManager.instance.playerName = nameInput.text;
+        ChatManager.instance.playerName = nameInput.text;
+
+        GameManager.instance.CreateEntry($"{nameInput.text} {surnameInput.text}","Name");
+        GameManager.instance.CreateEntry($"{dayInput.text}/{monthInput.text}/{yearInput.text}","Birthday");
 
         registrationScreen.SetActive(false);
         termsScreen.SetActive(true);

@@ -35,7 +35,7 @@ public class EndingSequence : MonoBehaviour
 
     private void OnEnable()
     {
-        if (GameManager.instance != null) GameManager.instance.EndGameSequence.AddListener(StartTimer);
+        //if (GameManager.instance != null) GameManager.instance.EndGameSequence.AddListener(StartTimer);
 
     }
 
@@ -49,6 +49,11 @@ public class EndingSequence : MonoBehaviour
         if (hideTargetsUntilTimerStarts) ApplyState(0f, forceOffBeforeStart: true);
     }
 
+    private void Start()
+    {
+        if (GameManager.instance != null) GameManager.instance.EndGameSequence.AddListener(StartTimer);
+    }
+
     private void Update()
     {
         if (!IsRunning) return;
@@ -60,38 +65,31 @@ public class EndingSequence : MonoBehaviour
         {
             onTimerFinished?.Invoke();
 
+            if(EndingStats.instance!=null) EndingStats.instance.AddData();
+
             if (loop) Elapsed = 0f;
             else IsRunning = false;
         }
     }
-
-    // ---- Hook these up to UnityEvents (Button OnClick, trigger events, etc.) ----
-
-    /// <summary>Starts the timer from zero.</summary>
     public void StartTimer()
     {
         Elapsed = 0f;
         IsRunning = true;
         ApplyState(0f);
+
+        SoundManager.Instance.PlaySound2D("EventStatic");
+        SoundManager.Instance.PlaySound2D("SpookAmb");
+
         onTimerStarted?.Invoke();
     }
-
-    /// <summary>Pauses the timer; targets stay as they are.</summary>
     public void PauseTimer() => IsRunning = false;
-
-    /// <summary>Continues a paused timer.</summary>
     public void ResumeTimer() => IsRunning = true;
-
-    /// <summary>Stops the timer and puts targets back to their pre-start state.</summary>
     public void ResetTimer()
     {
         IsRunning = false;
         Elapsed = 0f;
         ApplyState(0f, forceOffBeforeStart: true);
     }
-
-    // -----------------------------------------------------------------------------
-
     private void ApplyState(float t, bool forceOffBeforeStart = false)
     {
         foreach (Entry e in entries)

@@ -17,6 +17,7 @@ public class TaskManager : MonoBehaviour
     [SerializeField] private TaskData currentTask;
     [SerializeField] private int bubbleUpgradeIndex;
     [SerializeField] private int camUpgradeIndex;
+    [SerializeField] private GameObject roomObj;
     private int taskNumber;
     private int taskTotal;
 
@@ -47,7 +48,7 @@ public class TaskManager : MonoBehaviour
 
     private int taskTime;
     private int lastTaskTime;
-    private int amountOfCorrectLogs;
+    public int amountOfCorrectLogs;
 
     private Color baseTextColor;
 
@@ -184,11 +185,13 @@ public class TaskManager : MonoBehaviour
 
                 if (currentTask.logOverride != string.Empty && currentTask.logOverrideVoice != null)
                 {
+                    SoundManager.Instance.StopPlaying();
                     AddToLog($"\n#{answer} - Data logged, {currentTask.logOverride}");
                     SoundManager.Instance.PlaySound2D(currentTask.logOverrideVoice);
                 }
                 else
                 {
+                    SoundManager.Instance.StopPlaying();
                     AddToLog($"\n#{answer} - Data logged, thank you for your co-operation.");
                     SoundManager.Instance.PlaySound2D("DataLog");
                 }
@@ -282,6 +285,7 @@ public class TaskManager : MonoBehaviour
 
         if (index == camUpgradeIndex)
         {
+            roomObj.SetActive(true);
             Debug.Log("switchTheCamsToHomeCams");
             GameManager.instance.ChangeToRoomCam.Invoke();
             SoundManager.Instance.PlaySound2D("SystemUpgrade");
@@ -408,7 +412,7 @@ public class TaskManager : MonoBehaviour
         while (!hasDone) 
         {
             hasDone = true;
-            yield return new WaitForSeconds(3f);
+            yield return new WaitForSeconds(5f);
         }
         
         hasDone = false;

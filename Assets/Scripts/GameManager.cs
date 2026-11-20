@@ -1,4 +1,6 @@
+using MathNet.Numerics;
 using System.Collections.Generic;
+using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.Events;
 
@@ -26,6 +28,8 @@ public class GameManager : MonoBehaviour
     public UnityEvent LookAtTerminal;
 
     public List<string> savedPlayerAnswers;
+
+    public List<dataEntry> savedDataEntries;
 
     public int numberOfSwitchingScreens;
 
@@ -81,7 +85,24 @@ public class GameManager : MonoBehaviour
     }
     private void EndGameSeqMethod()
     {
+        int timeLooked = Mathf.RoundToInt(LookAwayDetector.Instance.timeSpentLooking);
+
+        CreateEntry($"{timeLooked} Seconds", "Time Spent Looking at Cameras");
+
+        CreateEntry($"{TaskManager.instance.amountOfCorrectLogs}/6","Correctly Completed Tasks");
+
         ChangeToVideo.Invoke();
+    }
+
+    public void CreateEntry(string answer, string catName)
+    {
+        dataEntry newEntry = new dataEntry();
+
+        newEntry.name = catName;
+        newEntry.data = answer;
+
+        savedDataEntries.Add(newEntry);
+
     }
 
 }

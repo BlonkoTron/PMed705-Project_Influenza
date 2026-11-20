@@ -13,8 +13,10 @@ MonoBehaviour:
   m_Name: 0. ProtocolTask
   m_EditorClassIdentifier: Assembly-CSharp::TaskData
   taskName: 'Training Protocol: \nHow many camera-feeds show 1 bench or more?'
-  taskAnswer: 3
+  taskAnswer: 6
+  logOverride: 
   taskVoiceLine: {fileID: 8300000, guid: e5af5eca5cc913842b1c0c134630ab63, type: 3}
+  logOverrideVoice: {fileID: 0}
   phoneTextingTask: 0
   minTexters: 3
   maxTexters: 3

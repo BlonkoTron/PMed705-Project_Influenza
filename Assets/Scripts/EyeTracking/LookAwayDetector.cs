@@ -51,6 +51,7 @@ public class LookAwayDetector : MonoBehaviour
 
     private bool _smoothInit;
     private float _awayTimer, _backTimer;
+    public float timeSpentLooking;
 
     private void Awake()
     {
@@ -113,6 +114,12 @@ public class LookAwayDetector : MonoBehaviour
             PitchOffsetDeg = Mathf.Lerp(PitchOffsetDeg, dPitch, smoothing);
         }
 
+        if (IsLookingAway)
+        {
+            timeSpentLooking += Time.deltaTime;
+        }
+
+
         bool away = YawOffsetDeg > yawThresholdDeg || (detectPitch && PitchOffsetDeg > pitchThresholdDeg);
         Evaluate(away);
     }
@@ -168,4 +175,6 @@ public class LookAwayDetector : MonoBehaviour
             }
         }
     }
+
+
 }

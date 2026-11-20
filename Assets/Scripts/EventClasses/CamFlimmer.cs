@@ -5,6 +5,7 @@ public class CamFlimmer : MonoBehaviour
 {
     [SerializeField] private GameObject flimmerCanvas;
     [SerializeField] private float flimmerDuration;
+    private Coroutine flimmer;
 
     private void OnEnable()
     {
@@ -13,9 +14,13 @@ public class CamFlimmer : MonoBehaviour
 
     public void StartFlimmer()
     {
-        StartCoroutine(Flimmer());
+        flimmer = StartCoroutine(Flimmer());
     }
 
+    private void OnDisable()
+    {
+        //if (flimmer != null) StopCoroutine(Flimmer());
+    }
 
     private IEnumerator Flimmer()
     {

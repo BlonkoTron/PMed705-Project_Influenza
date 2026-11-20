@@ -1,6 +1,6 @@
 ﻿<Solution>
-  <Project Path="Mediapipe.Runtime.csproj" />
   <Project Path="Assembly-CSharp.csproj" />
+  <Project Path="Mediapipe.Runtime.csproj" />
   <Project Path="UniUlm.UnitEye.Runtime.csproj" />
   <Project Path="Mediapipe.Tests.EditMode.csproj" />
   <Project Path="Assembly-CSharp-Editor.csproj" />

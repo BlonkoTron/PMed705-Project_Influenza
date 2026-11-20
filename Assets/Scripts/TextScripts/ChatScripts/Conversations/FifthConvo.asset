@@ -19,3 +19,6 @@ MonoBehaviour:
   - Your secret is safe with me. ;)
   SaveAnswerOnQuestion: 2
   answerType: 0
+  answerLabel: Favorite Music Genre
+  hasVoice: 0
+  voiceLines: []

@@ -7,6 +7,7 @@ public class Conversation : ScriptableObject
     public string[] npcLines;
     public int SaveAnswerOnQuestion = 0;
     public AnswerType answerType;
+    public string answerLabel;
 
     public bool hasVoice;
     public VoiceLinesInConvo[] voiceLines;
