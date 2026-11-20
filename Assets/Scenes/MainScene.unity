@@ -30383,6 +30383,10 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 1148943333}
     - target: {fileID: 3501827451370486912, guid: 03c47c25846bf43ff95b7f567476c58e, type: 3}
+      propertyPath: typingSpeed
+      value: 0.06
+      objectReference: {fileID: 0}
+    - target: {fileID: 3501827451370486912, guid: 03c47c25846bf43ff95b7f567476c58e, type: 3}
       propertyPath: desktopScreen
       value: 
       objectReference: {fileID: 1576922883}
