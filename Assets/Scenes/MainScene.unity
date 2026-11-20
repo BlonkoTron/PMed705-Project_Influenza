@@ -1201,7 +1201,11 @@ PrefabInstance:
       objectReference: {fileID: 212179299}
     - target: {fileID: 661576034264062372, guid: aaeb73a79d550d045a6f03bcefaac7b2, type: 3}
       propertyPath: m_VolumeLayerMask.m_Bits
-      value: 32769
+      value: 49153
+      objectReference: {fileID: 0}
+    - target: {fileID: 1008982688161236504, guid: aaeb73a79d550d045a6f03bcefaac7b2, type: 3}
+      propertyPath: field of view
+      value: 96.1
       objectReference: {fileID: 0}
     - target: {fileID: 1130532332329043696, guid: aaeb73a79d550d045a6f03bcefaac7b2, type: 3}
       propertyPath: m_RendererIndex
@@ -1229,31 +1233,31 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1703980009606554366, guid: aaeb73a79d550d045a6f03bcefaac7b2, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -2.87
+      value: -2.8
       objectReference: {fileID: 0}
     - target: {fileID: 1703980009606554366, guid: aaeb73a79d550d045a6f03bcefaac7b2, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 2.19
+      value: 3.27
       objectReference: {fileID: 0}
     - target: {fileID: 1703980009606554366, guid: aaeb73a79d550d045a6f03bcefaac7b2, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 8.76
+      value: -1.49
       objectReference: {fileID: 0}
     - target: {fileID: 1703980009606554366, guid: aaeb73a79d550d045a6f03bcefaac7b2, type: 3}
       propertyPath: m_LocalRotation.w
-      value: 0.40407562
+      value: 0.81510884
       objectReference: {fileID: 0}
     - target: {fileID: 1703980009606554366, guid: aaeb73a79d550d045a6f03bcefaac7b2, type: 3}
       propertyPath: m_LocalRotation.x
-      value: 0.11544714
+      value: 0.23288211
       objectReference: {fileID: 0}
     - target: {fileID: 1703980009606554366, guid: aaeb73a79d550d045a6f03bcefaac7b2, type: 3}
       propertyPath: m_LocalRotation.y
-      value: -0.87249917
+      value: -0.5100291
       objectReference: {fileID: 0}
     - target: {fileID: 1703980009606554366, guid: aaeb73a79d550d045a6f03bcefaac7b2, type: 3}
       propertyPath: m_LocalRotation.z
-      value: 0.24927892
+      value: 0.14571875
       objectReference: {fileID: 0}
     - target: {fileID: 1703980009606554366, guid: aaeb73a79d550d045a6f03bcefaac7b2, type: 3}
       propertyPath: m_LocalEulerAnglesHint.x
@@ -1261,7 +1265,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1703980009606554366, guid: aaeb73a79d550d045a6f03bcefaac7b2, type: 3}
       propertyPath: m_LocalEulerAnglesHint.y
-      value: -130.3
+      value: -64.07
       objectReference: {fileID: 0}
     - target: {fileID: 1807042658845021699, guid: aaeb73a79d550d045a6f03bcefaac7b2, type: 3}
       propertyPath: m_IsActive
@@ -1281,7 +1285,7 @@ PrefabInstance:
       objectReference: {fileID: 212179299}
     - target: {fileID: 2190021591930707364, guid: aaeb73a79d550d045a6f03bcefaac7b2, type: 3}
       propertyPath: m_VolumeLayerMask.m_Bits
-      value: 32769
+      value: 49153
       objectReference: {fileID: 0}
     - target: {fileID: 2313056953023877950, guid: aaeb73a79d550d045a6f03bcefaac7b2, type: 3}
       propertyPath: m_RendererIndex
@@ -1293,7 +1297,7 @@ PrefabInstance:
       objectReference: {fileID: 212179299}
     - target: {fileID: 2313056953023877950, guid: aaeb73a79d550d045a6f03bcefaac7b2, type: 3}
       propertyPath: m_VolumeLayerMask.m_Bits
-      value: 32769
+      value: 49153
       objectReference: {fileID: 0}
     - target: {fileID: 2707007365929008941, guid: aaeb73a79d550d045a6f03bcefaac7b2, type: 3}
       propertyPath: m_LocalPosition.x
@@ -1369,7 +1373,7 @@ PrefabInstance:
       objectReference: {fileID: 212179299}
     - target: {fileID: 4114185748817838556, guid: aaeb73a79d550d045a6f03bcefaac7b2, type: 3}
       propertyPath: m_VolumeLayerMask.m_Bits
-      value: 32769
+      value: 49153
       objectReference: {fileID: 0}
     - target: {fileID: 4933827457027871105, guid: aaeb73a79d550d045a6f03bcefaac7b2, type: 3}
       propertyPath: m_RendererIndex
@@ -1437,7 +1441,7 @@ PrefabInstance:
       objectReference: {fileID: 212179299}
     - target: {fileID: 6361339229565723917, guid: aaeb73a79d550d045a6f03bcefaac7b2, type: 3}
       propertyPath: m_VolumeLayerMask.m_Bits
-      value: 32769
+      value: 49153
       objectReference: {fileID: 0}
     - target: {fileID: 6398106486858192485, guid: aaeb73a79d550d045a6f03bcefaac7b2, type: 3}
       propertyPath: loopVideos
@@ -1505,7 +1509,7 @@ PrefabInstance:
       objectReference: {fileID: 212179299}
     - target: {fileID: 6592541752679160570, guid: aaeb73a79d550d045a6f03bcefaac7b2, type: 3}
       propertyPath: m_VolumeLayerMask.m_Bits
-      value: 32769
+      value: 49153
       objectReference: {fileID: 0}
     - target: {fileID: 6994642398621437650, guid: aaeb73a79d550d045a6f03bcefaac7b2, type: 3}
       propertyPath: m_RendererIndex
@@ -7839,9 +7843,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Waypoint
   neighbors:
-  - {fileID: 0}
-  - {fileID: 0}
   - {fileID: 841249466}
+  - {fileID: 1013661651}
   makeLinksTwoWay: 1
   waitChance: 0.25
   minWaitTime: 1
@@ -10226,11 +10229,12 @@ MonoBehaviour:
   neighbors:
   - {fileID: 691848816}
   - {fileID: 907400250}
+  - {fileID: 1013661651}
   makeLinksTwoWay: 1
   waitChance: 0.25
   minWaitTime: 1
   maxWaitTime: 4
-  interactChance: 1
+  interactChance: 0.359
   lookTarget: {fileID: 564347633}
   bench: {fileID: 564347630}
 --- !u!23 &841249468
@@ -16729,12 +16733,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Waypoint
   neighbors:
   - {fileID: 841249466}
-  - {fileID: 0}
-  - {fileID: 0}
+  - {fileID: 1013661651}
   makeLinksTwoWay: 1
   waitChance: 0.25
   minWaitTime: 1
-  maxWaitTime: 4
+  maxWaitTime: 12.37
   interactChance: 0.1
   lookTarget: {fileID: 0}
   bench: {fileID: 0}
@@ -17438,12 +17441,13 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Waypoint
   neighbors:
   - {fileID: 1379120527}
-  - {fileID: 0}
-  - {fileID: 0}
+  - {fileID: 691848816}
+  - {fileID: 907400250}
+  - {fileID: 841249466}
   makeLinksTwoWay: 1
   waitChance: 0.25
   minWaitTime: 1
-  maxWaitTime: 4
+  maxWaitTime: 15.72
   interactChance: 0.1
   lookTarget: {fileID: 0}
   bench: {fileID: 0}
@@ -27426,7 +27430,7 @@ MonoBehaviour:
   makeLinksTwoWay: 1
   waitChance: 0.25
   minWaitTime: 1
-  maxWaitTime: 4
+  maxWaitTime: 19.76
   interactChance: 0.1
   lookTarget: {fileID: 0}
   bench: {fileID: 0}
@@ -28186,7 +28190,7 @@ MonoBehaviour:
   makeLinksTwoWay: 1
   waitChance: 0.25
   minWaitTime: 1
-  maxWaitTime: 4
+  maxWaitTime: 26.42
   interactChance: 0.1
   lookTarget: {fileID: 0}
   bench: {fileID: 0}
@@ -32738,7 +32742,7 @@ MonoBehaviour:
   makeLinksTwoWay: 1
   waitChance: 0.25
   minWaitTime: 1
-  maxWaitTime: 4
+  maxWaitTime: 16.88
   interactChance: 0.1
   lookTarget: {fileID: 0}
   bench: {fileID: 0}
@@ -34279,7 +34283,7 @@ MonoBehaviour:
   makeLinksTwoWay: 1
   waitChance: 0.25
   minWaitTime: 1
-  maxWaitTime: 4
+  maxWaitTime: 30.7
   interactChance: 0.42
   lookTarget: {fileID: 1070418571}
   bench: {fileID: 1070418568}
@@ -36392,7 +36396,7 @@ MonoBehaviour:
   makeLinksTwoWay: 1
   waitChance: 0.25
   minWaitTime: 1
-  maxWaitTime: 4
+  maxWaitTime: 14.49
   interactChance: 0.1
   lookTarget: {fileID: 0}
   bench: {fileID: 0}
