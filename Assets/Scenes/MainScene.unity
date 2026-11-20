@@ -3801,6 +3801,10 @@ PrefabInstance:
       value: 1.5
       objectReference: {fileID: 0}
     - target: {fileID: 8058288887941347134, guid: 3f1673922771edb428c3e4645d8812a3, type: 3}
+      propertyPath: soundDelay
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 8058288887941347134, guid: 3f1673922771edb428c3e4645d8812a3, type: 3}
       propertyPath: 'npcConversations.Array.data[0]'
       value: 
       objectReference: {fileID: 11400000, guid: 20690a6bd40e5475e9e4281b91697e6d, type: 2}
