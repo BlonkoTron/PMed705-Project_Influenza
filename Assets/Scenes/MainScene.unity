@@ -6598,6 +6598,17 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0744fd30a89f8294a8c27b6c4f2fa66d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ShowWebCam_RandomEvent
+--- !u!114 &536493373 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 1754688813518924603, guid: 2ea1479cf64911f48af189fb28f30c93, type: 3}
+  m_PrefabInstance: {fileID: 1028129773}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cb053a971faddee4c8e8ef40f356f35a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ShadowGurd_RandomEvent
 --- !u!1001 &537413610
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -17708,7 +17719,7 @@ PrefabInstance:
       objectReference: {fileID: 1118663703}
     - target: {fileID: 2702153211298530768, guid: 2ea1479cf64911f48af189fb28f30c93, type: 3}
       propertyPath: camEvents.Array.size
-      value: 4
+      value: 5
       objectReference: {fileID: 0}
     - target: {fileID: 2702153211298530768, guid: 2ea1479cf64911f48af189fb28f30c93, type: 3}
       propertyPath: 'camEvents.Array.data[0]'
@@ -17726,6 +17737,10 @@ PrefabInstance:
       propertyPath: 'camEvents.Array.data[3]'
       value: 
       objectReference: {fileID: 466321726}
+    - target: {fileID: 2702153211298530768, guid: 2ea1479cf64911f48af189fb28f30c93, type: 3}
+      propertyPath: 'camEvents.Array.data[4]'
+      value: 
+      objectReference: {fileID: 536493373}
     - target: {fileID: 3099704535324061941, guid: 2ea1479cf64911f48af189fb28f30c93, type: 3}
       propertyPath: m_IsActive
       value: 1
