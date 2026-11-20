@@ -765,11 +765,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::StartScreenController
   startScreen: {fileID: 2045851071875974401}
   rulesScreen: {fileID: 8373797722197570353}
+  IntroVoiceLine: {fileID: 0}
   registrationScreen: {fileID: 5405557216667463599}
   registrationButton: {fileID: 8325633184735810016}
   nameInput: {fileID: 3393731217726826084}
   surnameInput: {fileID: 3612395263129420552}
-  addressInput: {fileID: 739731673437677625}
   dayInput: {fileID: 2491083261383544658}
   monthInput: {fileID: 2080902518963117427}
   yearInput: {fileID: 7359522572227575362}
@@ -2701,7 +2701,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 742, y: -1195}
+  m_AnchoredPosition: {x: 742, y: -1211}
   m_SizeDelta: {x: 1054.76, y: 168.07}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &1596930135441477819
