@@ -1201,11 +1201,19 @@ PrefabInstance:
       objectReference: {fileID: 212179299}
     - target: {fileID: 661576034264062372, guid: aaeb73a79d550d045a6f03bcefaac7b2, type: 3}
       propertyPath: m_VolumeLayerMask.m_Bits
-      value: 49153
+      value: 32769
       objectReference: {fileID: 0}
     - target: {fileID: 1008982688161236504, guid: aaeb73a79d550d045a6f03bcefaac7b2, type: 3}
       propertyPath: field of view
       value: 96.1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1008982688161236504, guid: aaeb73a79d550d045a6f03bcefaac7b2, type: 3}
+      propertyPath: far clip plane
+      value: 500
+      objectReference: {fileID: 0}
+    - target: {fileID: 1008982688161236504, guid: aaeb73a79d550d045a6f03bcefaac7b2, type: 3}
+      propertyPath: m_CullingMask.m_Bits
+      value: 17023
       objectReference: {fileID: 0}
     - target: {fileID: 1130532332329043696, guid: aaeb73a79d550d045a6f03bcefaac7b2, type: 3}
       propertyPath: m_RendererIndex
@@ -1285,7 +1293,7 @@ PrefabInstance:
       objectReference: {fileID: 212179299}
     - target: {fileID: 2190021591930707364, guid: aaeb73a79d550d045a6f03bcefaac7b2, type: 3}
       propertyPath: m_VolumeLayerMask.m_Bits
-      value: 49153
+      value: 32769
       objectReference: {fileID: 0}
     - target: {fileID: 2313056953023877950, guid: aaeb73a79d550d045a6f03bcefaac7b2, type: 3}
       propertyPath: m_RendererIndex
@@ -1297,7 +1305,15 @@ PrefabInstance:
       objectReference: {fileID: 212179299}
     - target: {fileID: 2313056953023877950, guid: aaeb73a79d550d045a6f03bcefaac7b2, type: 3}
       propertyPath: m_VolumeLayerMask.m_Bits
-      value: 49153
+      value: 32769
+      objectReference: {fileID: 0}
+    - target: {fileID: 2396354244476437995, guid: aaeb73a79d550d045a6f03bcefaac7b2, type: 3}
+      propertyPath: far clip plane
+      value: 500
+      objectReference: {fileID: 0}
+    - target: {fileID: 2396354244476437995, guid: aaeb73a79d550d045a6f03bcefaac7b2, type: 3}
+      propertyPath: m_CullingMask.m_Bits
+      value: 18559
       objectReference: {fileID: 0}
     - target: {fileID: 2707007365929008941, guid: aaeb73a79d550d045a6f03bcefaac7b2, type: 3}
       propertyPath: m_LocalPosition.x
@@ -1347,13 +1363,21 @@ PrefabInstance:
       propertyPath: m_VolumeTrigger
       value: 
       objectReference: {fileID: 1716966381}
+    - target: {fileID: 2902353354091467563, guid: aaeb73a79d550d045a6f03bcefaac7b2, type: 3}
+      propertyPath: far clip plane
+      value: 500
+      objectReference: {fileID: 0}
+    - target: {fileID: 2902353354091467563, guid: aaeb73a79d550d045a6f03bcefaac7b2, type: 3}
+      propertyPath: m_CullingMask.m_Bits
+      value: 20607
+      objectReference: {fileID: 0}
     - target: {fileID: 2922217520852130110, guid: aaeb73a79d550d045a6f03bcefaac7b2, type: 3}
       propertyPath: m_IsActive
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 3348555950203209798, guid: aaeb73a79d550d045a6f03bcefaac7b2, type: 3}
       propertyPath: m_IsActive
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 3712107083513976366, guid: aaeb73a79d550d045a6f03bcefaac7b2, type: 3}
       propertyPath: m_RendererIndex
@@ -1373,7 +1397,15 @@ PrefabInstance:
       objectReference: {fileID: 212179299}
     - target: {fileID: 4114185748817838556, guid: aaeb73a79d550d045a6f03bcefaac7b2, type: 3}
       propertyPath: m_VolumeLayerMask.m_Bits
-      value: 49153
+      value: 32769
+      objectReference: {fileID: 0}
+    - target: {fileID: 4626903008558323298, guid: aaeb73a79d550d045a6f03bcefaac7b2, type: 3}
+      propertyPath: far clip plane
+      value: 500
+      objectReference: {fileID: 0}
+    - target: {fileID: 4626903008558323298, guid: aaeb73a79d550d045a6f03bcefaac7b2, type: 3}
+      propertyPath: m_CullingMask.m_Bits
+      value: 16639
       objectReference: {fileID: 0}
     - target: {fileID: 4933827457027871105, guid: aaeb73a79d550d045a6f03bcefaac7b2, type: 3}
       propertyPath: m_RendererIndex
@@ -1386,6 +1418,14 @@ PrefabInstance:
     - target: {fileID: 5261209222820327609, guid: aaeb73a79d550d045a6f03bcefaac7b2, type: 3}
       propertyPath: m_Name
       value: Cams
+      objectReference: {fileID: 0}
+    - target: {fileID: 5336929824602667067, guid: aaeb73a79d550d045a6f03bcefaac7b2, type: 3}
+      propertyPath: far clip plane
+      value: 500
+      objectReference: {fileID: 0}
+    - target: {fileID: 5336929824602667067, guid: aaeb73a79d550d045a6f03bcefaac7b2, type: 3}
+      propertyPath: m_CullingMask.m_Bits
+      value: 17535
       objectReference: {fileID: 0}
     - target: {fileID: 5615163985283896808, guid: aaeb73a79d550d045a6f03bcefaac7b2, type: 3}
       propertyPath: m_LocalPosition.x
@@ -1431,6 +1471,14 @@ PrefabInstance:
       propertyPath: m_IsActive
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 6213046991072406826, guid: aaeb73a79d550d045a6f03bcefaac7b2, type: 3}
+      propertyPath: far clip plane
+      value: 500
+      objectReference: {fileID: 0}
+    - target: {fileID: 6213046991072406826, guid: aaeb73a79d550d045a6f03bcefaac7b2, type: 3}
+      propertyPath: m_CullingMask.m_Bits
+      value: 16767
+      objectReference: {fileID: 0}
     - target: {fileID: 6361339229565723917, guid: aaeb73a79d550d045a6f03bcefaac7b2, type: 3}
       propertyPath: m_RendererIndex
       value: 2
@@ -1441,7 +1489,7 @@ PrefabInstance:
       objectReference: {fileID: 212179299}
     - target: {fileID: 6361339229565723917, guid: aaeb73a79d550d045a6f03bcefaac7b2, type: 3}
       propertyPath: m_VolumeLayerMask.m_Bits
-      value: 49153
+      value: 32769
       objectReference: {fileID: 0}
     - target: {fileID: 6398106486858192485, guid: aaeb73a79d550d045a6f03bcefaac7b2, type: 3}
       propertyPath: loopVideos
@@ -1509,7 +1557,7 @@ PrefabInstance:
       objectReference: {fileID: 212179299}
     - target: {fileID: 6592541752679160570, guid: aaeb73a79d550d045a6f03bcefaac7b2, type: 3}
       propertyPath: m_VolumeLayerMask.m_Bits
-      value: 49153
+      value: 32769
       objectReference: {fileID: 0}
     - target: {fileID: 6994642398621437650, guid: aaeb73a79d550d045a6f03bcefaac7b2, type: 3}
       propertyPath: m_RendererIndex
