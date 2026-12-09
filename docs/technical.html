@@ -27,7 +27,7 @@
 <section id="architecture"><h2>System Architecture</h2></section>
 <section id="stack"><h2>Technology Stack</h2></section>
 <section id="implementation"><h2>Implementation</h2>
-<p>The game is made in the Unity 6 game engine.</p>
+<p>The next section describes some of the most important systems and functionalities implemented. The game is made in the Unity 6 game engine, other digital tools used include Blender, FL studio, and various image editing software.</p>
 <h3>Face tracking</h3>
 <p>The game uses the MediaPipe Unity package to handle face tracking. The code works by tracking specific points on the face-tracking mesh. When the position or rotation of a point moves outside a threshold, or if no face can be found, the game assumes that the user is looking at the other display and changes state accordingly. This functionality works with the game’s <code>RandomEventManager</code>, which uses that data to create random events on the larger display when the user is not looking.</p>
 <div class="code-block"><div class="code-title">LookAwayDetector.cs</div><pre><code class="language-csharp">private void Update()
