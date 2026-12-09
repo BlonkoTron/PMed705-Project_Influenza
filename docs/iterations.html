@@ -12,6 +12,7 @@
     .iteration-gallery.side-by-side{flex-direction:row;flex-wrap:wrap}
     .iteration-gallery.side-by-side .iteration-figure{flex:1 1 280px}
     .iteration-figure{margin:0}
+    .iteration-figure figcaption{margin-top:.4rem;font-size:.9rem;opacity:.8}
     .iteration-figure img{display:block;max-width:100%;height:auto;border-radius:6px}
   </style>
 </head>
@@ -32,24 +33,24 @@
     <article class="content-panel panel">
       <section id="overview"><h2>Iterations</h2><p>During development, iterative prototype tests addressed the functionality, mechanics, and aesthetics of the installation. A final prototype test, run as if it were the real evaluation, was used to finalise the procedure and the installation.</p></section>
 <section id="iteration-1"><h2>Iteration 1</h2>
-<p>The first iteration was made to convey the concept and test the techniques used for adaptability. The idea was to track the user’s eyes to see when they would look away from the laptop screen and onto the bigger display. This was tested internally. The results of the internal test showed that the eye tracking was too inconsistent and created too many false positives. It also had problems tracking when conditions were subpar: bad lighting, glasses and eye shape all led to differing results and inconsistencies within the system. The next iterations used MediaPipe’s face tracking instead to find the orientation of the user’s head, and it worked much better and more consistently.</p>
+<p>The first iteration was made to convey the concept and test the techniques used for adaptability. The idea was to track the user’s eyes to see when they would look away from the laptop screen and onto the bigger display. This was tested internally. The results of the internal test showed that the eye tracking was too inconsistent and created too many false positives. It also had problems tracking when conditions were subpar: bad lighting, glasses and eye shape all led to differing results and inconsistencies within the system. The next iterations used MediaPipe’s face tracking instead to find the orientation of the user’s head, and it worked much better and more consistently. The cameras showed only plain colors to show the different cameras that they display.</p>
 <div class="iteration-gallery side-by-side">
-<figure class="iteration-figure"><img src="assets/images/1stIt_desktop.png" alt="Iteration 1 – desktop view" loading="lazy"></figure>
-<figure class="iteration-figure"><img src="assets/images/1stIt_cams.png" alt="Iteration 1 – camera views" loading="lazy"></figure>
+<figure class="iteration-figure"><img src="assets/images/1stIt_desktop.png" alt="Iteration 1 – desktop view" loading="lazy"><figcaption>Iteration 1's version of the desktop view which is shown on the smaller laptop display.</figcaption></figure>
+<figure class="iteration-figure"><img src="assets/images/1stIt_cams.png" alt="Iteration 1 – camera views" loading="lazy"><figcaption>Iteration 1: the camera views shown on the larger display.</figcaption></figure>
 </div></section>
 <section id="iteration-2"><h2>Iteration 2</h2>
 <p>The second iteration featured face tracking and NPC behavior. The purpose of testing this iteration was to test general usability: whether the controls and concept were understandable and intuitive. However, this iteration did not feature all objectives, just the core systems, with a single task: to log how many red NPCs were in the scene. The NPCs moved around the environment and stopped when they reached their destination before picking a new one.</p>
 <div class="iteration-gallery">
-<figure class="iteration-figure"><img src="assets/images/2ndIt_desktop.png" alt="Iteration 2 – desktop view" loading="lazy"></figure>
-<figure class="iteration-figure"><img src="assets/images/2ndIt_scene.png" alt="Iteration 2 – scene" loading="lazy"></figure>
-<figure class="iteration-figure"><img src="assets/images/2ndIt_cams.png" alt="Iteration 2 – camera views" loading="lazy"></figure>
+<figure class="iteration-figure"><img src="assets/images/2ndIt_desktop.png" alt="Iteration 2 – desktop view" loading="lazy"><figcaption>Iteration 2's version of the Desktop view on primary display.</figcaption></figure>
+<figure class="iteration-figure"><img src="assets/images/2ndIt_scene.png" alt="Iteration 2 – scene" loading="lazy"><figcaption>Iteration 2 - Scene.</figcaption></figure>
+<figure class="iteration-figure"><img src="assets/images/2ndIt_cams.png" alt="Iteration 2 – camera views" loading="lazy"><figcaption>Iteration 2: camera views on the secondary display.</figcaption></figure>
 </div></section>
 <section id="iteration-3"><h2>Final Iteration</h2>
 <p>This is the final iteration of the project. The whole narrative was implemented, and the game featured 6 tasks and chats with an NPC that the user has to complete to finish the experience. This iteration also updated the visuals with higher-poly models and textures. All assets in this version are made by hand. Post-processing and shaders were also added to make the cameras look more like a mix between CRT and modern cameras, and text was added to make it easier to tell them apart. This iteration was used for the final test, to test the message of the game. Lighting and a custom skybox were also implemented to make the environment look better. The characters are modelled after the developers to make them look like the people in the last sequence of the game, where the cameras switch to live-action footage.</p>
 <div class="iteration-gallery">
-<figure class="iteration-figure"><img src="assets/images/FinalIt_desktop.png" alt="Final iteration – desktop view" loading="lazy"></figure>
-<figure class="iteration-figure"><img src="assets/images/FinalIt_scene.png" alt="Final iteration – scene" loading="lazy"></figure>
-<figure class="iteration-figure"><img src="assets/images/FinalIt_cams.png" alt="Final iteration – camera views" loading="lazy"></figure>
+<figure class="iteration-figure"><img src="assets/images/FinalIt_desktop.png" alt="Final iteration – desktop view" loading="lazy"><figcaption>Final iteration's version of the Desktop view on primary display.</figcaption></figure>
+<figure class="iteration-figure"><img src="assets/images/FinalIt_scene.png" alt="Final iteration – scene" loading="lazy"><figcaption>The finished scene as in the final iteration</figcaption></figure>
+<figure class="iteration-figure"><img src="assets/images/FinalIt_cams.png" alt="Final iteration – camera views" loading="lazy"><figcaption>Final iteration's version of the the camera view.</figcaption></figure>
 </div></section>
 <section id="reflection"><h2>Final reflection</h2></section>
     </article>
