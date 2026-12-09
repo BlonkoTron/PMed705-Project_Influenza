@@ -26,7 +26,374 @@
       <section id="overview"><h2>Technical</h2><p>This page describes the technical structure and implementation of EyeSpy.</p></section>
 <section id="architecture"><h2>System Architecture</h2></section>
 <section id="stack"><h2>Technology Stack</h2></section>
-<section id="implementation"><h2>Implementation</h2></section>
+<section id="implementation"><h2>Implementation</h2>
+<p>The game is made in the Unity 6 game engine.</p>
+<h3>Face tracking</h3>
+<p>The game uses the MediaPipe Unity package to handle face tracking. The code works by tracking specific points on the face-tracking mesh. When the position or rotation of a point moves outside a threshold, or if no face can be found, the game assumes that the user is looking at the other display and changes state accordingly. This functionality works with the game’s <code>RandomEventManager</code>, which uses that data to create random events on the larger display when the user is not looking.</p>
+<div class="code-block"><div class="code-title">LookAwayDetector.cs</div><pre><code class="language-csharp">private void Update()
+{
+    if (faceMesh == null) return;
+
+    if (!faceMesh.IsFaceDetected)
+    {
+        _smoothInit = false;
+        if (IsCalibrated &amp;&amp; noFaceCountsAsAway) Evaluate(true);
+        return;
+    }
+
+    float yaw = faceMesh.HeadYaw * Mathf.Rad2Deg;
+    float pitch = faceMesh.HeadPitch * Mathf.Rad2Deg;
+
+    if (!IsCalibrated)
+    {
+        if (!_calibrating)
+        {
+            if (!autoCalibrate) return;
+            Calibrate();
+        }
+        AccumulateCalibration(yaw, pitch);
+        return;
+    }
+
+    float dYaw = Mathf.Abs(Mathf.DeltaAngle(_baseYaw, yaw));
+    float dPitch = Mathf.Abs(Mathf.DeltaAngle(_basePitch, pitch));
+
+    if (!_smoothInit)
+    {
+        YawOffsetDeg = dYaw;
+        PitchOffsetDeg = dPitch;
+        _smoothInit = true;
+    }
+    else
+    {
+        YawOffsetDeg = Mathf.Lerp(YawOffsetDeg, dYaw, smoothing);
+        PitchOffsetDeg = Mathf.Lerp(PitchOffsetDeg, dPitch, smoothing);
+    }
+
+    if (IsLookingAway)
+    {
+        timeSpentLooking += Time.deltaTime;
+    }
+
+    bool away = YawOffsetDeg &gt; yawThresholdDeg || (detectPitch &amp;&amp; PitchOffsetDeg &gt; pitchThresholdDeg);
+    Evaluate(away);
+}</code></pre></div>
+<h3>RandomEventManager</h3>
+<p>The <code>RandomEventManager</code> uses the amount of time that has passed to determine when it is ready to enable one of the random events. The events include spawning a shadowy figure in one of the cameras, spawning a large number of camera models in one of the cameras, changing the moon to an eye, changing the whole display to a big red eye, and changing a camera feed to the laptop’s webcam. These events are picked at random when conditions are met, and they disappear when the user looks at the big display.</p>
+<div class="code-block"><div class="code-title">RandomEventManager.cs</div><pre><code class="language-csharp">private void FixedUpdate()
+{
+    if (eventsEnabled)
+    {
+        if (!canEvent)
+        {
+            if (timeBetweenEvents &lt;= eventTimer)
+            {
+                if (activeEvent != null)
+                {
+                    if (activeEvent.gameObject.activeInHierarchy)
+                    {
+                        eventTimer = timeBetweenEvents * 0.5f;
+                        return;
+                    }
+                }
+                canEvent = true;
+                QueueEvent();
+            }
+            else
+            {
+                eventTimer += Time.fixedDeltaTime;
+            }
+        }
+    }
+}
+
+private void TryCamEvent()
+{
+    if (LookAwayDetector.Instance.IsLookingAway) return;
+
+    if (canEvent)
+    {
+        if (nextEvent != null)
+        {
+            //Debug.Log("Do the event");
+
+            activeEvent = nextEvent;
+            activeEvent.gameObject.SetActive(true);
+            SoundManager.Instance.PlaySound2D("EventStatic");
+
+            nextEvent = null;
+
+            if (timeBetweenEvents &gt; 30)
+            {
+                timeBetweenEvents -= eventCooldownReduction;
+            }
+
+            canEvent = false;
+            eventTimer = 0;
+        }
+    }
+    else
+    {
+        //Debug.Log("Can't event Yet");
+    }
+}
+
+private void QueueEvent()
+{
+    int rando = Random.Range(0, camEvents.Length);
+
+    nextEvent = camEvents[rando];
+
+    Debug.Log($"{nextEvent} has been queued");
+
+    if (!LookAwayDetector.Instance.IsLookingAway)
+    {
+        TryCamEvent();
+    }
+}</code></pre></div>
+<h3>NPC Behaviour</h3>
+<p>The NPCs in the game use the Unity AI Navigation package for pathfinding, with a <code>NavMesh</code> on the environment. The NPCs are programmed to move from waypoint to waypoint, and they have a random chance to wait at each waypoint they reach. Some waypoints also have benches, and, based on a randomised variable, an NPC can sit down on one for a random amount of time. When an NPC reaches its target waypoint, it stops to wait and then chooses a new random target waypoint. It can only choose a target waypoint that is at least two waypoints away. If an NPC walks close to another NPC, there is a chance that both stop to have a conversation.</p>
+<div class="code-block"><div class="code-title">NpcBehaviour.cs</div><pre><code class="language-csharp">IEnumerator BehaviourLoop()
+{
+    // Walk to the starting waypoint first if we're not on it.
+    yield return MoveTo(CurrentWaypoint.transform.position);
+    yield return HandleWaypoint(CurrentWaypoint, false);
+
+    while (true)
+    {
+        TargetWaypoint = PickNewTarget();
+        if (TargetWaypoint == null)
+        {
+            // Nowhere else to go: walk back to the waypoint we're on (e.g. after sitting) and use it again.
+            yield return MoveTo(CurrentWaypoint.transform.position);
+            yield return HandleWaypoint(CurrentWaypoint, true);
+            yield return new WaitForSeconds(1f);
+            continue;
+        }
+
+        List&lt;Waypoint&gt; path = FindPath(CurrentWaypoint, TargetWaypoint);
+        if (path == null)
+        {
+            Debug.LogWarning($"{name}: no route from {CurrentWaypoint.name} to {TargetWaypoint.name}. Check neighbour links.", this);
+            yield return new WaitForSeconds(1f);
+            continue;
+        }
+
+        // path[0] is where we already are, so start at 1.
+        for (int i = 1; i &lt; path.Count; i++)
+        {
+            Waypoint next = path[i];
+            yield return MoveTo(next.transform.position);
+            CurrentWaypoint = next;
+
+            // Interact / wait at each waypoint (including the final target).
+            bool isFinal = (i == path.Count - 1);
+            yield return HandleWaypoint(next, isFinal);
+        }
+    }
+}</code></pre></div>
+<h3>ChatManager and TaskManager</h3>
+<p>These scripts make up the core game loop. The <code>ChatManager</code> is where the main NPC talks to the user. The different dialogues are stored in scriptable objects named <code>Conversations</code>. Each of these objects has an array of strings, along with an integer that tells the game after which dialogue line the player’s answer should be saved for later use. When a conversation starts, the first line in the array is typed out. Then the game waits for the user to respond by typing an answer in an input field, and the NPC moves on to the next line in the array. At some points the NPC asks the user questions and saves the answers they give. For some questions, the answer is recognised using a dictionary of specific words, such as colour words. The game then queues an event that fits that answer, such as changing the user’s text colour to the colour they answered.</p>
+<div class="code-block"><div class="code-title">ChatManager.cs</div><pre><code class="language-csharp">private IEnumerator NpcSay()
+{
+    busy = true;
+    inputField.interactable = false;
+
+    if (index &gt;= npcLines.Length)
+    {
+        EndChat();
+        index = 0;
+        convoStarted = false;
+
+        yield break;
+    }
+
+    string line = npcLines[index++];
+
+    line = line.Replace("{playerName}", playerName);
+
+    var wait = new WaitForSeconds(delayTime);
+
+    string hex = ColorUtility.ToHtmlStringRGB(npcColor);
+
+    AppendLine($"\n&lt;color=#{hex}&gt;# {npcName}:\n ");
+
+    SoundManager.Instance.PlaySound2D("Notification");
+
+    if (currentConvo.hasVoice)
+    {
+        if (voiceIndex &lt; currentConvo.voiceLines.Length)
+        {
+            if (index == currentConvo.voiceLines[voiceIndex].lineIndex + 1)
+            {
+                Debug.Log("Spiller Voiceline: " + currentConvo.voiceLines[voiceIndex].voiceClip);
+                SoundManager.Instance.PlaySound2D(currentConvo.voiceLines[voiceIndex].voiceClip);
+                voiceIndex++;
+            }
+        }
+    }
+
+    foreach (char c in line)
+    {
+        if (c.ToString() == "|")
+        {
+            logText.text += "\n";
+            yield return new WaitForSeconds(waitTime);
+            AppendLine($"&lt;color=#{hex}&gt;# {npcName}: \n");
+            SoundManager.Instance.PlaySound2D("Notification");
+            continue;
+        }
+
+        if (chatWindow.activeInHierarchy &amp;&amp; soundCount &lt;= 0)
+        {
+            SoundManager.Instance.PlaySound2D("Text");
+            soundCount = soundDelay;
+        }
+        else
+        {
+            soundCount--;
+        }
+
+        logText.text += c;
+        StartCoroutine(RefreshAndScroll());
+        yield return wait;
+        continue;
+    }
+
+    if (index &gt;= npcLines.Length)
+    {
+        EndChat();
+        StartCoroutine(RefreshAndScroll());
+        index = 0;
+        convoStarted = false;
+        yield break;
+    }
+
+    StartCoroutine(RefreshAndScroll());
+    busy = false;
+    inputField.interactable = true;
+    inputField.ActivateInputField();
+}</code></pre></div>
+<div class="code-block"><div class="code-title">ChatManager.cs</div><pre><code class="language-csharp">private void ColorCheck(string text)
+{
+    string cleanAnswer = new string(text.Where(c =&gt; !char.IsControl(c) &amp;&amp; CharUnicodeInfo.GetUnicodeCategory(c) != UnicodeCategory.Format).ToArray()).Trim();
+
+    cleanAnswer.ToLowerInvariant();
+
+    if (TryGetColor(cleanAnswer, out string colorName, out Color picked))
+    {
+        playerColor = picked;
+
+        GameManager.instance.CreateEntry(colorName, "Favorite Color");
+
+        Debug.Log($"Player chose {colorName} ({picked})");
+    }
+}</code></pre></div>
+<p>When the conversation ends, the game changes to the task game state. This is when the user has to complete a task to progress. Each task is also a scriptable object, named <code>TaskData</code>. <code>TaskData</code> includes a string for the task description that is used in the UI, the correct task answer as an integer (since all correct answers are numbers), and the voice line that is played when the user sees the task description for the first time. It also includes some stats for special tasks: some tasks need changes in the world, such as how many people are using their phones, and the number of NPCs that are forced to use their phones can be changed in this object. When the user is given a task, they can write their answer in an input field. The game then checks whether or not the answer is correct and adds one to a variable if it is.</p>
+<div class="code-block"><div class="code-title">TaskManager.cs</div><pre><code class="language-csharp">public void UpdateTask()
+{
+    taskTime = 0;
+
+    if (tasks == null || tasks.Count == 0)
+    {
+        currentTask = null;
+        currentAnswer = null;
+        taskText.text = "No Current Tasks";
+        RemoveNotification();
+        return;
+    }
+
+    currentTask = tasks[0];
+    currentAnswer = currentTask.taskAnswer;
+
+    taskText.text = currentTask.taskName;
+
+    CreateNotification();
+
+    if (currentTask.taskVoiceLine != null &amp;&amp; taskWindow.activeInHierarchy)
+    {
+        hasPlayedVoice = true;
+        SoundManager.Instance.PlaySound2D(currentTask.taskVoiceLine);
+    }
+
+    if (currentTask.phoneTextingTask)
+    {
+        int wanted = UnityEngine.Random.Range(
+            currentTask.minTexters,
+            Mathf.Max(currentTask.minTexters, currentTask.maxTexters) + 1
+        );
+
+        int texters = NPCBehaviour.StartPhoneTask(wanted);
+        phoneTaskRunning = true;
+
+        if (currentTask.answerIsTexterCount)
+            currentAnswer = texters.ToString();
+    }
+
+    if (currentTask.musicGenreTask)
+    {
+        ShowGenreBubbles(currentTask);
+    }
+
+    if (currentTask.relationShipStatusTask)
+    {
+        ShowRelationBubbles(currentTask);
+    }
+
+    taskNumber++;
+
+    CheckForUpgrade(taskNumber);
+
+    if (taskWindow.activeInHierarchy)
+    {
+        if (StartEnd)
+        {
+            GameManager.instance.EndGameSequence.Invoke();
+            StartEnd = false;
+        }
+    }
+
+    StartCoroutine(TaskTimer());
+}
+public void Report(string answer)
+{
+    if (!string.IsNullOrEmpty(answer))
+    {
+        if (currentTask != null)
+        {
+            string cleanAnswer = new string(answer.Where(c =&gt; !char.IsControl(c) &amp;&amp; c != '\r' &amp;&amp; c != '\n').ToArray()).Trim();
+            string cleanTarget = currentAnswer != null ? currentAnswer.Trim() : string.Empty;
+
+            Debug.Log($"User Answer: '{answer}' (Length: {answer.Length})");
+            Debug.Log($"Target Answer: '{cleanTarget}' (Length: {cleanTarget.Length})");
+
+            if (string.Equals(cleanAnswer, cleanTarget, StringComparison.OrdinalIgnoreCase))
+            {
+                amountOfCorrectLogs++;
+            }
+
+            if (currentTask.logOverride != string.Empty &amp;&amp; currentTask.logOverrideVoice != null)
+            {
+                SoundManager.Instance.StopPlaying();
+                AddToLog($"\n#{answer} - Data logged, {currentTask.logOverride}");
+                SoundManager.Instance.PlaySound2D(currentTask.logOverrideVoice);
+            }
+            else
+            {
+                SoundManager.Instance.StopPlaying();
+                AddToLog($"\n#{answer} - Data logged, thank you for your co-operation.");
+                SoundManager.Instance.PlaySound2D("DataLog");
+            }
+
+            tasks.Remove(currentTask);
+            EndTask();
+        }
+
+        reportedAnswer = null;
+    }
+}</code></pre></div>
+<p>Both of these scripts also feed into the final sequence of the game. When the user has completed the experience, a final screen is shown that displays the answers they gave the NPC and the number of correct answers.</p>
+</section>
 <section id="testing"><h2>Testing</h2><p>Before the evaluation, several prototype tests were conducted on functionality, mechanics, and aesthetics during development. The last test before the evaluation was run exactly as the evaluation would be, in order to finalise the procedure and the installation.</p></section>
     </article>
     <footer>© 2026 EyeSpy · Adaptive Art Installation</footer>
