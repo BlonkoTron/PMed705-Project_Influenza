@@ -13,6 +13,8 @@
   <aside class="contents panel">
     <h2>Contents</h2>
     <nav id="contents-nav"><a href="#overview">Overview</a>
+<a href="#architecture">System Architecture</a>
+<a href="#stack">Technology Stack</a>
 <a href="#implementation">Implementation</a>
 <a href="#testing">Testing</a></nav>
   </aside>
@@ -22,8 +24,77 @@
     </header>
     <article class="content-panel panel">
       <section id="overview"><h2>Technical</h2><p>This page describes the technical structure and implementation of EyeSpy.</p></section>
+<section id="architecture"><h2>System Architecture</h2>
+<p>The diagram shows the Unity runtime of EyeSpy. The webcam feeds the face-tracking system, which drives the LookAwayDetector and the RandomEventManager, while typed input goes to the ChatManager and then the TaskManager. The NPC behaviour, random events and answer-based changes appear on the large display, and the chat, tasks and final screen appear on the laptop display.</p>
+<figure style="margin:1rem 0">
+<svg viewBox="0 0 680 622" role="img" aria-labelledby="arch-title arch-desc" style="display:block;width:100%;max-width:760px;height:auto;margin:0 auto">
+<title id="arch-title">EyeSpy Unity runtime system architecture</title>
+<desc id="arch-desc">Webcam and keyboard input feed face tracking and the ChatManager. Face tracking drives the LookAwayDetector and RandomEventManager. The ChatManager leads to the TaskManager and to the large display, the TaskManager leads to NPC behaviour and the laptop display, and NPC behaviour and random events end on the large display.</desc>
+<defs><marker id="arch-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="context-stroke" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+<rect width="680" height="622" fill="#FFFFFF"/>
+<text x="340" y="20" text-anchor="middle" font-family="Roboto, Arial, sans-serif" font-size="14" font-weight="500" fill="#1F1F1F">Unity runtime - EyeSpy system architecture</text>
+<g fill="none" stroke="#444444" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round">
+<path d="M290 108V128H115V146" marker-end="url(#arch-arrow)"/>
+<path d="M390 108V128H565V146" marker-end="url(#arch-arrow)"/>
+<path d="M115 234V264" marker-end="url(#arch-arrow)"/>
+<path d="M215 309H238" marker-end="url(#arch-arrow)"/>
+<path d="M565 234V264" marker-end="url(#arch-arrow)"/>
+<path d="M565 352V382" marker-end="url(#arch-arrow)"/>
+<path d="M115 352V514" marker-end="url(#arch-arrow)"/>
+<path d="M340 352V514" marker-end="url(#arch-arrow)"/>
+<path d="M565 470V514" marker-end="url(#arch-arrow)"/>
+<path d="M215 191H452V514" marker-end="url(#arch-arrow)"/>
+</g>
+<rect x="240" y="40" width="200" height="68" rx="6" fill="#F4F4F4" stroke="#888888" stroke-width="0.8"/>
+<text x="254" y="58" dominant-baseline="central" font-family="Roboto, Arial, sans-serif" font-size="14" font-weight="500" fill="#1F1F1F">Input layer</text>
+<text x="254" y="80" dominant-baseline="central" font-family="Roboto, Arial, sans-serif" font-size="12" fill="#4A4A4A">- Webcam (face)</text>
+<text x="254" y="98" dominant-baseline="central" font-family="Roboto, Arial, sans-serif" font-size="12" fill="#4A4A4A">- Keyboard (chat input)</text>
+<rect x="15" y="148" width="200" height="86" rx="6" fill="#F4F4F4" stroke="#888888" stroke-width="0.8"/>
+<text x="29" y="166" dominant-baseline="central" font-family="Roboto, Arial, sans-serif" font-size="14" font-weight="500" fill="#1F1F1F">ChatManager</text>
+<text x="29" y="188" dominant-baseline="central" font-family="Roboto, Arial, sans-serif" font-size="12" fill="#4A4A4A">- Scriptable Conversations</text>
+<text x="29" y="206" dominant-baseline="central" font-family="Roboto, Arial, sans-serif" font-size="12" fill="#4A4A4A">- Saves typed answers</text>
+<text x="29" y="224" dominant-baseline="central" font-family="Roboto, Arial, sans-serif" font-size="12" fill="#4A4A4A">- Keywords queue events</text>
+<rect x="465" y="148" width="200" height="86" rx="6" fill="#F4F4F4" stroke="#888888" stroke-width="0.8"/>
+<text x="479" y="166" dominant-baseline="central" font-family="Roboto, Arial, sans-serif" font-size="14" font-weight="500" fill="#1F1F1F">Face tracking</text>
+<text x="479" y="188" dominant-baseline="central" font-family="Roboto, Arial, sans-serif" font-size="12" fill="#4A4A4A">(MediaPipe Unity package)</text>
+<text x="479" y="206" dominant-baseline="central" font-family="Roboto, Arial, sans-serif" font-size="12" fill="#4A4A4A">- Face-mesh points</text>
+<text x="479" y="224" dominant-baseline="central" font-family="Roboto, Arial, sans-serif" font-size="12" fill="#4A4A4A">- Head position, rotation</text>
+<rect x="15" y="266" width="200" height="86" rx="6" fill="#F4F4F4" stroke="#888888" stroke-width="0.8"/>
+<text x="29" y="284" dominant-baseline="central" font-family="Roboto, Arial, sans-serif" font-size="14" font-weight="500" fill="#1F1F1F">TaskManager</text>
+<text x="29" y="306" dominant-baseline="central" font-family="Roboto, Arial, sans-serif" font-size="12" fill="#4A4A4A">- TaskData per task</text>
+<text x="29" y="324" dominant-baseline="central" font-family="Roboto, Arial, sans-serif" font-size="12" fill="#4A4A4A">- Checks typed answer</text>
+<text x="29" y="342" dominant-baseline="central" font-family="Roboto, Arial, sans-serif" font-size="12" fill="#4A4A4A">- Counts correct answers</text>
+<rect x="240" y="266" width="200" height="86" rx="6" fill="#F4F4F4" stroke="#888888" stroke-width="0.8"/>
+<text x="254" y="284" dominant-baseline="central" font-family="Roboto, Arial, sans-serif" font-size="14" font-weight="500" fill="#1F1F1F">NPC behaviour</text>
+<text x="254" y="306" dominant-baseline="central" font-family="Roboto, Arial, sans-serif" font-size="12" fill="#4A4A4A">(Unity AI Navigation)</text>
+<text x="254" y="324" dominant-baseline="central" font-family="Roboto, Arial, sans-serif" font-size="12" fill="#4A4A4A">- Waypoints, benches, waits</text>
+<text x="254" y="342" dominant-baseline="central" font-family="Roboto, Arial, sans-serif" font-size="12" fill="#4A4A4A">- NPCs chat when close</text>
+<rect x="465" y="266" width="200" height="86" rx="6" fill="#F4F4F4" stroke="#888888" stroke-width="0.8"/>
+<text x="479" y="284" dominant-baseline="central" font-family="Roboto, Arial, sans-serif" font-size="14" font-weight="500" fill="#1F1F1F">LookAwayDetector</text>
+<text x="479" y="306" dominant-baseline="central" font-family="Roboto, Arial, sans-serif" font-size="12" fill="#4A4A4A">- Point passes threshold</text>
+<text x="479" y="324" dominant-baseline="central" font-family="Roboto, Arial, sans-serif" font-size="12" fill="#4A4A4A">- Or no face found</text>
+<text x="479" y="342" dominant-baseline="central" font-family="Roboto, Arial, sans-serif" font-size="12" fill="#4A4A4A">- = looking at big display</text>
+<rect x="465" y="384" width="200" height="86" rx="6" fill="#F4F4F4" stroke="#888888" stroke-width="0.8"/>
+<text x="479" y="402" dominant-baseline="central" font-family="Roboto, Arial, sans-serif" font-size="14" font-weight="500" fill="#1F1F1F">RandomEventManager</text>
+<text x="479" y="424" dominant-baseline="central" font-family="Roboto, Arial, sans-serif" font-size="12" fill="#4A4A4A">- Timer-based random events</text>
+<text x="479" y="442" dominant-baseline="central" font-family="Roboto, Arial, sans-serif" font-size="12" fill="#4A4A4A">- Shown on big display</text>
+<text x="479" y="460" dominant-baseline="central" font-family="Roboto, Arial, sans-serif" font-size="12" fill="#4A4A4A">- Hidden when user looks</text>
+<rect x="15" y="516" width="200" height="86" rx="6" fill="#F4F4F4" stroke="#888888" stroke-width="0.8"/>
+<text x="29" y="534" dominant-baseline="central" font-family="Roboto, Arial, sans-serif" font-size="14" font-weight="500" fill="#1F1F1F">Laptop display</text>
+<text x="29" y="556" dominant-baseline="central" font-family="Roboto, Arial, sans-serif" font-size="12" fill="#4A4A4A">- Chat and task UI</text>
+<text x="29" y="574" dominant-baseline="central" font-family="Roboto, Arial, sans-serif" font-size="12" fill="#4A4A4A">- Task voice lines</text>
+<text x="29" y="592" dominant-baseline="central" font-family="Roboto, Arial, sans-serif" font-size="12" fill="#4A4A4A">- Final answers and score</text>
+<rect x="240" y="516" width="425" height="86" rx="6" fill="#F4F4F4" stroke="#888888" stroke-width="0.8"/>
+<text x="254" y="534" dominant-baseline="central" font-family="Roboto, Arial, sans-serif" font-size="14" font-weight="500" fill="#1F1F1F">Large display</text>
+<text x="254" y="556" dominant-baseline="central" font-family="Roboto, Arial, sans-serif" font-size="12" fill="#4A4A4A">- Camera feeds with CRT shader</text>
+<text x="254" y="574" dominant-baseline="central" font-family="Roboto, Arial, sans-serif" font-size="12" fill="#4A4A4A">- NPCs in the environment</text>
+<text x="254" y="592" dominant-baseline="central" font-family="Roboto, Arial, sans-serif" font-size="12" fill="#4A4A4A">- Random events</text>
+</svg>
+<figcaption style="margin-top:.6rem;font-size:.9rem;color:#64718A;text-align:center">Unity runtime: system architecture of EyeSpy.</figcaption>
+</figure></section>
+<section id="stack"><h2>Technology Stack</h2></section>
 <section id="implementation"><h2>Implementation</h2>
-<p>The next section describes some of the most important systems and functionalities implemented. The game is made in the Unity 6 game engine, other digital tools used include Blender, Davinci Resolve, Ableton studio live and various image editing software.</p>
+<p>The game is made in the Unity 6 game engine.</p>
 <h3>Face tracking</h3>
 <p>The game uses the MediaPipe Unity package to handle face tracking. The code works by tracking specific points on the face-tracking mesh. When the position or rotation of a point moves outside a threshold, or if no face can be found, the game assumes that the user is looking at the other display and changes state accordingly. This functionality works with the game’s <code>RandomEventManager</code>, which uses that data to create random events on the larger display when the user is not looking.</p>
 <div class="code-block"><div class="code-title">LookAwayDetector.cs</div><pre><code class="language-csharp">private void Update()
