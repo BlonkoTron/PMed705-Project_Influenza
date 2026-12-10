@@ -52,7 +52,12 @@
 <figure class="iteration-figure"><img src="assets/images/FinalIt_scene.png" alt="Final iteration – scene" loading="lazy"><figcaption>The finished scene as in the final iteration</figcaption></figure>
 <figure class="iteration-figure"><img src="assets/images/FinalIt_cams.png" alt="Final iteration – camera views" loading="lazy"><figcaption>Final iteration's version of the the camera view.</figcaption></figure>
 </div></section>
-<section id="reflection"><h2>Final reflection</h2></section>
+<section id="reflection"><h2>Final reflection</h2>
+<p>The final iteration was very well received. The participants who tested it reported having a good experience and said that they understood the message. However, they also reported some issues while playing.</p>
+<p>Firstly, during certain parts of the game, the user needs to read the text in bubbles placed over the NPCs’ heads. Some participants found these difficult to read because of the lines of the CRT shader on the cameras. The same issue applies to seeing what the user is writing when chatting. This could be remedied by turning the CRT filter down or by adding it as an accessibility option.</p>
+<p>Secondly, expanding the NPC behaviour system could be beneficial. In some cases, users reported that NPCs would get stuck on each other, stop right outside a camera’s line of sight, or walk very far away from the cameras, making the bubbles very hard to read again. Making the NPCs aware of where each other are would fix the getting-stuck problem. Additionally, allowing them to stop only when they are directly in a camera’s line of sight would fix them stopping outside the cameras.</p>
+<p>Lastly, one thing that users realised quickly was that it did not really matter what they answered: the chat NPC would just continue with his dialogue. This makes the NPC seem less human and natural. There are already some implementations in place for checking answers, so one option is to expand them to check whether an answer makes sense, such as answering yes or no to a yes-or-no question, and to hold the dialogue until the user does so. Another expansion would be to implement a language model for the NPC so that it can respond to any kind of question. However, because language models are open-ended, it can be hard to control the experience the user gets. Even so, it could yield a more natural and immersive NPC.</p>
+</section>
     </article>
     <footer>© 2026 EyeSpy · Adaptive Art Installation</footer>
   </main>
